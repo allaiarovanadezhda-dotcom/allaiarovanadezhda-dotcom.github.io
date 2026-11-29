@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inversion — моя домашка</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: glamorous, playful, but a serious C2 grammar workout
+   IDEA: a pink glitter beauty-case notebook for inversion drills
+   PICTURE: glitter hero with a sparkling progress ring
+   COLOUR and TYPE: hot pink, blush, gold glints; Playfair Display + Manrope
+   LAYOUT: hero, tabs (Задания / Подсказка / Отчёт), one calm column of exercise cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff4f9,#1c0a17);--card:light-dark(#ffffff,#2a0f23);--ink:light-dark(#3a0d2b,#ffe9f4);
+--soft:light-dark(#ffe0ee,#46163a);--line:light-dark(#f7c3dc,#5d2150);--pink:#ff3e9b;--deep:light-dark(#c0137a,#ff7cc0);
+--gold:#e6b450;--ok:light-dark(#1d8a5a,#5fe0a2);--okbg:light-dark(#e3f8ee,#123b29);--bad:light-dark(#c4224a,#ff8aa5);--badbg:light-dark(#ffe6ec,#4a1424);--muted:light-dark(#8a4f74,#d9a3c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+.hero{position:relative;overflow:hidden;color:#fff;padding:clamp(36px,6vw,72px) max(5vw,16px) clamp(30px,4vw,48px);
+background:radial-gradient(circle at 18% 20%,#ff9ccc 0,transparent 42%),radial-gradient(circle at 85% 75%,#ffcf6b55 0,transparent 40%),linear-gradient(135deg,#ff2d8e,#d6168a 45%,#8e0f6b)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.55;
+background-image:radial-gradient(circle,#fff 0 1px,transparent 1.6px),radial-gradient(circle,#ffe3a0 0 1px,transparent 1.6px),radial-gradient(circle,#ffd1ea 0 .8px,transparent 1.3px);
+background-size:23px 23px,37px 37px,13px 13px;background-position:0 0,11px 17px,5px 3px}
+#spark{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hin{position:relative;max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.hero h1{font-size:clamp(40px,8vw,72px);font-style:italic;text-shadow:0 2px 18px #ffffff66}
+.hero p{margin:10px 0 0;font-size:17px;max-width:52ch;opacity:.95}
+.ring{width:150px;height:150px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:700 26px/1.1 Manrope,sans-serif}
+.ring b small{display:block;font-size:13px;font-weight:600;opacity:.9}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:10px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.tabs button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Manrope,sans-serif;padding:10px 18px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--pink);border-color:var(--pink);color:#fff;box-shadow:0 4px 16px #ff3e9b55}
+main{max-width:860px;margin:0 auto;padding:24px max(4vw,14px) 80px}
+.book{margin:34px 0 10px;font-size:clamp(26px,4vw,34px);color:var(--deep)}
+.book small{display:block;font:600 14px Manrope,sans-serif;color:var(--muted);margin-top:6px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,26px);margin:16px 0;box-shadow:0 6px 24px light-dark(#ff3e9b14,#00000040)}
+.card h3{font-size:22px}
+.ins{color:var(--muted);margin:6px 0 14px}
+.it{padding:12px 0;border-top:1px dashed var(--line)}
+.it:first-of-type{border-top:0}
+.lt{font-weight:700;color:var(--deep);margin-right:6px}
+.orig{margin-bottom:6px}
+.kw{display:inline-block;font-weight:700;color:#fff;background:var(--pink);border-radius:8px;padding:0 8px;margin:2px 0 6px;font-size:14px}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+input[type=text]{font:16px Manrope,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;min-height:44px;flex:1 1 220px;width:100%}
+.passage input[type=text]{width:auto;flex:none;min-width:120px;max-width:240px;padding:6px 10px;min-height:38px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #ff3e9b88;outline-offset:1px}
+select{font:16px Manrope,sans-serif;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;min-height:44px}
+.passage{line-height:2.3}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;cursor:pointer;border:1.5px solid transparent}
+.opt input{width:22px;height:22px;accent-color:var(--pink);flex:none;margin-top:2px}
+.pill{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);font:600 15px Manrope,sans-serif;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer}
+.pill.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.ok{background:var(--okbg)!important;border-color:var(--ok)!important}
+.bad{background:var(--badbg)!important;border-color:var(--bad)!important}
+.miss{border-color:var(--gold)!important;border-style:dashed!important}
+.fb{font-size:14px;margin-top:6px;font-weight:600}
+.fb.g{color:var(--ok)}.fb.r{color:var(--bad)}.fb.e{color:var(--muted)}
+.hintb{border:0;background:none;color:var(--deep);font:600 14px Manrope,sans-serif;cursor:pointer;padding:6px 0;min-height:32px;text-decoration:underline dotted}
+.hint{background:light-dark(#fff7e0,#3b2a10);border-left:4px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14.5px;margin-top:6px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+.btn{border:0;background:linear-gradient(135deg,#ff4fa3,#d6168a);color:#fff;font:700 16px Manrope,sans-serif;border-radius:999px;padding:12px 24px;min-height:46px;cursor:pointer;box-shadow:0 6px 18px #ff3e9b44}
+.btn.ghost{background:var(--soft);color:var(--deep);box-shadow:none;border:1.5px solid var(--line)}
+.score{font-weight:700;color:var(--deep)}
+.msg{font-weight:600;color:var(--muted)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:12px;border-radius:16px;background:var(--soft);margin-bottom:12px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14.5px Manrope,sans-serif;border-radius:999px;padding:6px 12px;min-height:38px;cursor:pointer}
+.chip:disabled{opacity:.35;text-decoration:line-through;cursor:default}
+.ex{font-style:italic;color:var(--muted);font-size:14.5px}
+.rules h3{margin-top:22px;color:var(--deep);font-size:21px}
+.rules p,.rules li{margin:6px 0}
+.rules .e{font-style:italic;color:var(--muted)}
+.rules .no{color:var(--bad)}
+.rules .yes{color:var(--ok)}
+textarea{width:100%;min-height:260px;font:14px/1.5 ui-monospace,Menlo,monospace;color:var(--ink);background:var(--soft);border:1.5px solid var(--line);border-radius:14px;padding:12px}
+.match .row{display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:center}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--pink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;z-index:60;box-shadow:0 8px 30px #ff3e9b77;display:none;text-align:center;max-width:92vw}
+[hidden]{display:none!important}
+@media(max-width:600px){.hin{grid-template-columns:1fr}.ring{width:120px;height:120px}.match .row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#spark,#fx{display:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <canvas id="spark"></canvas>
+  <div class="hin">
+    <div>
+      <h1>Inversion</h1>
+      <p>Never have I been so ready for C2. Все упражнения из Grammar &amp; Vocabulary for CAE/CPE (Unit 7, Section 2) и Advanced Language Practice (Grammar 13) с проверкой по ключам.</p>
+    </div>
+    <div class="ring" aria-label="Прогресс">
+      <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#ffffff44" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16"/></svg>
+      <b><span id="pct">0%</span><small id="cnt">0 / 0</small></b>
+    </div>
+  </div>
+</header>
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="tasks" aria-selected="true">Задания</button>
+  <button role="tab" data-t="rules" aria-selected="false">Подсказка</button>
+  <button role="tab" data-t="report" aria-selected="false">Мои ответы</button>
+</nav>
+<main>
+  <section id="tasks"></section>
+
+  <section id="rules" class="rules" hidden>
+    <div class="card">
+      <h2>Шпаргалка по инверсии</h2>
+      <p class="ins">Посмотри правило и возвращайся к заданию — ответы сохраняются.</p>
+      <h3>1. Что такое инверсия</h3>
+      <p>Отрицательное или ограничительное наречие выносим в начало → дальше порядок как в вопросе: <b>вспомогательный глагол + подлежащее + глагол</b>.</p>
+      <p class="e">I have never seen… → Never <b>have I</b> seen… · She rarely eats… → Rarely <b>does she</b> eat…</p>
+      <h3>2. Never / Rarely / Seldom / Little / Nowhere</h3>
+      <p>Чаще всего с Present / Past Perfect и модальными.</p>
+      <p class="e">Seldom has the team given a worse performance. · Little did she realise what was about to happen.</p>
+      <h3>3. Hardly / Scarcely / Barely … when · No sooner … than</h3>
+      <p>«Едва… как». Почти всегда <b>Past Perfect</b>. Пара слов железная: hardly/scarcely/barely → <b>when</b>, no sooner → <b>than</b>.</p>
+      <p class="e">Hardly had we sat down when the lights went out. · No sooner had I got home than I realised…</p>
+      <h3>4. Not until / Only when / Only after / Only if</h3>
+      <p>Инверсия <b>не в придаточном</b>, а во второй, главной части.</p>
+      <p class="e"><span class="yes">Not until I saw him did I remember…</span> · <span class="no">Not until did I see him…</span></p>
+      <h3>5. Only + обстоятельство</h3>
+      <p>Only then / Only later / Only by + -ing / Only in this way → инверсия сразу. Но если only относится к человеку («только он один») — <b>инверсии нет</b>.</p>
+      <p class="e">Only by working hard can you… · <span class="yes">Only Mary realised…</span> (без инверсии)</p>
+      <h3>6. Фразы с no / not</h3>
+      <p>Under no circumstances, On no account, At no time, In no way, On no condition, Not for one moment, Not since…, Not only… (but also).</p>
+      <p class="e">On no account are you to repeat this. · Not only did he win, but he also…</p>
+      <p>Нет инверсии, если отрицание относится к существительному: <span class="e">Hardly anyone applied. · Not a single person arrived.</span></p>
+      <h3>7. Условные без if</h3>
+      <p><b>Should</b> you need… (= if you need) · <b>Were</b> I you… / <b>Were</b> they <b>to</b> escape… · <b>Had</b> I known… Отрицание без сокращений: <span class="e">Had I not known… (не Hadn't I)</span>.</p>
+      <p class="e">Were the plane to have taken off… (= if it had taken off)</p>
+      <h3>8. So / Such + be</h3>
+      <p class="e">So devastating were the floods that… · Such was the force of the storm that…</p>
+      <h3>9. As / So / Neither / Nor</h3>
+      <p class="e">We were short of money, as were most people. · I thought, as did my colleagues, that…</p>
+      <h3>10. Along / Away / In / Out + глагол движения</h3>
+      <p class="e">Then along came a fellow called David. · Here comes the bus. Но с местоимением: Here she comes.</p>
+      <h3>11. Уместность</h3>
+      <p>Инверсия — формальный, книжный, «ораторский» стиль: речи политиков, новости, суд, объявления. В бытовом разговоре с другом или ребёнком звучит неуместно.</p>
+    </div>
+  </section>
+
+  <section id="report" hidden>
+    <div class="card">
+      <h2>Мои ответы</h2>
+      <p class="ins">Нажми «Скопировать» и пришли мне в чат — разберём ошибки вместе.</p>
+      <div class="bar" style="margin:0 0 12px"><button class="btn" id="copy">Скопировать</button><button class="btn ghost" id="reset">Начать заново</button></div>
+      <textarea id="rep" readonly></textarea>
+      <p class="msg" id="resetq" hidden>Точно стереть все ответы? <button class="pill" id="resyes">Да, стереть</button> <button class="pill" id="resno">Нет</button></p>
+    </div>
+  </section>
+</main>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const L='abcdefghij';
+const EX=[
+{id:'b1c',book:1,name:'B1 · Check',title:'Check',instr:'Tick the sentences which do not contain inversion.',type:'multi',items:[
+ {opts:['Nowhere have I seen anything like this.','Never give up until you have tried all the alternatives.','Only by paying the fees in full can we guarantee a place on the course.','Hardly anyone applied for the job.','Not since the 1940s has there been such poverty.'],key:'bd',hint:'Ищи предложения, где после первого слова нет «вопросительного» порядка. Повелительное наклонение и hardly + существительное — не инверсия.'}]},
+{id:'b1e1',book:1,name:'B1 · Ex 1',title:'Exercise 1',instr:'Underline all the phrases (a–i) that can start each sentence.',type:'multi',items:[
+ {q:'… she will come.',opts:['Rarely if ever','Not only','Only if it’s convenient','Hardly anyone expects that','Under no circumstances','Under such circumstances','Only by asking her directly','No way','Unless something unusual happens'],key:'dfi',hint:'После «she will come» нет инверсии — значит, подходят только начала, которые её НЕ требуют.'},
+ {q:'… did she come in.',opts:['Little did anyone notice','Only if he wasn’t available','Barely had I sat down when','On no occasion I recall','Only when it was convenient','Not until we were all ready','Never did she knock before','Only then','It was then that'],key:'defh',hint:'Здесь инверсия уже есть — нужны начала, которые её требуют и не содержат свою. Ключ считает «Only if he wasn’t available» неестественным.'}]},
+{id:'b1e2',book:1,name:'B1 · Ex 2',title:'Exercise 2',instr:'Finish each sentence so that it is as similar in meaning as possible to the sentence printed before it.',type:'text',items:[
+ {orig:'He walked through the door and was immediately met by a barrage of questions.',pre:'No sooner',post:'.',ans:['had he walked through the door than he was met by a barrage of questions','had he walked through the door than he was immediately met by a barrage of questions'],hint:'No sooner + had + подлежащее + V3 … than …'},
+ {orig:'He wouldn’t agree to the changes until I pointed out that his job depended on them.',pre:'Not until',post:'.',ans:['i pointed out that his job depended on them would he agree to the changes','i pointed out that his job depended on the changes would he agree to them','i pointed out that his job depended on them would he agree to them','i pointed out that his job depended on the changes would he agree to the changes'],hint:'Сначала целиком придаточное (I pointed out…), инверсия — в главной части: would he agree.'},
+ {orig:'You don’t often hear of such selfless actions.',pre:'Seldom',post:'.',ans:['do you hear of such selfless actions','does one hear of such selfless actions'],hint:'Present Simple → вспомогательный do.'},
+ {orig:'I have never been so insulted.',pre:'Never',post:'.',ans:['have i been so insulted','have i ever been so insulted','before have i been so insulted'],hint:'Present Perfect: have + I + been.'},
+ {orig:'The only way he could get in was to break a window.',pre:'Only',post:'.',ans:['by breaking a window could he get in','by breaking a window was he able to get in'],hint:'Only by + -ing → could he…'},
+ {orig:'You must never talk to the press about this, whatever happens.',pre:'Under',post:'.',ans:['no circumstances should you talk to the press about this','no circumstances must you talk to the press about this','no circumstances should you ever talk to the press about this','no circumstances must you ever talk to the press about this'],hint:'Under no circumstances + should/must + you…'}]},
+{id:'b1e3',book:1,name:'B1 · Ex 3',title:'Exercise 3 · Inconsistent advice about a new husband!',instr:'Match the first (3–10) and second (a–j) parts. Examples: 1 + j, 2 + i.',type:'match',
+ opts:['learn how to switch on the vacuum cleaner.','should you try to solve his problems for him.','without the assurance that next time he will do it himself.','you may take what he says seriously.','it is in his own interests to do so.','he is prepared to lend a hand with the washing up.','be disturbed while watching a football match on television.','persuaded to pick his clothes off the floor.','he should also be deluded into thinking you agree with him.','you let him realise he isn’t the boss.'],
+ ex:['1 On no account should … → j','2 Not only should he be allowed to give his opinions, … → i'],
+ items:[
+ {q:'3 Under no circumstances is he to',key:'g',hint:'is he to + инфинитив без to: be…'},
+ {q:'4 Only by constantly nagging will he be',key:'h',hint:'will he be + V3 (пассив).'},
+ {q:'5 Only after weeks of rigorous training will he',key:'a',hint:'will he + глагол-инфинитив.'},
+ {q:'6 Rarely will a man respond to a request the first time unless',key:'e',hint:'После unless — обычное предложение с подлежащим.'},
+ {q:'7 No way should his laundry be done for him unless',key:'f',hint:'unless + обычный порядок слов: he is…'},
+ {q:'8 Only very rarely should a garment be ironed for him',key:'c',hint:'Продолжение начинается с предлога.'},
+ {q:'9 In exceptional circumstances',key:'d',hint:'In exceptional circumstances — не отрицание, поэтому дальше обычный порядок слов.'},
+ {q:'10 But, only if he seems really desperate',key:'b',hint:'Only if … → инверсия в главной части: should you…'}]},
+{id:'b1e4',book:1,name:'B1 · Ex 4',title:'Exercise 4 · Memo to teaching staff',instr:'Fill each blank with a suitable word.',type:'passage',
+ text:'We have a problem. Rarely {0} we had a student population like this one. {1} since the 1980s can I remember so many troublesome students in our school at any one time. Not only {2} some of them treat the staff with absolute scorn, {3} they are also clearly {4} on causing as much trouble as possible among their peers. On {5} account can such behaviour be allowed to continue. And not for one {6} should the ringleaders think they will not be punished. Only {7} such punishment is carried out will confidence return to the student body and {8} then will school life return to some kind of normality. Under no circumstances {9} we allow the present state of affairs to continue.',
+ items:[{ans:['have'],hint:'Rarely + Present Perfect: … we had'},{ans:['not'],hint:'… since the 1980s — «не с …»'},{ans:['do'],hint:'Present Simple, they → вспомогательный…'},{ans:['but'],hint:'Not only …, ___ they are also…'},{ans:['intent'],hint:'be ___ on doing sth = твёрдо намерен'},{ans:['no'],hint:'On ___ account'},{ans:['moment'],hint:'not for one ___'},{ans:['if'],hint:'Only ___ such punishment is carried out (условие)'},{ans:['only'],hint:'___ then will…'},{ans:['will'],hint:'Под инверсией — модальный/будущее: ___ we allow'}]},
+
+{id:'b2e1',book:2,name:'B2 · Ex 1',title:'Exercise 1',instr:'Complete each sentence by using the phrases from the box.',type:'text',bank:['Rarely have','No sooner had','Under no circumstances are','Not only did','Under no circumstances will','as did','Were you','Hardly had','Little did','Rarely have'],items:[
+ {pre:'',post:'we arrived at the hotel, when there was a power cut.',ans:['hardly had'],hint:'… when — пара с hardly.'},
+ {pre:'',post:'members of staff to accept gratuities from clients.',ans:['under no circumstances are'],hint:'be + to-инфинитив = правило/запрет.'},
+ {pre:'',post:'Detective Dawson realise what she was to discover!',ans:['little did'],hint:'«Она и не подозревала…»'},
+ {pre:'',post:'to pay the full amount now, there would be a ten per cent discount.',ans:['were you'],hint:'Второй тип условных: Were + подлежащее + to…'},
+ {pre:'I supposed,',post:'most people, that I would be retiring at 60.',ans:['as did'],hint:'«как и большинство людей»'},
+ {pre:'',post:'the doctors seen a more difficult case.',ans:['rarely have'],hint:'seen — Present Perfect.'},
+ {pre:'',post:'Jean win first prize, but she was also offered a promotion.',ans:['not only did'],hint:'… but … also'},
+ {pre:'',post:'late arrivals be admitted to the theatre before the interval.',ans:['under no circumstances will'],hint:'be admitted — нужен модальный.'},
+ {pre:'',post:'one missing child been found, than another three disappeared.',ans:['no sooner had'],hint:'… than — пара с no sooner.'},
+ {pre:'',post:'so many employees taken sick leave at the same time.',ans:['rarely have'],hint:'taken — Present Perfect.'}]},
+{id:'b2e2',book:2,name:'B2 · Ex 2',title:'Exercise 2',instr:'Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given.',type:'text',items:[
+ {orig:'It was only when the office phoned me that I found out about the meeting.',kw:'find',pre:'Not until',post:'about the meeting.',ans:['the office phoned me did i find out'],hint:'Not until + придаточное целиком + did I…'},
+ {orig:'The facts were not all made public at the time.',kw:'later',pre:'Only',post:'all made public.',ans:['later were the facts'],hint:'Only later + were + подлежащее.'},
+ {orig:'The response to our appeal was so great that we had to take on more staff.',kw:'response',pre:'Such',post:'to our appeal that we had to take on more staff.',ans:['was the response'],hint:'Such + be + подлежащее + that…'},
+ {orig:'Harry broke his leg, and also injured his shoulder.',kw:'but',pre:'Not only',post:'also injured his shoulder.',ans:['did harry break his leg but he'],hint:'Not only did … , but he also…'},
+ {orig:'The police didn’t suspect at all that the judge was the murderer.',kw:'did',pre:'Little',post:'as being the murderer.',ans:['did the police suspect the judge'],hint:'Little did + подлежащее + V1; suspect sb as being…'},
+ {orig:'The bus driver cannot be blamed for the accident in any way.',kw:'held',pre:'In',post:'responsible for the accident.',ans:['no way can the bus driver be held'],hint:'In no way + can + подлежащее + be held responsible.'},
+ {orig:'If the government raised interest rates, they would lose the election.',kw:'raise',pre:'Were',post:'interest rates, they would lose the election.',ans:['the government to raise'],hint:'Were + подлежащее + to + V1.'},
+ {orig:'As soon as I got home, I realised I’d left my bag in the shops.',kw:'had',pre:'No sooner',post:'I realised I’d left my bag in the shops.',ans:['had i got home than'],hint:'No sooner had … than'},
+ {orig:'It was only when I asked a passer-by that I realised where I was.',kw:'did',pre:'Not until',post:'where I was.',ans:['i asked a passer by did i realise'],hint:'Инверсия во второй части: did I realise.'},
+ {orig:'The minister was interrupted just after starting his speech.',kw:'when',pre:'Hardly',post:'he was interrupted.',ans:['had the minister started his speech when','had the minister begun his speech when'],hint:'Hardly had + подлежащее + V3 … when'}]},
+{id:'b2e3',book:2,name:'B2 · Ex 3',title:'Exercise 3',instr:'Decide which sentences are inappropriate in the contexts given.',type:'approp',items:[
+ {q:'Guest to host: ‘So nice was that pudding, that I would like to have some more.’',key:'bad',hint:'Кто кому говорит? Ситуация бытовая или официальная?'},
+ {q:'Witness to court: ‘No sooner had I turned out the light, than I heard a noise outside.’',key:'ok',hint:'Суд — официальная ситуация.'},
+ {q:'News reader: ‘Such was the force of the earthquake, that whole villages have been devastated.’',key:'ok',hint:'Новости — книжный стиль.'},
+ {q:'Parent to child: ‘Should you fancy a pizza, let’s order one now.’',key:'bad',hint:'Так ли говорят с ребёнком?'},
+ {q:'Friend to friend: ‘Never before have I seen this film.’',key:'bad',hint:'Разговор друзей о фильме.'},
+ {q:'Politician to audience: ‘Seldom has the country faced a greater threat.’',key:'ok',hint:'Речь политика — классика инверсии.'},
+ {q:'Celebrity to interviewer: ‘Were I to have the time, I’d go climbing more often.’',key:'ok',hint:'Интервью — полуофициальный стиль.'},
+ {q:'Victim to police officer: ‘Scarcely had we been introduced when he punched me for no reason.’',key:'bad',hint:'Взволнованный пострадавший так говорит?'},
+ {q:'Printed notice: ‘Under no circumstances is this control panel to be left unattended.’',key:'ok',hint:'Письменное объявление — формально.'},
+ {q:'Colleague to colleague: ‘Should you change your mind, just let me know.’',key:'ok',hint:'Should you… вполне нейтрально и вежливо.'}]},
+{id:'b2e4',book:2,name:'B2 · Ex 4',title:'Exercise 4',instr:'Complete each sentence with a suitable phrase containing the verb in brackets in an appropriate form.',type:'text',items:[
+ {pre:'Should',post:'(need) anything, could you let me know?',ans:['you need'],hint:'Should + подлежащее + V1.'},
+ {pre:'Were the plane',post:'(take off), everyone in it would have been killed.',ans:['to have taken off'],hint:'Про прошлое: were + to have + V3.'},
+ {pre:'Had',post:'(study) harder, I would probably have passed all my exams.',ans:['i studied'],hint:'Had + подлежащее + V3.'},
+ {pre:'Should',post:'(be) in the neighbourhood, drop in.',ans:['you be'],hint:'Should + you + V1.'},
+ {pre:'Had',post:'(go) to the doctor immediately, your daughter would not be so ill.',ans:['you gone'],hint:'Mixed conditional: Had + you + V3.'},
+ {pre:'Never before',post:'(spend) so much money on her daughter’s birthday.',ans:['has she spent','had she spent'],hint:'Never before + have/had + she + V3.'},
+ {pre:'Should',post:'(feel) hungry, just call room service, and order a meal.',ans:['you feel'],hint:'Should + you + V1.'},
+ {pre:'Were',post:'(offer) her the job, we couldn’t be sure that she would accept.',ans:['we to offer'],hint:'Were + подлежащее + to + V1.'},
+ {pre:'Had',post:'(take) the necessary measures, this political crisis could have been avoided.',ans:['you taken','we taken','they taken','the government taken'],hint:'Had + подлежащее + V3.'},
+ {pre:'Scarcely',post:'(get) home when the police called us with news of Geoffrey.',ans:['had we got'],hint:'Scarcely had + подлежащее + V3.'}]},
+{id:'b2e5',book:2,name:'B2 · Ex 5',title:'Exercise 5',instr:'Underline the correct word or phrase in each sentence.',type:'choice',items:[
+ {b:'Jim promised that',o:['he would never','never would he'],a:'tell anyone else.',key:0,hint:'never не в начале предложения → инверсии нет.'},
+ {b:'Not until it was too late',o:['I remembered','did I remember'],a:'to call Susan.',key:1,hint:'Not until … → инверсия во второй части.'},
+ {b:'Hardly had we settled down in our seats',o:['than','when'],a:'the lights went out.',key:1,hint:'hardly → ?'},
+ {b:'Only after checking three times',o:['I was','was I'],a:'certain of the answer.',key:1,hint:'Only after … → инверсия.'},
+ {b:'At no time',o:['I was aware','was I aware'],a:'of anything out of the ordinary.',key:1,hint:'At no time → инверсия.'},
+ {b:'Only Catherine and Sally',o:['passed','did they pass'],a:'the final examination.',key:0,hint:'only = «только они» (люди) → без инверсии.'},
+ {b:'Only when',o:['Pete has arrived','has Pete arrived'],a:'can we begin the programme.',key:0,hint:'Инверсия только в главной части (can we).'},
+ {b:'No sooner had it stopped raining',o:['than','when'],a:'the sun came out.',key:0,hint:'no sooner → ?'}]},
+{id:'b2e6',book:2,name:'B2 · Ex 6',title:'Exercise 6 · Victory speech',instr:'Complete the text by using the words and phrases from the box.',type:'passage',bank:['little','such','not only','under no circumstances','had','seldom','along','no sooner','as','scarcely'],
+ text:'Well, ladies and gentlemen, we’ve done it again — another election victory. The last four years of office has been a wonderful time for the party, a tale of adversity overcome. {0} had we come to office than the Stock Market crashed. But we survived that scare, and we came out of it stronger for the experience. The opposition claimed we were faltering. {1} have I heard such hypocrisy from a party which continued to squabble internally for the next four years. Then {2} came a fellow called David Rew, with his new breakaway Democratic party — but he didn’t have much success in the opinion polls! {3} did he claim he’d become Prime Minister within three years, he also reckoned that this party was now unpopular with younger voters. {4} did he realise that it would be the young voters who gave us an overwhelming vote of confidence in yesterday’s election. {5} had the first votes rolled in when it was obvious that we would be re-elected with a huge majority. {6} was the extent of our victory that the New Democrats obtained a meagre five seats. {7} they known they would perform so poorly, I don’t think they would have been quite so scathing in their criticism of our economic policy. But rest assured, ladies and gentlemen, {8} will we rest on our laurels. There is no room for complacency in this government. And I am confident, {9} I’m sure are most of you, that the next four years will be a resounding success. Thank you.',
+ items:[{ans:['no sooner'],hint:'… than'},{ans:['seldom'],hint:'«редко я слышал…»'},{ans:['along'],hint:'Then ___ came a fellow — наречие движения.'},{ans:['not only'],hint:'…, he also reckoned'},{ans:['little'],hint:'«он и не подозревал»'},{ans:['scarcely'],hint:'… had … when'},{ans:['such'],hint:'___ was the extent … that'},{ans:['had'],hint:'Условное без if: ___ they known'},{ans:['under no circumstances'],hint:'«ни при каких обстоятельствах»'},{ans:['as'],hint:'___ I’m sure are most of you — «как и…»'}]},
+{id:'b2e7',book:2,name:'B2 · Ex 7',title:'Exercise 7',instr:'Complete the second sentence so that it has a similar meaning to the first sentence, using the word given. Do not change the word given.',type:'text',items:[
+ {orig:'Please never ever interrupt me when I’m in a meeting.',kw:'am',pre:'On no account',post:'when I’m in a meeting.',ans:['am i to be interrupted','am i ever to be interrupted'],hint:'be + to + пассив: am I to be…'},
+ {orig:'Nobody from this school has ever written a better composition.',kw:'anyone',pre:'Never',post:'written a better composition.',ans:['has anyone from this school'],hint:'Never + has + подлежащее.'},
+ {orig:'Such was the demand for tickets that people queued day and night.',kw:'great',pre:'The demand for tickets',post:'that people queued day and night.',ans:['was so great'],hint:'Обратная трансформация: so + прилагательное.'},
+ {orig:'The money is not to be paid under any circumstances.',kw:'no',pre:'Under',post:'to be paid.',ans:['no circumstances is the money'],hint:'Under no circumstances + is + подлежащее.'},
+ {orig:'Three days passed before we arrived at the first oasis.',kw:'had',pre:'Not until',post:'at the first oasis.',ans:['three days had passed did we arrive'],hint:'Not until + Past Perfect…, did we…'},
+ {orig:'Little did Brenda know what she was letting herself in for.',kw:'no',pre:'Brenda',post:'what she was letting herself in for.',ans:['had no idea'],hint:'Обратно без инверсии: «понятия не имела».'},
+ {orig:'It was only when I stopped that I realised something was wrong.',kw:'did',pre:'Only',post:'that something was wrong.',ans:['when i stopped did i realise'],hint:'Only when … did I…'},
+ {orig:'The accused never expressed regret for what he had done.',kw:'time',pre:'At',post:'regret for what he had done.',ans:['no time did the accused express'],hint:'At no time did + подлежащее + V1.'},
+ {orig:'Exhaustion prevented any of the runners from finishing the race.',kw:'were',pre:'So',post:'of them finished the race.',ans:['exhausted were the runners that none'],hint:'So + прилагательное + were + подлежащее + that…'},
+ {orig:'It’s not common for there to be so much rain in March.',kw:'see',pre:'Seldom',post:'so much rain in March.',ans:['do we see','does one see'],hint:'Seldom + do + подлежащее + see.'}]}
+];
+
+const KEY='inv-hw-v1';
+let S={},R={};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');S=d.S||{};R=d.R||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,R}))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/realiz/g,'realis').replace(/-/g,' ').replace(/[.,!?;:"«»()]/g,' ').replace(/\s+/g,' ').trim();
+const k=(e,i)=>e.id+'-'+i;
+
+const isOk=(e,it,v)=>{
+  if(e.type==='text'||e.type==='passage'){const n=norm(v),p=norm(it.pre||''),q=norm(it.post||'');
+    return it.ans.some(a=>{const A=norm(a);return [A,(p+' '+A).trim(),(A+' '+q).trim(),(p+' '+A+' '+q).trim()].includes(n)})}
+  if(e.type==='multi')return [...(v||[])].sort().join('')===it.key;
+  if(e.type==='match')return v===it.key;
+  if(e.type==='choice')return v===it.key;
+  if(e.type==='approp')return v===it.key;
+};
+const isEmpty=(e,v)=>{if(e.type==='multi')return !v||!v.length;if(e.type==='choice')return v===undefined||v===null;return !v||!String(v).trim()};
+const showAns=(e,it)=>{
+  if(e.type==='text'||e.type==='passage')return it.ans[0]+(it.ans.length>1?'  (или: '+it.ans.slice(1).join(' / ')+')':'');
+  if(e.type==='multi')return it.key.split('').join(', ');
+  if(e.type==='match')return it.key;
+  if(e.type==='choice')return it.o[it.key];
+  if(e.type==='approp')return it.key==='bad'?'inappropriate':'appropriate';
+};
+const showMine=(e,it,v)=>{
+  if(isEmpty(e,v))return '— пропуск';
+  if(e.type==='multi')return [...v].sort().join(', ');
+  if(e.type==='choice')return it.o[v];
+  if(e.type==='approp')return v==='bad'?'inappropriate':'appropriate';
+  return v;
+};
+const qText=(e,it,i)=>{
+  if(e.type==='passage')return 'gap '+(i+1);
+  if(e.type==='text')return (it.orig?it.orig+' → ':'')+((it.pre||'')+' … '+(it.post||'')).trim();
+  if(e.type==='multi')return it.q||'tick';
+  if(e.type==='choice')return it.b+' [ '+it.o.join(' / ')+' ] '+it.a;
+  return it.q;
+};
+
+const hintBtn=(e,i,it)=>`<button class="hintb" data-h="${k(e,i)}">подсказка</button><div class="hint" id="h-${k(e,i)}" hidden>${esc(it.hint)}</div>`;
+
+const renderItem=(e,it,i)=>{
+  const id=k(e,i),v=S[id];
+  if(e.type==='text'){
+    return `<div class="it" data-i="${i}"><div class="orig"><span class="lt">${L[i]})</span>${it.orig?esc(it.orig):''}</div>${it.kw?`<span class="kw">${esc(it.kw)}</span>`:''}
+    <div class="line">${it.pre?`<span>${esc(it.pre)}</span>`:''}<input type="text" data-k="${id}" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${L[i]}">${it.post?`<span>${esc(it.post)}</span>`:''}</div>
+    <div class="fb" id="f-${id}"></div>${hintBtn(e,i,it)}</div>`}
+  if(e.type==='multi'){
+    const sel=v||[];
+    return `<div class="it" data-i="${i}">${it.q?`<div class="orig"><b>${esc(it.q)}</b></div>`:''}
+    ${it.opts.map((o,j)=>`<label class="opt" id="o-${id}-${L[j]}"><input type="checkbox" data-m="${id}" value="${L[j]}" ${sel.includes(L[j])?'checked':''}><span><span class="lt">${L[j]}</span>${esc(o)}</span></label>`).join('')}
+    <div class="fb" id="f-${id}"></div>${hintBtn(e,i,it)}</div>`}
+  if(e.type==='match'){
+    return `<div class="it" data-i="${i}"><div class="row"><span>${esc(it.q)} …</span><select data-k="${id}" aria-label="${esc(it.q)}"><option value="">—</option>${e.opts.map((o,j)=>`<option value="${L[j]}" ${v===L[j]?'selected':''}>${L[j]}</option>`).join('')}</select></div>
+    <div class="fb" id="f-${id}"></div>${hintBtn(e,i,it)}</div>`}
+  if(e.type==='choice'){
+    return `<div class="it" data-i="${i}"><div class="line"><span class="lt">${L[i]})</span><span>${esc(it.b)}</span>${it.o.map((o,j)=>`<button class="pill ${v===j?'on':''}" data-c="${id}" data-j="${j}">${esc(o)}</button>`).join('')}<span>${esc(it.a)}</span></div>
+    <div class="fb" id="f-${id}"></div>${hintBtn(e,i,it)}</div>`}
+  if(e.type==='approp'){
+    return `<div class="it" data-i="${i}"><div class="orig"><span class="lt">${L[i]})</span>${esc(it.q)}</div><div class="line">
+    <button class="pill ${v==='ok'?'on':''}" data-a="${id}" data-v="ok">appropriate</button><button class="pill ${v==='bad'?'on':''}" data-a="${id}" data-v="bad">inappropriate</button></div>
+    <div class="fb" id="f-${id}"></div>${hintBtn(e,i,it)}</div>`}
+};
+
+const renderEx=e=>{
+  let body='';
+  if(e.bank)body+=`<div class="bank" data-bank="${e.id}"></div>`;
+  if(e.type==='match')body+=`<ol type="a" style="margin:0 0 10px;padding-left:22px">${e.opts.map(o=>`<li>${esc(o)}</li>`).join('')}</ol><p class="ex">${e.ex.map(esc).join('<br>')}</p><div class="match">${e.items.map((it,i)=>renderItem(e,it,i)).join('')}</div>`;
+  else if(e.type==='passage'){
+    body+=`<div class="passage">${esc(e.text).replace(/\{(\d+)\}/g,(m,n)=>`<b class="lt">(${+n+1})</b><input type="text" data-k="${k(e,+n)}" value="${esc(S[k(e,+n)]||'')}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap ${+n+1}">`)}</div>
+    <div style="margin-top:10px">${e.items.map((it,i)=>`<div class="fb" id="f-${k(e,i)}"></div>`).join('')}</div>
+    <details style="margin-top:8px"><summary class="hintb">подсказки к пропускам</summary>${e.items.map((it,i)=>`<div class="hint">(${i+1}) ${esc(it.hint)}</div>`).join('')}</details>`;
+  }
+  else body+=e.items.map((it,i)=>renderItem(e,it,i)).join('');
+  return `<div class="card" id="c-${e.id}"><h3>${esc(e.title)}</h3><p class="ins">${esc(e.instr)}</p>${body}
+  <div class="bar"><button class="btn" data-check="${e.id}">Check</button><span class="score" id="s-${e.id}"></span><span class="msg" id="m-${e.id}"></span></div></div>`;
+};
+
+const tasks=document.getElementById('tasks');
+tasks.innerHTML=`<h2 class="book">Grammar &amp; Vocabulary for CAE/CPE<small>Unit 7 · Section 2 · Inversion after negative adverbs · pp. 118–119</small></h2>`+
+ EX.filter(e=>e.book===1).map(renderEx).join('')+
+ `<h2 class="book">Advanced Language Practice<small>Grammar 13 · Inversion · pp. 78–84</small></h2>`+
+ EX.filter(e=>e.book===2).map(renderEx).join('');
+
+const byId=id=>EX.find(e=>e.id===id);
+const renderBank=e=>{
+  const box=document.querySelector(`[data-bank="${e.id}"]`);if(!box)return;
+  const uniq=[...new Set(e.bank)];
+  box.innerHTML=uniq.map(w=>{const have=e.bank.filter(x=>x===w).length;const used=e.items.filter((it,i)=>norm(S[k(e,i)])===norm(w)).length;
+    return `<button class="chip" data-w="${esc(w)}" data-e="${e.id}" ${used>=have?'disabled':''}>${esc(w)}${have>1?' ×'+(have-used):''}</button>`}).join('');
+};
+EX.forEach(renderBank);
+const lastFocus={};
+
+const total=()=>EX.reduce((a,e)=>a+e.items.length,0);
+const updateRing=()=>{
+  const T=total();const ok=EX.reduce((a,e)=>a+(R[e.id]?R[e.id].ok:0),0);
+  const p=Math.round(ok/T*100);
+  document.getElementById('pct').textContent=p+'%';document.getElementById('cnt').textContent=ok+' / '+T;
+  document.getElementById('arc').setAttribute('stroke-dashoffset',(314.16*(1-ok/T)).toFixed(1));
+  return ok===T;
+};
+
+const paint=(e,res)=>{
+  e.items.forEach((it,i)=>{
+    const id=k(e,i),f=document.getElementById('f-'+id),r=res?res[i]:null;
+    const els=e.type==='multi'?[]:[...document.querySelectorAll(`[data-k="${id}"]`)];
+    els.forEach(x=>x.classList.remove('ok','bad'));
+    if(e.type==='multi')it.opts.forEach((o,j)=>document.getElementById(`o-${id}-${L[j]}`).classList.remove('ok','bad','miss'));
+    if(!f)return;f.className='fb';f.textContent='';
+    if(!r)return;
+    const pre=e.type==='passage'?`(${i+1}) `:'';
+    if(r==='empty'){f.classList.add('e');f.textContent=pre+'Попробуй сама — выполни и проверь ещё раз';return}
+    if(e.type==='multi'){const sel=S[id]||[];it.opts.forEach((o,j)=>{const l=L[j],el=document.getElementById(`o-${id}-${l}`);
+      if(sel.includes(l))el.classList.add(it.key.includes(l)?'ok':'bad');else if(r==='bad'&&it.key.includes(l))el.classList.add('miss')})}
+    els.forEach(x=>x.classList.add(r));
+    if(r==='ok'){f.classList.add('g');f.textContent=pre+'Верно!'}
+    else{f.classList.add('r');f.textContent=pre+'Правильно: '+showAns(e,it)}
+  });
+};
+
+const check=e=>{
+  const res=e.items.map((it,i)=>{const v=S[k(e,i)];return isEmpty(e,v)?'empty':(isOk(e,it,v)?'ok':'bad')});
+  const m=document.getElementById('m-'+e.id),s=document.getElementById('s-'+e.id);
+  if(res.every(r=>r==='empty')){paint(e,null);s.textContent='';m.textContent='Сначала выполни задание — потом проверим';return}
+  const ok=res.filter(r=>r==='ok').length;
+  R[e.id]={ok,total:e.items.length,checks:((R[e.id]&&R[e.id].checks)||0)+1,res};
+  paint(e,res);
+  s.textContent=ok+' / '+e.items.length;
+  m.textContent=ok===e.items.length?'Безупречно!':(res.includes('empty')?'Есть пропуски — заполни их':'');
+  save();
+  if(updateRing())celebrate();else if(ok===e.items.length)burst(60);
+  buildReport();
+};
+
+const buildReport=()=>{
+  const T=total();const ok=EX.reduce((a,e)=>a+(R[e.id]?R[e.id].ok:0),0);
+  let t=`Inversion — моя HW (CAE/CPE Unit 7 + ALP Grammar 13)\nИтого: ${ok}/${T} (${Math.round(ok/T*100)}%)\n\n`;
+  EX.forEach(e=>{t+=R[e.id]?`${e.name}: ${R[e.id].ok}/${e.items.length} (проверок: ${R[e.id].checks})\n`:`${e.name}: не проверено\n`});
+  let errs='';
+  EX.forEach(e=>e.items.forEach((it,i)=>{const v=S[k(e,i)];
+    if(isEmpty(e,v)||!isOk(e,it,v))errs+=`[${e.name} ${e.type==='passage'?'('+(i+1)+')':L[i]}] ${qText(e,it,i)}\n   моё: ${showMine(e,it,v)}\n   правильно: ${showAns(e,it)}\n`}));
+  t+='\n❌ Ошибки и пропуски\n'+(errs||'Нет — всё верно!\n');
+  document.getElementById('rep').value=t;
+};
+
+const setVal=(id,val)=>{S[id]=val;save();buildReport()};
+
+tasks.addEventListener('input',ev=>{const x=ev.target;
+  if(x.dataset.k){setVal(x.dataset.k,x.value);const e=byId(x.dataset.k.replace(/-\d+$/,''));if(e.bank)renderBank(e)}
+  if(x.dataset.m){const id=x.dataset.m;const sel=new Set(S[id]||[]);x.checked?sel.add(x.value):sel.delete(x.value);setVal(id,[...sel])}
+});
+tasks.addEventListener('change',ev=>{const x=ev.target;if(x.tagName==='SELECT'&&x.dataset.k)setVal(x.dataset.k,x.value)});
+tasks.addEventListener('focusin',ev=>{const x=ev.target;if(x.dataset&&x.dataset.k&&x.tagName==='INPUT')lastFocus[x.dataset.k.replace(/-\d+$/,'')]=x});
+tasks.addEventListener('click',ev=>{
+  const b=ev.target.closest('button');if(!b)return;
+  if(b.dataset.check){check(byId(b.dataset.check));return}
+  if(b.dataset.h){const h=document.getElementById('h-'+b.dataset.h);h.hidden=!h.hidden;return}
+  if(b.dataset.c){const id=b.dataset.c;setVal(id,+b.dataset.j);b.parentNode.querySelectorAll(`[data-c="${id}"]`).forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.a){const id=b.dataset.a;setVal(id,b.dataset.v);b.parentNode.querySelectorAll(`[data-a="${id}"]`).forEach(x=>x.classList.toggle('on',x===b));return}
+  if(b.dataset.w){const e=byId(b.dataset.e);const inputs=[...document.querySelectorAll(`#c-${e.id} input[data-k]`)];
+    let t=lastFocus[e.id];if(!t||t.value.trim())t=inputs.find(x=>!x.value.trim());if(!t)return;
+    const w=b.dataset.w;const n=t.closest('.passage')?w:(t.dataset.k.endsWith('-0')||!t.previousElementSibling?w.charAt(0).toUpperCase()+w.slice(1):w);
+    t.value=n;setVal(t.dataset.k,n);renderBank(e);lastFocus[e.id]=null;}
+});
+
+EX.forEach(e=>{if(R[e.id]&&R[e.id].res){paint(e,R[e.id].res);document.getElementById('s-'+e.id).textContent=R[e.id].ok+' / '+e.items.length}});
+updateRing();buildReport();
+
+document.querySelector('.tabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['tasks','rules','report'].forEach(s=>document.getElementById(s).hidden=s!==b.dataset.t);
+  if(b.dataset.t==='report')buildReport();window.scrollTo({top:document.querySelector('.tabs').offsetTop,behavior:'smooth'})});
+
+const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',2600)};
+document.getElementById('copy').addEventListener('click',()=>{const ta=document.getElementById('rep');buildReport();
+  const fall=()=>{ta.focus();ta.select();toast('Текст выделен — нажми «Копировать»')};
+  try{navigator.clipboard.writeText(ta.value).then(()=>toast('Скопировано! Пришли мне в чат'),fall)}catch(e){fall()}});
+const rq=document.getElementById('resetq');
+document.getElementById('reset').addEventListener('click',()=>rq.hidden=false);
+document.getElementById('resno').addEventListener('click',()=>rq.hidden=true);
+document.getElementById('resyes').addEventListener('click',()=>{S={};R={};save();location.reload()});
+
+/* glitter */
+const sp=document.getElementById('spark'),sx=sp.getContext('2d');let dots=[];
+const sizeSp=()=>{const r=sp.getBoundingClientRect();sp.width=r.width*devicePixelRatio;sp.height=r.height*devicePixelRatio;
+  dots=Array.from({length:Math.round(r.width/9)},()=>({x:Math.random()*sp.width,y:Math.random()*sp.height,s:(Math.random()*2.2+.8)*devicePixelRatio,p:Math.random()*6.28,v:Math.random()*.04+.015,g:Math.random()<.3}))};
+const star=(c,x,y,r,a,col)=>{c.globalAlpha=a;c.fillStyle=col;c.beginPath();c.moveTo(x,y-r*2.4);c.quadraticCurveTo(x,y,x+r*2.4,y);c.quadraticCurveTo(x,y,x,y+r*2.4);c.quadraticCurveTo(x,y,x-r*2.4,y);c.quadraticCurveTo(x,y,x,y-r*2.4);c.fill()};
+const tw=()=>{sx.clearRect(0,0,sp.width,sp.height);dots.forEach(d=>{d.p+=d.v;const a=Math.max(0,Math.sin(d.p));star(sx,d.x,d.y,d.s*a,a,d.g?'#ffe3a0':'#fff')});requestAnimationFrame(tw)};
+const spRO=new ResizeObserver(sizeSp);spRO.observe(sp);tw();
+
+/* confetti */
+const fx=document.getElementById('fx'),fc=fx.getContext('2d');let parts=[],run=false;
+const burst=n=>{fx.width=innerWidth;fx.height=innerHeight;const cols=['#ff3e9b','#ff9ccc','#e6b450','#ffd6ea','#d6168a','#fff'];
+  for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:-Math.random()*14-4,r:Math.random()*5+3,c:cols[i%cols.length],l:120+Math.random()*60,rot:Math.random()*6});
+  if(!run){run=true;loop()}};
+const loop=()=>{fc.clearRect(0,0,fx.width,fx.height);parts.forEach(p=>{p.vy+=.35;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.l--;p.rot+=.1;star(fc,p.x,p.y,p.r/2.4*(1+Math.sin(p.rot)*.4),Math.min(1,p.l/40),p.c)});
+  parts=parts.filter(p=>p.l>0);if(parts.length)requestAnimationFrame(loop);else{run=false;fc.clearRect(0,0,fx.width,fx.height)}};
+const celebrate=()=>{let n=0;const t=setInterval(()=>{burst(120);if(++n>4)clearInterval(t)},450);toast('Всё верно! Ты звезда инверсии ✨')};
+}
+</script>
+</body>
+</html>
