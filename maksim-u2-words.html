@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "gamer",
+  teacher: "",
+  title: "⛏️ Minecraft Review 2: слова Unit 2 + работа над ошибками",
+  intro: "Привет, **Максим**! Это второй уровень Unit 2 ⛏️ Повторяем **все слова юнита**: одежда, причёски, характер, профессии, *make / do / take*, учёба и экзамены. А ещё разбираем ошибки из прошлой домашки: **have to / had to / must / mustn't / could** и советы. Собери все алмазы 💎!",
+  celebrate: { text: "Achievement unlocked: Diamond Master! 💎", emoji: "⛏️", rain: ["💎","⛏️","🟩","🧱","🍎"], btn: "Respawn ✨", fx: "both" },
+
+  rules: [
+    { title: "must / mustn't / have to / don't have to",
+      text: "**must / have to** — надо, обязательно. **mustn't** — НЕЛЬЗЯ, запрещено! **don't have to** — НЕ обязательно, можно не делать. С he / she / it: **has to**, вопрос — **Does** he have to…? Краткий ответ: Yes, I **do**. / Yes, he **does**.",
+      examples: ["You mustn't jump into lava! (нельзя)", "It's Saturday. You don't have to get up early. (не обязательно)", "Does Steve have to sleep? — Yes, he does."],
+      mistake: "❌ You don't have to stand next to a creeper. → ✅ You mustn't stand next to a creeper. (это запрет!)" },
+    { title: "had to / could / couldn't — прошлое",
+      text: "О прошлом: **had to** (пришлось, надо было) — для всех лиц. **could** — мог, умел. **couldn't** — не мог. Вопрос: **Did** you have to…? — Yes, I **did**.",
+      examples: ["Yesterday I had to revise for a test.", "I could swim when I was six.", "It was dark, so I couldn't see.", "Did you have to walk? — Yes, I did."],
+      mistake: "❌ Yesterday he has to walk. → ✅ Yesterday he had to walk." },
+    { title: "make / do / take",
+      text: "**make**: a mess, breakfast / lunch / dinner, your bed. **do**: homework, the dishes, the shopping, your best, well / badly. **take**: notes, an exam, a photo, the bus, medicine.",
+      examples: ["Don't make a mess!", "I do the dishes after dinner.", "He did well in the test.", "I take notes in class."],
+      mistake: "❌ make the dishes → ✅ do the dishes; ❌ make notes → ✅ take notes" },
+    { title: "Советы: should / Why don't you…? / What about…?",
+      text: "**should + глагол** (без to!). **Why don't you + глагол?** **What about + глагол-ing?** Спросить совет: **What should I wear?** (should стоит перед I).",
+      examples: ["You should have a haircut.", "Why don't you wear your new hoodie?", "What about wearing your striped T-shirt?", "What should I wear to the party?"],
+      mistake: "❌ you should to have → ✅ you should have; ❌ What about wear → ✅ What about wearing" },
+    { title: "Реакции: Poor you! / Lucky you!",
+      text: "**Poor you!** — бедняга! (случилось плохое). **Lucky you!** — везёт тебе! (случилось хорошее). **How embarrassing!** — как неловко!",
+      examples: ["A creeper blew up my house! — Poor you!", "I found ten diamonds! — Lucky you!"],
+      mistake: "❌ My house exploded! — Lucky you! → ✅ Poor you!" }
+  ],
+
+  words: [
+    ["hard-working", "трудолюбивый", "/ˌhɑːdˈwɜːkɪŋ/"],
+    ["lazy", "ленивый", "/ˈleɪzi/"],
+    ["patient", "терпеливый", "/ˈpeɪʃnt/"],
+    ["impatient", "нетерпеливый", "/ɪmˈpeɪʃnt/"],
+    ["honest", "честный", "/ˈɒnɪst/", "h не читается"],
+    ["dishonest", "нечестный", "/dɪsˈɒnɪst/"],
+    ["polite", "вежливый", "/pəˈlaɪt/"],
+    ["rude", "грубый", "/ruːd/"],
+    ["generous", "щедрый", "/ˈdʒenərəs/"],
+    ["selfish", "эгоистичный", "/ˈselfɪʃ/"],
+    ["shy", "застенчивый", "/ʃaɪ/"],
+    ["talkative", "болтливый", "/ˈtɔːkətɪv/"],
+    ["disorganised", "неорганизованный", "/dɪsˈɔːɡənaɪzd/"],
+    ["well-paid", "хорошо оплачиваемый", "/ˌwelˈpeɪd/"],
+    ["badly paid", "плохо оплачиваемый", "/ˌbædli ˈpeɪd/"],
+    ["challenging", "сложный, трудный (но интересный)", "/ˈtʃælɪndʒɪŋ/"],
+    ["dangerous", "опасный", "/ˈdeɪndʒərəs/"],
+    ["safe", "безопасный", "/seɪf/"],
+    ["architect", "архитектор", "/ˈɑːkɪtekt/"],
+    ["firefighter", "пожарный", "/ˈfaɪəfaɪtə/"],
+    ["engineer", "инженер", "/ˌendʒɪˈnɪə/"],
+    ["journalist", "журналист", "/ˈdʒɜːnəlɪst/"],
+    ["tour guide", "гид, экскурсовод", "/ˈtʊə ɡaɪd/"],
+    ["computer programmer", "программист", "/kəmˈpjuːtə ˈprəʊɡræmə/"],
+    ["curly hair", "кудрявые волосы", "/ˈkɜːli heə/"],
+    ["spiky hair", "волосы ёжиком", "/ˈspaɪki heə/"],
+    ["dyed hair", "крашеные волосы", "/daɪd heə/"],
+    ["bald", "лысый", "/bɔːld/"],
+    ["beard", "борода", "/bɪəd/"],
+    ["moustache", "усы", "/məˈstɑːʃ/"],
+    ["checked", "в клетку", "/tʃekt/"],
+    ["striped", "в полоску", "/straɪpt/"],
+    ["spotted", "в горошек", "/ˈspɒtɪd/"],
+    ["baggy", "мешковатый", "/ˈbæɡi/"],
+    ["tight", "облегающий, тесный", "/taɪt/"],
+    ["revise for a test", "повторять к контрольной", "/rɪˈvaɪz/"],
+    ["pass an exam", "сдать экзамен", "/pɑːs/"],
+    ["fail an exam", "провалить экзамен", "/feɪl/"],
+    ["do well", "хорошо справиться", "/duː wel/"],
+    ["do badly", "плохо справиться", "/duː ˈbædli/"],
+    ["take notes", "делать записи, конспектировать", "/teɪk nəʊts/"],
+    ["hand in homework", "сдать домашнюю работу", "/hænd ɪn/"],
+    ["copy someone's work", "списать чужую работу", "/ˈkɒpi/"]
+  ],
+
+  tasks: [
+    /* 1. РАЗМИНКА */
+    { part: "warmup", type: "wordfall", title: "⛏️ Словопад: блоки падают!", count: 12, speed: 7, dir: "en-ru" },
+
+    /* 2. РАБОТА НАД ОШИБКАМИ */
+    { part: "review", type: "mistakes", title: "🧟 Работа над ошибками", count: 8, rule: [0, 1, 2],
+      items: [
+        { q: "You ___ touch lava. It's very dangerous!", o: ["mustn't", "don't have to"], a: 0 },
+        { q: "It's Sunday! You ___ get up early. 😴", o: ["don't have to", "mustn't"], a: 0 },
+        { q: "You ___ copy your friend's work in the test!", o: ["mustn't", "don't have to"], a: 0 },
+        { q: "___ your cat Thomas have to eat every day?", o: ["Does", "Do"], a: 0 },
+        { q: "Do you have to do homework every day? — Yes, I ___.", o: ["do", "have", "am"], a: 0 },
+        { q: "Last night I ___ revise for a test, so I didn't play Roblox.", o: ["had to", "have to", "must"], a: 0 },
+        { q: "The server was down, so I ___ play Minecraft yesterday.", o: ["couldn't", "could", "mustn't"], a: 0 },
+        { q: "When I was eight, I ___ play the drums a little.", o: ["could", "had", "must"], a: 0 },
+        { q: "___ you have to walk home yesterday? — Yes, I did.", o: ["Did", "Do", "Could"], a: 0 },
+        { q: "While I was building a house, a zombie suddenly ___. (appear)", a: ["appeared"] },
+        { q: "Can you ___ the dishes, please? (make / do / take)", a: ["do"] },
+        { q: "Don't ___ a mess in my room! (make / do / take)", a: ["make"] },
+        { q: "I always ___ notes in my English lessons. (make / do / take)", a: ["take"] },
+        { q: "The opposite of «honest» is ___.", a: ["dishonest"] },
+        { q: "The opposite of «patient» is ___.", a: ["impatient"] },
+        { q: "My friend found 20 diamonds! — ___ him!", o: ["Lucky", "Poor"], a: 0 }
+      ] },
+
+    /* 3. ПОВТОРЯЕМ СЛОВА */
+    { part: "words", type: "vocab", title: "🧱 Повторяем слова", count: 10 },
+
+    /* 4. ОТРАБОТКА */
+    { part: "practice", type: "race", title: "🛤️ Гонка на вагонетке: make, do, take", rule: 2,
+      items: [
+        { q: "___ the dishes", o: ["do", "make", "take"], a: 0 },
+        { q: "___ a mess", o: ["make", "do", "take"], a: 0 },
+        { q: "___ notes", o: ["take", "make", "do"], a: 0 },
+        { q: "___ your bed", o: ["make", "do", "take"], a: 0 },
+        { q: "___ the shopping", o: ["do", "make", "take"], a: 0 },
+        { q: "___ an exam", o: ["take", "make", "do"], a: 0 },
+        { q: "___ your best", o: ["do", "make", "take"], a: 0 },
+        { q: "___ breakfast", o: ["make", "do", "take"], a: 0 },
+        { q: "___ the bus", o: ["take", "make", "do"], a: 0 },
+        { q: "He ___ badly in the test. 😢", o: ["did", "made", "took"], a: 0 },
+        { q: "___ a photo", o: ["take", "make", "do"], a: 0 },
+        { q: "___ medicine", o: ["take", "do", "make"], a: 0 }
+      ] },
+
+    { part: "practice", type: "match", title: "📚 Школа деревни: учёба и экзамены", instruction: "Соедини выражение и перевод.",
+      pairs: [
+        ["pass an exam", "сдать экзамен"],
+        ["fail an exam", "провалить экзамен"],
+        ["do well", "хорошо справиться"],
+        ["do badly", "плохо справиться"],
+        ["revise for a test", "повторять к контрольной"],
+        ["take notes", "конспектировать"],
+        ["hand in homework", "сдать домашку"],
+        ["copy someone's work", "списать"],
+        ["get a bad mark", "получить плохую оценку"]
+      ], tip: "pass — сдать, fail — провалить; do well / badly — справиться хорошо / плохо" },
+
+    { part: "practice", type: "memory", title: "🧩 Мемори: противоположности", count: 8, time: 120,
+      pairs: [
+        ["patient", "impatient"],
+        ["honest", "dishonest"],
+        ["polite", "rude"],
+        ["friendly", "unfriendly"],
+        ["kind", "unkind"],
+        ["organised", "disorganised"],
+        ["hard-working", "lazy"],
+        ["generous", "selfish"],
+        ["well-paid", "badly paid"],
+        ["dangerous", "safe"]
+      ] },
+
+    { part: "practice", type: "order", title: "🗨️ Собери совет", instruction: "Собери вопрос или совет. Не забудь: в вопросе should стоит перед I!", rule: 3,
+      items: [
+        "What should I wear to the party?",
+        "Why don't you put on your striped hoodie?",
+        "What about wearing your baggy jeans?",
+        "You shouldn't wear tight trainers.",
+        "In my opinion, you should have a haircut."
+      ], tip: "should + глагол без to; What about + -ing; Why don't you + глагол" },
+
+    { part: "practice", type: "chat", title: "🧑‍🌾 Житель деревни просит совета", rule: [3, 4],
+      who: { name: "Villager Bob", avatar: "🧑‍🌾" },
+      script: [
+        { say: "Hi Maksim! Guess what happened yesterday! A creeper blew up my house! 💥" },
+        { me: [
+          { t: "Poor you! What happened next?", ok: true, reply: "I had to sleep in a hole! 😩 And tomorrow is my friend's birthday party. I need your advice." },
+          { t: "Lucky you! What happened next?", fb: "💡 Случилось плохое — говорим Poor you! Lucky you! — когда случилось хорошее." }
+        ] },
+        { say: "What should I wear? I've only got an old checked shirt…" },
+        { me: [
+          { t: "Why don't you wear your smart jacket?", ok: true, reply: "Hmm, good idea! But it's a bit tight…" },
+          { t: "Why don't you to wear your smart jacket?", fb: "💡 Why don't you + глагол без to: Why don't you wear…" },
+          { t: "What about wear your smart jacket?", fb: "💡 После What about нужен -ing: What about wearing…" }
+        ] },
+        { me: [
+          { t: "What about wearing your striped hoodie? It's baggy and comfortable.", ok: true, reply: "Yes! I love my striped hoodie! 😃 And my hair? It's very long and curly." },
+          { t: "What about to wear your striped hoodie?", fb: "💡 What about + -ing, без to: What about wearing…" }
+        ] },
+        { me: [
+          { t: "In my opinion, you should have a haircut.", ok: true, reply: "OK, I'll go to the hairdresser. Maybe spiky hair? 😎" },
+          { t: "In my opinion, you should to have a haircut.", fb: "💡 После should глагол без to: you should have…" },
+          { t: "In my opinion, you should having a haircut.", fb: "💡 После should просто глагол: you should have…" }
+        ] },
+        { say: "And guess what? I'm getting a new job! I'm going to be a firefighter! 🚒" },
+        { me: [
+          { t: "Wow! It's an exciting but dangerous job!", ok: true, reply: "Yes! But it's well-paid. Thanks for your advice, Maksim! 💚" },
+          { t: "Wow! It's a safe and boring job!", fb: "💡 Пожарный — это dangerous (опасно) и exciting, а не safe и boring 🔥" }
+        ] }
+      ] },
+
+    { part: "practice", type: "millionaire", title: "💎 Кто хочет стать миллионером? (алмазным!)",
+      items: [
+        { q: "A person who designs buildings is an ___.", o: ["architect", "engineer", "journalist", "dentist"], a: 0 },
+        { q: "A person who writes computer programs is a ___.", o: ["computer programmer", "secretary", "cleaner", "tour guide"], a: 0 },
+        { q: "My grandpa has got no hair. He's ___.", o: ["bald", "curly", "spiky", "dyed"], a: 0 },
+        { q: "Hair on a man's chin is a ___.", o: ["beard", "moustache", "fringe", "bald"], a: 0 },
+        { q: "A shirt with little squares is ___.", o: ["checked", "striped", "spotted", "floral"], a: 0 },
+        { q: "Big, loose clothes are ___.", o: ["baggy", "tight", "smart", "plain"], a: 0 },
+        { q: "Before a test you should ___ for it.", o: ["revise", "take", "make", "fail"], a: 0 },
+        { q: "She never says «please» or «thank you». She's ___.", o: ["rude", "polite", "kind", "shy"], a: 0 },
+        { q: "He works all day and never stops. He's ___.", o: ["hard-working", "lazy", "talkative", "selfish"], a: 0 },
+        { q: "A job that is difficult but interesting is ___.", o: ["challenging", "boring", "easy", "badly paid"], a: 0 }
+      ] },
+
+    { part: "practice", type: "escape", title: "🕳️ Escape Room: побег из шахты",
+      story: "Ты застрял в глубокой шахте 🕳️ Чтобы открыть каждую дверь, введи правильный ответ. Осторожно — внизу лава! 🔥",
+      rooms: [
+        { q: "🚪 Дверь 1: «You ___ dig straight down. You can fall into lava!»", o: ["mustn't", "don't have to", "has to"], a: 0 },
+        { q: "📦 Сундук открывается словом-противоположностью к «polite».", a: ["impolite", "rude"], hint: "im… или 4 буквы на r" },
+        { q: "🛤️ Вагонетка сломалась вчера, so we ___ walk. (have to — в прошлом)", a: ["had to"], hint: "прошлое от have to" },
+        { q: "🧑‍🌾 Житель кричит: «Don't ___ a mess in my mine!»", o: ["make", "do", "take"], a: 0 },
+        { q: "🔦 It was very dark, so I ___ see the exit.", o: ["couldn't", "could", "mustn't"], a: 0 },
+        { q: "📜 Переведи на английский: «провалить экзамен» — ___ an exam", a: ["fail"], hint: "противоположность pass" },
+        { q: "💎 Последняя дверь: «___ Steve have to find food every day?»", o: ["Does", "Do", "Is"], a: 0 }
+      ] },
+
+    /* 5. ФИНАЛ */
+    { part: "final", type: "detective", title: "🕵️ Детектив: кто сломал сервер Максима?",
+      case: "Дело №2: Пропавший мир",
+      story: "Вчера вечером Максим строил огромный замок в Minecraft 🏰 Он пошёл на баскетбол, а когда вернулся — замок исчез, а на сервере кто-то сменил пароль! 😱 Подозреваемых трое. Ответь на вопросы и собери улики.",
+      steps: [
+        { q: "Kolya says: «I ___ play yesterday evening. I had to revise for a maths test.»", o: ["couldn't", "could", "must"], a: 0, clue: "🧾 Коля весь вечер повторял математику — у него есть конспект." },
+        { q: "Thomas the cat ___ type a password. He's a cat! 🐱", o: ["can't", "has to", "must"], a: 0, clue: "🐾 На клавиатуре следы лап, но кот не умеет печатать пароли." },
+        { q: "Diana says: «I was very bored, so I ___ do something fun.»", o: ["had to", "have to", "mustn't"], a: 0, clue: "📱 Диана оставила телефон рядом с компьютером Максима." },
+        { q: "The new password is «Kino123». Only Maksim's family knows his favourite band. The thief wasn't ___ — he or she didn't tell the truth!", o: ["honest", "shy", "bald", "baggy"], a: 0, clue: "🎸 Пароль — название любимой группы Максима, а её знает только семья." },
+        { q: "Diana says: «Sorry! You ___ leave your computer on next time!»", o: ["mustn't", "don't have to", "does"], a: 0, clue: "💬 Диана сама признаётся, что компьютер был включён и без присмотра." }
+      ],
+      suspects: [
+        { name: "Kolya", emoji: "🧑", desc: "друг Максима, тоже играет в Minecraft" },
+        { name: "Thomas", emoji: "🐱", desc: "кот, любит спать на клавиатуре" },
+        { name: "Diana", emoji: "👧", desc: "сестра Максима, ей было скучно" }
+      ],
+      culprit: 2,
+      solution: "Это была Диана! 👧 Ей было скучно, компьютер был включён, и она «пошутила»: спрятала замок и поставила пароль Kino123. Коля в это время повторял математику, а Thomas просто спал на клавиатуре 🐱💤 Замок спасён! 🏰💎" }
+  ]
+});
+</script>
+</body></html>
