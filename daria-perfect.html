@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Дарья", nameEn: "Daria", gender: "f",
+  theme: "pink",
+  colors: { accent: "#e58fa8", accent2: "#f6d5dc", soft: "#fdf2f4" },
+  teacher: "",
+  title: "Present Perfect · Past Simple · Past Perfect",
+  intro: "Дарья, сегодня разбираем **три прошедших времени**: Present Perfect, Past Simple и Past Perfect, а ещё *since / for* и маркеры времён. Путаница Past Simple и Present Perfect — одна из **самых частых ошибок на ЕГЭ** в заданиях 19–24. Если сомневаетесь — открывайте вкладку «Подсказка». И не забудьте **выучить неправильные глаголы** 💗",
+  celebrate: { text: "Perfect, Daria! Всё верно — вы умница ✨", emoji: "🎀", rain: ["🎀", "🌸", "💗", "✨", "👗"], btn: "Ура!", fx: "both" },
+
+  rules: [
+    { title: "Present Perfect или Past Simple",
+      text: "**Present Perfect** (have/has + V3) — действие в прошлом, но важен **результат или опыт сейчас**; время не названо или период ещё не закончился (today, this week). **Past Simple** (V2 / did) — действие с **точным временем** или в законченном периоде (yesterday, in 2020, when I was a child). Вопрос *When…?* — всегда Past Simple.",
+      examples: ["I have seen this film twice. — опыт, когда — неважно", "I saw it last Friday. — понятно, когда", "She has lost her phone. — телефона до сих пор нет", "She has gone to Milan. — она сейчас там", "She has been to Milan. — была и вернулась"],
+      mistake: "❌ I have seen it yesterday. ✅ I saw it yesterday." },
+    { title: "Past Perfect",
+      text: "**had + V3** — действие, которое случилось **раньше другого действия в прошлом** («предпрошедшее»). Часто с *by the time, when, before, after, already, never … before*.",
+      examples: ["When we arrived, the film had already started. — сначала начался фильм, потом пришли мы", "When we arrived, the film started. — мы пришли, и тут фильм начался", "I had never been to Paris before 2024."],
+      mistake: "❌ When I came, she has left. ✅ When I came, she had left." },
+    { title: "since или for",
+      text: "**for** + период (сколько времени): for two years, for ages, for a week. **since** + точка отсчёта (с какого момента): since 2020, since Monday, since I was ten. Чаще всего — с Present Perfect.",
+      examples: ["I have known her for five years.", "I have known her since 2021.", "It's two years since I last saw him."],
+      mistake: "❌ I live here since 2020. ✅ I have lived here since 2020." },
+    { title: "Маркеры времён",
+      text: "Маркеры — слова-подсказки, по которым видно время.",
+      examples: ["Past Simple: yesterday, last week / year, … ago, in 2020, when…?", "Present Perfect: already, just, yet, ever, never, recently, lately, so far, since, for, today / this week (если ещё не закончились)", "Past Perfect: by the time, before, after, already / just / never — когда рассказ о прошлом"],
+      mistake: "❌ I have bought it two days ago. ✅ I bought it two days ago." },
+    { title: "Неправильные глаголы",
+      text: "**V1 — V2 — V3.** V2 — для Past Simple (I *wore*). V3 — после have / has / had (I have *worn*, I had *worn*).",
+      examples: ["choose — chose — chosen", "wear — wore — worn", "buy — bought — bought", "forget — forgot — forgotten"],
+      mistake: "❌ I have wore this dress. ✅ I have worn this dress." },
+    { title: "Где стоят already, yet, just",
+      text: "**already, just, ever, never** — между вспомогательным глаголом (have / has / had) и V3. **yet** — в конце предложения, только в вопросах и отрицаниях. already иногда ставят и в конец — для удивления: *Has the film started already?*",
+      examples: ["I have already seen it.", "She has just left.", "Have you ever been to Milan?", "I haven't finished yet.", "Have you finished yet?", "When we came, the film had already started."],
+      mistake: "❌ I have seen already it. ❌ I haven't yet finished it (так говорят редко). ✅ I haven't finished it yet." }
+  ],
+
+  words: [
+    ["already", "уже", "/ɔːlˈredi/", "ставится между have и V3"],
+    ["yet", "ещё (не); уже (в вопросе)", "/jet/", "в конце предложения"],
+    ["just", "только что", "/dʒʌst/", ""],
+    ["ever", "когда-либо", "/ˈevə/", ""],
+    ["never", "никогда", "/ˈnevə/", ""],
+    ["recently", "недавно", "/ˈriːsntli/", "ударение на 1-й слог"],
+    ["lately", "в последнее время", "/ˈleɪtli/", ""],
+    ["so far", "пока что, на данный момент", "/səʊ fɑː/", ""],
+    ["ago", "тому назад", "/əˈɡəʊ/", "после периода: two days ago"],
+    ["by the time", "к тому времени как", "/baɪ ðə taɪm/", "часто + Past Perfect"],
+    ["premiere", "премьера", "/ˈpremieə/", "ударение на 1-й слог"],
+    ["release", "выпускать (фильм, песню)", "/rɪˈliːs/", ""],
+    ["outfit", "образ, наряд", "/ˈaʊtfɪt/", ""],
+    ["runway", "подиум", "/ˈrʌnweɪ/", ""],
+    ["wardrobe", "гардероб", "/ˈwɔːdrəʊb/", ""],
+    ["sold out", "распродан", "/səʊld aʊt/", ""]
+  ],
+
+  tasks: [
+    /* 1. РАЗМИНКА */
+    { part: "warmup", type: "wordfall", title: "Словопад", count: 6, speed: 7, dir: "en-ru" },
+
+    /* 2. РАБОТА НАД ОШИБКАМИ */
+    { part: "review", type: "mistakes", count: 4, items: [
+      { q: "She ___ to the cinema every Friday. (go)", a: ["goes"] },
+      { q: "Last summer my sister ___ a job in a clothes shop. (find)", a: ["found"] },
+      { q: "I'm really interested ___ fashion.", o: ["in", "on", "at"], a: 0 },
+      { q: "The premiere starts ___ 7 pm ___ Saturday.", o: ["at / on", "in / at", "on / in"], a: 0 }
+    ] },
+
+    /* 3. ПОВТОРЯЕМ СЛОВА */
+    { part: "words", type: "vocab", count: 6, mode: "match" },
+
+    /* 4. ОТРАБОТКА */
+    { part: "practice", type: "choice", rule: 0,
+      title: "Present Perfect или Past Simple?",
+      instruction: "Выберите правильный вариант. Обращайте внимание на смысл: есть ли точное время? важен ли результат сейчас?",
+      tip: "Повторите: точное время в прошлом → Past Simple; опыт / результат сейчас → Present Perfect.",
+      items: [
+        { q: "I ___ this film three times, and I still love it.", o: ["have seen", "saw"], a: 0 },
+        { q: "I ___ this film three times when I was a child.", o: ["have seen", "saw"], a: 1 },
+        { q: "— Where's Kate? — She ___ to Milan for Fashion Week. She'll be back on Monday.", o: ["has gone", "has been", "went"], a: 0 },
+        { q: "Kate ___ to Milan twice, so she knows all the best shops there.", o: ["has gone", "has been", "went"], a: 1 },
+        { q: "When ___ your first pair of heels?", o: ["have you bought", "did you buy"], a: 1 },
+        { q: "Zendaya ___ in a lot of films. (она продолжает сниматься)", o: ["has starred", "starred"], a: 0 },
+        { q: "Audrey Hepburn ___ in a lot of films. (её уже нет в живых)", o: ["has starred", "starred"], a: 1 },
+        { q: "Oh no, I ___ my phone! Can you help me find it?", o: ["have lost", "lost"], a: 0 }
+      ] },
+
+    { part: "practice", type: "gaps", rule: 0,
+      title: "Диалог о кинофестивале",
+      instruction: "Поставьте глаголы в скобках в Present Perfect или Past Simple.",
+      tip: "Ищите маркеры: ever, just, yet, since → Present Perfect; last autumn, ago, yesterday → Past Simple.",
+      items: [
+        "— {Have you ever been} to a film festival, Daria? (you / ever / be)",
+        "— Yes! I {went} to one in Moscow last autumn. (go)",
+        "— Cool! {Did you see} any stars there? (you / see)",
+        "— Guess what? My favourite actress {has just released} a new film! (just / release)",
+        "— I know! I {haven't watched|have not watched} it yet. (not watch)",
+        "— I {bought} two tickets for Saturday two days ago. Will you join me? (buy)",
+        "— Of course! I {have wanted} to see it since the first trailer came out. (want)"
+      ] },
+
+    { part: "practice", type: "rewrite", rule: 1,
+      title: "Past Perfect: что было раньше?",
+      instruction: "Соедините два действия в одно предложение, начиная со слов из подсказки. То, что случилось раньше, поставьте в Past Perfect.",
+      tip: "Повторите: had + V3 — для действия, которое было РАНЬШЕ другого действия в прошлом.",
+      items: [
+        { q: "The film started. Then we arrived at the cinema.", hint: "When we arrived at the cinema, the film…",
+          a: ["When we arrived at the cinema, the film had already started", "When we arrived at the cinema, the film had started"] },
+        { q: "Masha bought the last ticket. Then I got to the box office.", hint: "By the time I got to the box office, Masha…",
+          a: ["By the time I got to the box office, Masha had bought the last ticket", "By the time I got to the box office, Masha had already bought the last ticket"] },
+        { q: "The shop closed. Then Daria came for the jacket.", hint: "When Daria came for the jacket, the shop…",
+          a: ["When Daria came for the jacket, the shop had closed", "When Daria came for the jacket, the shop had already closed"] },
+        { q: "I was tired. The reason: I didn't sleep all night.", hint: "I was tired because I…",
+          a: ["I was tired because I hadn't slept all night", "I was tired because I had not slept all night"] }
+      ] },
+
+    { part: "practice", type: "gaps", rule: [0, 1],
+      title: "Все три вместе: первый показ Дарьи",
+      instruction: "Поставьте глаголы в Past Simple, Present Perfect или Past Perfect. Сначала прочитайте весь текст целиком!",
+      tip: "Спросите себя: это точное время в прошлом? результат сейчас? или действие случилось раньше другого прошлого?",
+      items: [
+        "Last spring Daria {got} an invitation to a real fashion show. (get)",
+        "She {had never been} to a show before, so she was very nervous. (never / be)",
+        "When she arrived, the show {had already started|had started}. (already / start)",
+        "After the show, Daria {met} the designer and took a selfie with her. (meet)",
+        "Since then, she {has been} to three more shows. (be)",
+        "She {has also started} her own fashion blog. (also / start)"
+      ] },
+
+    { part: "practice", type: "gaps", rule: 2,
+      title: "since или for?",
+      instruction: "Впишите since или for.",
+      tip: "for — сколько времени (период); since — с какого момента (точка отсчёта).",
+      items: [
+        "I have known my best friend {for} ten years.",
+        "She has lived in this flat {since} 2020.",
+        "I haven't been to the cinema {for} ages!",
+        "He has worn the same jacket {since} last winter.",
+        "I haven't eaten anything {since} breakfast.",
+        "I have wanted this bag {since} I saw it on Pinterest.",
+        "It's two years {since} I last saw him."
+      ] },
+
+    { part: "practice", type: "choice", rule: 3,
+      title: "Маркеры времён",
+      instruction: "Выберите маркер, который подходит к времени в предложении.",
+      tip: "Повторите маркеры: ago / yesterday / last → Past Simple; already / yet / just / ever / so far → Present Perfect; by the time → Past Perfect.",
+      items: [
+        { q: "I have ___ finished my essay.", o: ["already", "yesterday", "ago"], a: 0 },
+        { q: "Have you finished your essay ___ ?", o: ["yet", "just", "last night"], a: 0 },
+        { q: "We watched that series ___ .", o: ["two weeks ago", "yet", "so far"], a: 0 },
+        { q: "She has ___ come back from Paris — her suitcase is still in the hall.", o: ["just", "ago", "last week"], a: 0 },
+        { q: "I have watched four episodes ___ .", o: ["so far", "last night", "ago"], a: 0 },
+        { q: "I bought this dress ___ .", o: ["last Saturday", "already", "since Saturday"], a: 0 },
+        { q: "___ I got home, my brother had eaten all the pizza.", o: ["By the time", "Since", "For"], a: 0 }
+      ] },
+
+    { part: "practice", type: "order", rule: 5,
+      title: "Куда поставить already, yet, just?",
+      instruction: "Нажимайте на слова по порядку и соберите предложение. Главное — поставить already / yet / just / ever / never на правильное место.",
+      tip: "already, just, ever, never — между have/has/had и V3. yet — в конце вопроса или отрицания.",
+      items: [
+        { a: "I have already seen this film.", alt: ["I have seen this film already."] },
+        "She has just bought a new dress.",
+        "Have you watched the trailer yet?",
+        "We haven't chosen our outfits yet.",
+        { a: "Has the film already started?", alt: ["Has the film started already?"] },
+        "I have never been to a fashion show.",
+        { a: "The show had already started when we arrived.", alt: ["When we arrived, the show had already started."] }
+      ] },
+
+    /* 8. ФИНАЛ */
+    { part: "final", type: "detective",
+      title: "Детектив: пропавшее платье",
+      case: "The Missing Pink Dress",
+      story: "Daria is a junior stylist at a film premiere in Moscow. At 7 pm the star of the film must walk the red carpet in a pink designer dress. But at 6 pm Daria opens the wardrobe — the dress has disappeared! Answer the questions correctly to get clues and find the thief.",
+      steps: [
+        { q: "The make-up artist Alice says: “I ___ in the make-up room since 4 pm.”", o: ["have been", "was", "am"], a: 0,
+          clue: "Alice has been in the make-up room all afternoon — the guard confirms it." },
+        { q: "The guard says: “When I came to the wardrobe room at 5, someone ___ the door.”", o: ["had already opened", "has already opened", "already opens"], a: 0,
+          clue: "The dress disappeared BEFORE 5 pm." },
+        { q: "The photographer Max ___ at 6:30, after the dress had disappeared.", o: ["arrived", "has arrived", "had arrive"], a: 0,
+          clue: "Max came too late — the dress had already gone." },
+        { q: "Daria finds a pink thread in Vera's bag. Vera ___ that bag at 4:30.", o: ["packed", "has packed", "have packed"], a: 0,
+          clue: "Vera packed her bag at 4:30 — just before 5 pm." }
+      ],
+      suspects: [
+        { name: "Alice", emoji: "💄", desc: "make-up artist; she has been in the make-up room since 4 pm" },
+        { name: "Max", emoji: "📸", desc: "photographer; he arrived at 6:30" },
+        { name: "Vera", emoji: "👗", desc: "stylist; she has always dreamed about this dress" }
+      ],
+      culprit: 2,
+      solution: "It was Vera! She had taken the dress before 5 pm, when nobody was in the wardrobe room, and hidden it in her bag. Daria found the dress just in time, and the star looked perfect on the red carpet ✨"
+    }
+  ]
+});
+</script>
+<script>
+/* Мини-салют и слова поддержки после каждого проверенного задания (дополнение к движку) */
+(function () {
+  var PRAISE = ["Perfect, Daria! 💗", "Amazing job! ✨", "You nailed it! 💅", "Brilliant! Keep shining 🌸", "Flawless! 🎀", "That's exactly right! 💖"];
+  var CHEER = ["Almost there — keep going! 💪", "Don't stop, you can do it! 🌸", "Just a little more! ✨", "Fix the red ones and check again 💗", "You're getting better and better! 🎀"];
+  var BITS = ["🌸", "💗", "✨", "🎀", "💖"], COLORS = ["#e58fa8", "#f6d5dc", "#f4b6c8", "#ffffff", "#d9a3b6"];
+  var lastClick = 0, lastFire = 0;
+  document.addEventListener("click", function () { lastClick = Date.now(); }, true);
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+
+  function toast(text) {
+    var t = document.createElement("div");
+    t.textContent = text;
+    t.style.cssText = "position:fixed;left:50%;top:18px;transform:translate(-50%,-20px);z-index:99999;" +
+      "background:#fff;color:#c2607d;border:2px solid #f6d5dc;border-radius:999px;padding:10px 20px;" +
+      "font:600 16px/1.3 -apple-system,Segoe UI,Roboto,sans-serif;box-shadow:0 6px 24px rgba(229,143,168,.35);" +
+      "opacity:0;transition:all .35s ease;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis";
+    document.body.appendChild(t);
+    requestAnimationFrame(function () { t.style.opacity = "1"; t.style.transform = "translate(-50%,0)"; });
+    setTimeout(function () { t.style.opacity = "0"; t.style.transform = "translate(-50%,-20px)"; }, 2200);
+    setTimeout(function () { t.remove(); }, 2700);
+  }
+
+  function confetti() {
+    if (!document.body.animate) return;
+    var W = window.innerWidth, H = window.innerHeight;
+    for (var i = 0; i < 36; i++) {
+      var left = i % 2 === 0, p = document.createElement("div");
+      if (i % 3 === 0) { p.textContent = pick(BITS); p.style.fontSize = (14 + Math.random() * 10) + "px"; }
+      else { p.style.width = "8px"; p.style.height = "12px"; p.style.borderRadius = "2px"; p.style.background = pick(COLORS); }
+      p.style.cssText += ";position:fixed;z-index:99998;pointer-events:none;top:" + (H * 0.55) + "px;" + (left ? "left:-12px" : "right:-12px");
+      document.body.appendChild(p);
+      var dx = (left ? 1 : -1) * (W * (0.25 + Math.random() * 0.35)), up = -(H * (0.25 + Math.random() * 0.35));
+      var anim = p.animate([
+        { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+        { transform: "translate(" + dx * 0.7 + "px," + up + "px) rotate(" + (Math.random() * 360) + "deg)", opacity: 1, offset: 0.5 },
+        { transform: "translate(" + dx + "px," + (up + H * 0.45) + "px) rotate(" + (Math.random() * 720) + "deg)", opacity: 0 }
+      ], { duration: 1400 + Math.random() * 600, easing: "cubic-bezier(.2,.7,.4,1)" });
+      anim.onfinish = (function (el) { return function () { el.remove(); }; })(p);
+    }
+  }
+
+  function check(el) {
+    if (!el || !el.classList || !el.classList.contains("msg")) return;
+    if (Date.now() - lastClick > 1500 || Date.now() - lastFire < 800) return; // только после нажатия «Проверить»
+    if (!/\d+\s*\/\s*\d+/.test(el.textContent)) return;                     // письменные задания пропускаем
+    if (el.classList.contains("ok")) { lastFire = Date.now(); confetti(); toast(pick(PRAISE)); }
+    else if (el.classList.contains("mid")) { lastFire = Date.now(); toast(pick(CHEER)); }
+  }
+
+  new MutationObserver(function (list) {
+    list.forEach(function (m) {
+      var el = m.target.nodeType === 1 ? m.target : m.target.parentElement;
+      while (el && el !== document.body && !(el.classList && el.classList.contains("msg"))) el = el.parentElement;
+      if (el && el !== document.body) setTimeout(function () { check(el); }, 30);
+    });
+  }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+</body></html>
