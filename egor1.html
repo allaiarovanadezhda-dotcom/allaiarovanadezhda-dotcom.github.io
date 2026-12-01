@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+ student: "Егор", nameEn: "Egor", gender: "m",
+ theme: "football",
+ teacher: "",
+ whatsapp: true,
+ title: "Hello & Goodbye ⚽",
+ intro: "Привет, **Egor**! ⚽ Сегодня ты — футболист-чемпион! Повторим **приветствия**, **цвета**, **цифры** и **животных**. Проходи игры, забивай голы и получи **золотую медаль** 🥇",
+ celebrate: {
+  text: "**Egor, you are a champion!** 🏆\nТы молодец, ты красавчик! ⚽",
+  emoji: "🏆",
+  rain: ["⚽", "🥇", "🏆", "⭐", "🎉"],
+  btn: "Я чемпион! ⚽",
+  fx: "both"
+ },
+ rules: [
+  { title: "Как здороваться 👋",
+    text: "Смотри на часы:\n🌅 **утром** — Good morning\n☀️ **днём** (после 12) — Good afternoon\n🌆 **вечером** — Good evening",
+    examples: ["Good morning, Mum! 🌅", "Good afternoon, teacher! ☀️", "Good evening, Dad! 🌆"],
+    mistake: "Good night — это НЕ «привет»! Так говорят перед сном 🌙" },
+  { title: "Как прощаться 👋",
+    text: "Goodbye / Bye — пока\nSee you soon — увидимся скоро\nSee you tomorrow — увидимся завтра\nSee you later — увидимся позже\n🌙 Good night — спокойной ночи",
+    examples: ["See you later, alligator! 🐊", "Goodbye, butterfly! 🦋"],
+    mistake: "Вечером при встрече говорим Good evening, а не Good night" }
+ ],
+ words: [
+  ["good morning", "доброе утро 🌅", "/ɡʊd ˈmɔːnɪŋ/", "утром"],
+  ["good afternoon", "добрый день ☀️", "/ɡʊd ˌɑːftəˈnuːn/", "днём, после 12"],
+  ["good evening", "добрый вечер 🌆", "/ɡʊd ˈiːvnɪŋ/", "вечером при встрече"],
+  ["good night", "спокойной ночи 🌙", "/ɡʊd naɪt/", "перед сном"],
+  ["goodbye", "до свидания 👋", "/ɡʊdˈbaɪ/", ""],
+  ["bye", "пока 👋", "/baɪ/", ""],
+  ["see you soon", "увидимся скоро ⏳", "/siː juː suːn/", ""],
+  ["see you tomorrow", "увидимся завтра 📅", "/siː juː təˈmɒrəʊ/", ""],
+  ["see you later, alligator", "увидимся позже, аллигатор 🐊", "/siː juː ˈleɪtə ˈælɪɡeɪtə/", "шуточная рифма"],
+  ["goodbye, butterfly", "пока, бабочка 🦋", "/ɡʊdˈbaɪ ˈbʌtəflaɪ/", "шуточная рифма"]
+ ],
+ tasks: [
+  // 1. РАЗМИНКА
+  { part: "warmup", type: "race", skin: "football", title: "⚽ Пенальти!",
+    instruction: "Выбери правильный ответ — и забей гол! 🥅",
+    items: [
+     { q: "🌅 Утро, 8:00. Ты пришёл в школу:", o: ["Good morning!", "Good night!", "Good evening!"], a: 0 },
+     { q: "☀️ День, 2 часа. Привет, тренер!", o: ["Good afternoon!", "Good morning!", "Good night!"], a: 0 },
+     { q: "🌆 Вечер. Ты пришёл на тренировку:", o: ["Good evening!", "Good morning!", "Good afternoon!"], a: 0 },
+     { q: "🌙 Пора спать. Мама, ...", o: ["Good night!", "Good morning!", "Good afternoon!"], a: 0 },
+     { q: "👋 Друг уходит домой:", o: ["Goodbye!", "Good morning!", "Good afternoon!"], a: 0 }
+    ] },
+
+  // 2. ПОВТОРЯЕМ СЛОВА (цвета, цифры, животные — до шаблона)
+  { part: "words", type: "vocab", mode: "match", count: 8, title: "Цвета, цифры, животные",
+    instruction: "Соедини слово и перевод 🎯",
+    vocab: [
+     ["red", "красный 🔴"], ["blue", "синий 🔵"], ["green", "зелёный 🟢"], ["yellow", "жёлтый 🟡"],
+     ["black", "чёрный ⚫"], ["white", "белый ⚪"], ["orange", "оранжевый 🟠"], ["brown", "коричневый 🟤"],
+     ["pink", "розовый 🩷"], ["purple", "фиолетовый 🟣"],
+     ["one", "1"], ["two", "2"], ["three", "3"], ["four", "4"], ["five", "5"],
+     ["six", "6"], ["seven", "7"], ["eight", "8"], ["nine", "9"], ["ten", "10"],
+     ["cat", "кошка 🐱"], ["dog", "собака 🐶"], ["rabbit", "кролик 🐰"], ["hamster", "хомяк 🐹"],
+     ["fish", "рыбка 🐟"], ["parrot", "попугай 🦜"], ["mouse", "мышка 🐭"], ["turtle", "черепаха 🐢"]
+    ] },
+  { part: "words", type: "memory", title: "🧠 Мемори",
+    instruction: "Открывай карточки и найди пары: слово + картинка!",
+    pairs: [["cat", "🐱"], ["dog", "🐶"], ["fish", "🐟"], ["red", "🔴"], ["green", "🟢"], ["five", "5️⃣"], ["three", "3️⃣"], ["Good night", "🌙"]],
+    count: 8, time: 150 },
+  { part: "words", type: "choice", title: "🔢 Посчитай и выбери",
+    instruction: "Посмотри на картинку и выбери ответ",
+    items: [
+     { q: "⚽⚽⚽ How many balls?", o: ["two", "three", "five"], a: 1 },
+     { q: "🐶🐶🐶🐶🐶 How many dogs?", o: ["five", "four", "six"], a: 0 },
+     { q: "🟡 What colour?", o: ["yellow", "green", "blue"], a: 0 },
+     { q: "🐰 What is it?", o: ["a rabbit", "a cat", "a fish"], a: 0 },
+     { q: "👕🔵 Твоя футболка синяя: My T-shirt is ___.", o: ["blue", "red", "black"], a: 0 }
+    ] },
+
+  // 3. ОТРАБОТКА: приветствия и прощания
+  { part: "practice", type: "match", title: "🔗 Соедини", rule: 0,
+    instruction: "Соедини английскую фразу и картинку",
+    pairs: [
+     ["Good morning", "🌅 Доброе утро"], ["Good afternoon", "☀️ Добрый день"],
+     ["Good evening", "🌆 Добрый вечер"], ["Good night", "🌙 Спокойной ночи"],
+     ["See you tomorrow", "📅 Увидимся завтра"]
+    ] },
+  { part: "practice", type: "bank", title: "🧩 Вставь слово", rule: [0, 1],
+    instruction: "Нажми на слово, чтобы вставить его",
+    items: [
+     "🌅 Good {morning}, Mum!",
+     "🌙 Good {night}, Dad!",
+     "☀️ Good {afternoon}, coach!",
+     "🐊 See you later, {alligator}!",
+     "🦋 Goodbye, {butterfly}!"
+    ],
+    extra: ["dog", "evening"],
+    tip: "Посмотри на картинку: утро, день, вечер или ночь?" },
+  { part: "practice", type: "wordfall", title: "🌧 Словопад", count: 8, speed: 8, dir: "en-ru",
+    instruction: "Лови правильный перевод, пока слово не упало!",
+    words: [
+     ["good morning", "доброе утро"], ["good afternoon", "добрый день"], ["good evening", "добрый вечер"],
+     ["good night", "спокойной ночи"], ["goodbye", "до свидания"], ["bye", "пока"],
+     ["see you soon", "увидимся скоро"], ["see you tomorrow", "увидимся завтра"]
+    ] },
+
+  // 4. ФИНАЛ
+  { part: "final", type: "millionaire", title: "💰 Кто хочет стать миллионером?",
+    instruction: "Отвечай без ошибок и стань миллионером! Подсказка 50:50 — один раз",
+    items: [
+     { q: "🌅 Утром говорим:", o: ["Good morning!", "Good night!", "Good evening!", "Bye!"], a: 0 },
+     { q: "🐊 See you later, ...", o: ["alligator!", "butterfly!", "cat!", "dog!"], a: 0 },
+     { q: "🦋 Goodbye, ...", o: ["butterfly!", "alligator!", "fish!", "mouse!"], a: 0 },
+     { q: "7️⃣ Как будет 7?", o: ["seven", "six", "nine", "ten"], a: 0 },
+     { q: "🐹 Кто это?", o: ["hamster", "rabbit", "parrot", "mouse"], a: 0 },
+     { q: "⚫ Какой это цвет?", o: ["black", "white", "brown", "blue"], a: 0 },
+     { q: "📅 «Увидимся завтра!»", o: ["See you tomorrow!", "See you soon!", "Good evening!", "Good morning!"], a: 0 },
+     { q: "☀️ Днём, после обеда, говорим:", o: ["Good afternoon!", "Good morning!", "Good night!", "Goodbye!"], a: 0 },
+     { q: "⏳ «Увидимся скоро!»", o: ["See you soon!", "See you tomorrow!", "Good night!", "Bye, fish!"], a: 0 },
+     { q: "🌙 Вечером при ВСТРЕЧЕ говорим:", o: ["Good evening!", "Good night!", "Good morning!", "Goodbye!"], a: 0 }
+    ] },
+  { part: "final", type: "escape", title: "🔐 Побег из раздевалки",
+    story: "Егор и его команда заперты в раздевалке стадиона! 😱 Через 5 минут матч. Открой все двери и выбеги на поле! ⚽",
+    rooms: [
+     { q: "🚪 Дверь 1. Утром тренер заходит в раздевалку: «___, Egor!»", o: ["Good morning", "Good night", "Bye"], a: 0 },
+     { q: "🚪 Дверь 2. Код замка — сколько мячей? ⚽⚽⚽⚽", o: ["four", "five", "three"], a: 0 },
+     { q: "🚪 Дверь 3. Нажми кнопку цвета травы на поле 🌱", o: ["green", "red", "purple"], a: 0 },
+     { q: "🚪 Дверь 4. На поле выбежал пёсик 🐶! Кто это?", o: ["a dog", "a cat", "a fish"], a: 0 },
+     { q: "🚪 Дверь 5. Матч выигран! 🏆 Друзья уходят домой. Ты говоришь:", o: ["See you tomorrow!", "Good morning!", "Good afternoon!"], a: 0 }
+    ] }
+ ]
+});
+</script>
+
+<!-- 🏆 Финал: Егор на пьедестале (дополнение к салюту, движок не меняется) -->
+<script>
+(function () {
+ var PODIUM =
+ '<svg viewBox="0 0 240 250" width="230" style="max-width:62vw;height:auto;display:block;margin:0 auto" xmlns="http://www.w3.org/2000/svg">' +
+ // лучи и звёзды
+ '<g fill="#FFD54A"><path d="M120 8l4 9 10 1-8 6 3 10-9-6-9 6 3-10-8-6 10-1z"/>' +
+ '<path d="M40 40l2.5 5.5 6 .6-4.6 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.6-4 6-.6z"/>' +
+ '<path d="M200 46l2.5 5.5 6 .6-4.6 4 1.4 6-5.3-3.2-5.3 3.2 1.4-6-4.6-4 6-.6z"/></g>' +
+ // пьедестал
+ '<rect x="18" y="182" width="66" height="60" rx="4" fill="#C9D3DD"/><text x="51" y="225" font-size="28" font-weight="800" text-anchor="middle" fill="#7A8794" font-family="Arial">2</text>' +
+ '<rect x="156" y="198" width="66" height="44" rx="4" fill="#E0A272"/><text x="189" y="232" font-size="26" font-weight="800" text-anchor="middle" fill="#9A5B2E" font-family="Arial">3</text>' +
+ '<rect x="82" y="160" width="76" height="82" rx="4" fill="#FFC83D"/><rect x="82" y="160" width="76" height="10" rx="4" fill="#FFE08A"/>' +
+ '<text x="120" y="215" font-size="38" font-weight="900" text-anchor="middle" fill="#B07D00" font-family="Arial">1</text>' +
+ '<text x="120" y="236" font-size="12" font-weight="800" text-anchor="middle" fill="#B07D00" font-family="Arial" letter-spacing="2">EGOR</text>' +
+ // ноги, гетры, бутсы
+ '<rect x="110" y="130" width="8" height="20" fill="#FFD9B8"/><rect x="122" y="130" width="8" height="20" fill="#FFD9B8"/>' +
+ '<rect x="109" y="140" width="10" height="13" fill="#fff"/><rect x="121" y="140" width="10" height="13" fill="#fff"/>' +
+ '<rect x="109" y="143" width="10" height="3" fill="#2563EB"/><rect x="121" y="143" width="10" height="3" fill="#2563EB"/>' +
+ '<path d="M106 153h13v7h-15a2 2 0 0 1 2-7z" fill="#222"/><path d="M121 153h13a2 2 0 0 1 2 7h-15z" fill="#222"/>' +
+ // шорты
+ '<path d="M104 118h32l2 18h-15l-3-6-3 6h-15z" fill="#1E3A8A"/>' +
+ // поднятая рука (победа)
+ '<path d="M106 94 L92 74 L88 58" stroke="#E53935" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>' +
+ '<path d="M92 74 L88 58" stroke="#FFD9B8" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+ '<circle cx="88" cy="54" r="6.5" fill="#FFD9B8"/>' +
+ // футболка
+ '<path d="M102 92q18-8 36 0l2 30h-40z" fill="#E53935"/>' +
+ '<text x="120" y="117" font-size="11" font-weight="900" text-anchor="middle" fill="#fff" font-family="Arial">10</text>' +
+ // вторая рука с мячом
+ '<path d="M136 94 L146 110" stroke="#E53935" stroke-width="10" stroke-linecap="round" fill="none"/>' +
+ '<path d="M146 110 L150 120" stroke="#FFD9B8" stroke-width="8" stroke-linecap="round" fill="none"/>' +
+ '<g transform="translate(154 122)"><circle r="12" fill="#fff" stroke="#222" stroke-width="1.5"/>' +
+ '<path d="M0-5l4.8 3.5-1.8 5.6h-6l-1.8-5.6z" fill="#222"/>' +
+ '<path d="M0-5V-12M4.8-1.5l6.5-2M3 4.1l4 5.6M-3 4.1l-4 5.6M-4.8-1.5l-6.5-2" stroke="#222" stroke-width="1.2"/></g>' +
+ // шея и голова
+ '<rect x="115" y="82" width="10" height="10" fill="#F5C9A3"/>' +
+ '<circle cx="120" cy="68" r="18" fill="#FFD9B8"/>' +
+ '<circle cx="102.5" cy="70" r="3.5" fill="#FFD9B8"/><circle cx="137.5" cy="70" r="3.5" fill="#FFD9B8"/>' +
+ // светлые волосы
+ '<path d="M101 66q-2-20 17-22q20-1 21 20q-5-7-9-8q-2 6-9 5q2-3 1-5q-5 6-12 5q2-2 2-5q-6 3-11 10z" fill="#F6D365"/>' +
+ '<path d="M108 50q8-5 18-2" stroke="#E8B930" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+ // голубые глаза
+ '<ellipse cx="113" cy="70" rx="4" ry="4.6" fill="#fff"/><ellipse cx="127" cy="70" rx="4" ry="4.6" fill="#fff"/>' +
+ '<circle cx="113" cy="70.5" r="3" fill="#38A8F5"/><circle cx="127" cy="70.5" r="3" fill="#38A8F5"/>' +
+ '<circle cx="113" cy="70.8" r="1.4" fill="#123"/><circle cx="127" cy="70.8" r="1.4" fill="#123"/>' +
+ '<circle cx="114" cy="69.3" r="0.9" fill="#fff"/><circle cx="128" cy="69.3" r="0.9" fill="#fff"/>' +
+ // щёки и улыбка
+ '<circle cx="108" cy="77" r="3" fill="#FFA8A8" opacity=".6"/><circle cx="132" cy="77" r="3" fill="#FFA8A8" opacity=".6"/>' +
+ '<path d="M113 78q7 7 14 0z" fill="#C0392B"/>' +
+ // медаль
+ '<path d="M108 91 L120 106 L132 91" stroke="#2563EB" stroke-width="4" fill="none" stroke-linejoin="round"/>' +
+ '<circle cx="120" cy="110" r="7.5" fill="#FFC83D" stroke="#D99A00" stroke-width="1.5"/>' +
+ '<path d="M120 105.5l1.4 3 3.2.3-2.4 2.1.7 3.1-2.9-1.7-2.9 1.7.7-3.1-2.4-2.1 3.2-.3z" fill="#fff"/>' +
+ '</svg>';
+
+ function addPodium(ov) {
+  if (ov.getAttribute("data-podium")) return;
+  ov.setAttribute("data-podium", "1");
+  var w = ov.querySelector(".wings");
+  if (w) { w.innerHTML = PODIUM; w.style.fontSize = "16px"; w.style.lineHeight = "1"; }
+  else {
+   var box = ov.querySelector(".cbox") || ov, d = document.createElement("div");
+   d.innerHTML = PODIUM; box.insertBefore(d, box.firstChild);
+  }
+ }
+ new MutationObserver(function (list) {
+  list.forEach(function (m) {
+   m.addedNodes.forEach(function (n) {
+    if (n.nodeType === 1 && n.classList && n.classList.contains("cele")) addPodium(n);
+   });
+  });
+ }).observe(document.body, { childList: true });
+})();
+</script>
+</body></html>
