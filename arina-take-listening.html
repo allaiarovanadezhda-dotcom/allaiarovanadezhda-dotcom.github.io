@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Арина", nameEn: "Arina", gender: "f",
+  theme: "pinkblue",
+  teacher: "",
+  title: "Phrasal verbs with TAKE · look/watch/stare/gaze · say/tell/speak/talk · ЕГЭ Listening",
+  intro: "Привет! 🏃‍♀️ Сегодня: **фразовые глаголы с take**, разница **look / watch / stare / gaze** и **say / tell / speak / talk**, работа над ошибками по Passive и **полный блок аудирования ЕГЭ** (задания 1, 2 и 3–9).\n\n🎧 Для аудирования возьми наушники. Каждую запись слушай **два раза подряд**, как на экзамене. Если звука нет — сразу напиши мне в Telegram, я поправлю!\n\nПрогресс сохраняется — можно делать по частям. Забыла правило — загляни во вкладку *Подсказка* 💡",
+  teacherSign: "Твой тренер по английскому",
+  celebrate: { text: "Арина, ты на 1 месте! Золотая медаль твоя! 🥇", emoji: "🥇", rain: ["🥇", "🏃‍♀️", "💗", "💙", "🎧", "✨"], btn: "На пьедестал!", fx: "both" },
+
+  rules: [
+    { title: "Фразовые глаголы с TAKE",
+      text: "**take after sb** — быть похожим на родственника\n**take back** — вернуть (в магазин); **take back your words / take it back** — забрать слова обратно\n**take down** — записать (за кем-то)\n**take in** — 1) приютить; 2) ушить (одежду)\n**take off** — 1) снять (одежду) ↔ **put on** — надеть; 2) взлететь (самолёт); 3) быстро стать успешным\n**take on sb** — 1) взять на работу; 2) бросить вызов, сразиться с кем-то\n**take sth on** — взять на себя (работу, ответственность)\n**take sb down** — победить, обезвредить\n**take out** — 1) вытащить; 2) **take out the rubbish** — вынести мусор; 3) **take sb out for dinner** — пригласить в ресторан\n**takeaway / take-out food** — еда на вынос ↔ **eat in** — поесть на месте\n**take over** — захватить, взять под контроль; **take over the driving** — сменить за рулём\n**take up a sport / a hobby** — начать заниматься\n**take up space / time** — занимать место / время\n**take sth up with sb** — обсудить что-то с кем-то (обычно проблему)\n**take to sb / sth** — начать нравиться, привязаться\n**take sth to sb** — отнести что-то кому-то\n**take sb under your wing** — взять под опеку",
+      examples: ["She takes after her mum — they have the same smile.", "The plane took off at 6 am.", "Her YouTube channel really took off last year.", "These boxes take up too much space.", "He took up running when he was 15."],
+      mistake: "Время меняется в **take**, а частица остаётся: take up → **took** up → has **taken** up. ❌ She takes up after her dad. ✅ She takes after her dad." },
+    { title: "look / watch / stare / gaze",
+      text: "**look (at)** — посмотреть, направить взгляд. *Look at this photo!*\n**look + прилагательное** — выглядеть. *You look tired.*\n**watch** — смотреть, наблюдать за тем, что **движется или происходит**: TV, матч, забег, как кто-то что-то делает. Ещё: **watch my bag** — присмотри.\n**stare (at)** — **пристально** смотреть, пялиться (от удивления, шока; часто невежливо).\n**gaze (at)** — долго смотреть **с восхищением или мечтательно** (на звёзды, море, закат, в глаза).\n\nБонус: **see** — видеть (без усилия). *I can't see the board.*",
+      examples: ["Millions of people watch the Olympics.", "Don't stare at people — it's rude.", "She gazed at the stars for hours.", "Look at me when I'm talking to you!"],
+      mistake: "❌ I look TV. ✅ I watch TV. ❌ She looks at the race on TV. ✅ She watches the race. После look, stare, gaze нужен **at**: stare **at** sb, gaze **at** sth." },
+    { title: "say / tell / speak / talk",
+      text: "**say** — сказать **что-то** (слова). Кому — через **to**: *She said (to me) that…*\nУстойчивые: **say hello / goodbye / sorry / yes / no / a word / a prayer**\n\n**tell** — сказать **кому-то**: tell **sb** sth (без to!). *She told me that…*\nУстойчивые: **tell the truth / a lie / a story / a joke / the time / the difference / a secret**; **tell sb to do sth** — велеть.\n\n**speak** — говорить (язык, официально, по телефону): **speak English**, speak at a conference, **Could I speak to Mr Brown?**, **speak up** — говорить громче.\n\n**talk (to / with sb) (about sth)** — разговаривать, болтать, обсуждать. **talk nonsense** — нести чушь.",
+      examples: ["He said goodbye and left.", "He told me a funny story.", "She speaks three languages.", "We talked about our plans for hours."],
+      mistake: "❌ She said me the truth. ✅ She **told** me the truth. ❌ He told that… ✅ He **said** that… / He **told me** that… ❌ talk English ✅ **speak** English" },
+    { title: "Passive — все времена (повтор)",
+      text: "Passive = **be** в нужном времени + **V3**.\n• Present Simple: **am/is/are + V3**\n• Present Continuous: **is being + V3** — прямо сейчас\n• Past Simple: **was/were + V3**\n• Past Continuous: **was/were being + V3** — в тот момент\n• Present Perfect: **has/have been + V3** — уже сделано, since/for\n• Past Perfect: **had been + V3** — до другого момента в прошлом\n• Future: **will be + V3**\n\nЕсли предмет **не может сам** сделать действие (дверь не запирает сама себя) — нужен Passive: The door **hadn't been locked**.",
+      examples: ["The track is being repaired.", "New equipment has been delivered to the stadium.", "When we arrived, the tickets had been sold."],
+      mistake: "❌ The door didn't lock. ✅ The door hadn't been locked. ❌ New equipment was being bought (а результат важен сейчас) ✅ has been bought" },
+    { title: "Словообразование ЕГЭ: наречия, -ance, орфография",
+      text: "Сначала решаем, **какая часть речи** нужна:\n• при глаголе или причастии (was confirmed, decided, impressed) → **наречие -ly**: official → **officially**, final → **finally**, real → **really**\n• после a / the / прилагательного → **существительное**: perform → **performance**, appear → **appearance**, popular → **popularity**\n• перед существительным → **прилагательное**: office → **official**, value → **valuable**, meaning → **meaningful**, end → **endless**",
+      examples: ["Her result was officially confirmed.", "It was the best performance of her life.", "He made an official statement."],
+      mistake: "❌ officiality (такого слова нет) ✅ officially. Пиши внимательно: per-**for**-mance (perform + ance), не perfomance." },
+    { title: "ЕГЭ Аудирование: как делать",
+      text: "**Задание 1** — 6 говорящих (A–F) и 7 утверждений, **одно лишнее**. Ищи **главную мысль** каждого, а не отдельные слова.\n**Задание 2** — диалог, 7 утверждений: **1 True** (так и сказано), **2 False** (сказано обратное), **3 Not stated** (об этом **ничего не сказано**).\n**Задания 3–9** — интервью, вопросы идут **по порядку** записи. Выбирай 1, 2 или 3.\n\n✅ До записи прочитай все вопросы и подчеркни ключевые слова.\n✅ Неверные варианты часто содержат слова из записи — выбирай по **смыслу**.\n✅ Первое прослушивание — отмечай, второе — проверяй.",
+      examples: ["Not stated: в тексте сказано, что у Джейка есть брат, но не сказано, старший он или младший."],
+      mistake: "Не путай False и Not stated: False — в тексте есть **противоположная** информация; Not stated — информации **нет вообще**." }
+  ],
+
+  words: [
+    ["take after", "быть похожим на родственника", "/teɪk ˈɑːftə/", ""],
+    ["take back", "вернуть; забрать слова обратно", "/teɪk bæk/", ""],
+    ["take down", "записывать", "/teɪk daʊn/", ""],
+    ["take in", "приютить; ушить одежду", "/teɪk ɪn/", ""],
+    ["take off", "снять (одежду); взлететь; стать успешным", "/teɪk ɒf/", ""],
+    ["take on", "взять на работу; бросить вызов", "/teɪk ɒn/", ""],
+    ["take out the rubbish", "вынести мусор", "/teɪk aʊt ðə ˈrʌbɪʃ/", ""],
+    ["take sb out for dinner", "пригласить на ужин", "/teɪk aʊt/", ""],
+    ["takeaway", "еда на вынос", "/ˈteɪkəweɪ/", "ударение на 1-й слог"],
+    ["eat in", "поесть на месте", "/iːt ɪn/", ""],
+    ["take over", "захватить, взять под контроль; сменить", "/teɪk ˈəʊvə/", ""],
+    ["take up", "начать заниматься; занимать (место, время)", "/teɪk ʌp/", ""],
+    ["take to", "начать нравиться, привязаться", "/teɪk tuː/", ""],
+    ["take under your wing", "взять под опеку", "/ˈʌndə jɔː wɪŋ/", ""],
+    ["stare at", "пристально смотреть, пялиться", "/steər æt/", ""],
+    ["gaze at", "смотреть с восхищением, мечтательно", "/ɡeɪz æt/", ""],
+    ["tell the truth", "говорить правду", "/tel ðə truːθ/", ""],
+    ["tell a lie", "соврать", "/tel ə laɪ/", ""],
+    ["say goodbye", "попрощаться", "/seɪ ɡʊdˈbaɪ/", ""],
+    ["speak up", "говорить громче", "/spiːk ʌp/", ""],
+    ["equipment", "оборудование, инвентарь", "/ɪˈkwɪpmənt/", "несчётное: no -s"],
+    ["deliver to", "доставить куда-то", "/dɪˈlɪvə/", "delivered — с i"],
+    ["officially", "официально", "/əˈfɪʃəli/", "official + ly"],
+    ["appearance", "появление; внешность", "/əˈpɪərəns/", "appear + ance"]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    { part: "warmup", type: "race", skin: "run", title: "Гонка-разминка",
+      instruction: "Беги к финишу: выбирай правильный ответ как можно быстрее!",
+      items: [
+        { q: "отжимания", o: ["push-ups", "pull-ups", "sit-ups"], a: 0 },
+        { q: "упражнения на пресс", o: ["sit-ups", "pull-ups", "squats"], a: 0 },
+        { q: "быть похожим на родственника", o: ["take after", "take over", "take to"], a: 0 },
+        { q: "взлетать (о самолёте)", o: ["take off", "take out", "take up"], a: 0 },
+        { q: "начать заниматься спортом", o: ["take up a sport", "take on a sport", "take over a sport"], a: 0 },
+        { q: "пристально смотреть, пялиться", o: ["stare", "gaze", "watch"], a: 0 },
+        { q: "___ the truth", o: ["tell", "say", "speak"], a: 0 },
+        { q: "___ English", o: ["speak", "talk", "tell"], a: 0 }
+      ] },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    { part: "review", type: "mistakes", count: 4, title: "Работа над ошибками",
+      instruction: "Задания по ошибкам из прошлой домашки — новые примеры.",
+      items: [
+        { q: "Hanging on a bar and lifting your body up — these are ___.", o: ["pull-ups", "push-ups", "sit-ups"], a: 0 },
+        { q: "Lying on your back and lifting your body to train your abs — these are ___.", o: ["sit-ups", "pull-ups", "squats"], a: 0 },
+        { q: "Look! The new running track ___ (paint) right now.", a: ["is being painted"] },
+        { q: "Since January, three new coaches ___ (hire) at our school.", a: ["have been hired"] },
+        { q: "At 5 o'clock yesterday the results ___ (still / check), so we had to wait.", a: ["were still being checked"] },
+        { q: "When we got to the stadium, all the seats ___ (already / take).", a: ["had already been taken"] },
+        { q: "The window ___ (not / close), so the rain came into the room.", a: ["hadn't been closed", "had not been closed"] },
+        { q: "If I ___ (not / see) your message, I would have missed the training.", a: ["hadn't seen", "had not seen"] },
+        { q: "The new rules were ___ (OFFICIAL) announced yesterday.", a: ["officially"] },
+        { q: "Напиши по-английски без ошибок: выступление", a: ["performance"] },
+        { q: "We need new sports ___ — the old balls and mats are broken.", o: ["equipment", "inventory", "equipments"], a: 0 },
+        { q: "The new mats have been delivered ___ the gym.", o: ["to", "on", "at"], a: 0 },
+        { q: "We threw the old mats away because ___ were broken.", o: ["they", "them", "their"], a: 0 },
+        { q: "I'm a member of a ___ (спортивный клуб).", a: ["sports club"] }
+      ] },
+
+    // 3. ПОВТОРЯЕМ СЛОВА
+    { part: "words", type: "vocab", count: 8, title: "Повторяем слова" },
+
+    // 4. ОТРАБОТКА
+    { part: "practice", type: "bank", rule: 0, title: "TAKE + частица",
+      instruction: "Вставь нужную **частицу** после take. Каждую используй один раз, две лишние.",
+      items: [
+        "Everyone says I take {after} my grandmother — we're both stubborn and we both love books.",
+        "This shirt doesn't fit, so I'm going to take it {back} to the shop tomorrow.",
+        "The lecturer spoke so fast that I couldn't take {down} all the important dates.",
+        "We found a lost kitten in the rain, took it {in} and later found it a new home.",
+        "Our plane took {off} two hours late because of the fog.",
+        "The company is growing fast and is going to take {on} twenty new workers this year.",
+        "It's your turn to take {out} the rubbish!",
+        "When Dad got tired, Mum took {over} the driving.",
+        "Last year my brother took {up} tennis, and now he trains three times a week.",
+        "I didn't like my new school at first, but I soon took {to} it."
+      ],
+      extra: ["with", "for"],
+      tip: "Повтори значения во вкладке «Подсказка»: after — похож на родственника, over — сменить/захватить, to — начать нравиться." },
+
+    { part: "practice", type: "choice", rule: 1, title: "look / watch / stare / gaze",
+      instruction: "Выбери подходящий глагол.",
+      items: [
+        { q: "Millions of people ___ the Olympic Games on TV.", o: ["watch", "look", "stare"], a: 0 },
+        { q: "___ at this photo — that's my great-grandfather in 1945.", o: ["Look", "Watch", "Gaze"], a: 0 },
+        { q: "It's rude to ___ at people on the bus for a long time.", o: ["stare", "gaze", "watch"], a: 0 },
+        { q: "She sat on the beach and ___ at the sunset, dreaming about her future.", o: ["gazed", "stared", "watched"], a: 0 },
+        { q: "Could you ___ my bag for a minute while I buy a ticket?", o: ["watch", "look", "gaze"], a: 0 },
+        { q: "The children ___ at the elephant with their mouths open — they had never seen one before.", o: ["stared", "watched", "gazed"], a: 0 },
+        { q: "You ___ tired. Did you sleep well?", o: ["look", "watch", "stare"], a: 0 },
+        { q: "For our biology project we ___ the birds build their nest for a whole week.", o: ["watched", "looked", "gazed"], a: 0 },
+        { q: "He ___ lovingly into her eyes.", o: ["gazed", "stared", "watched"], a: 0 },
+        { q: "Why are you ___ at me like that? Is there something on my face?", o: ["staring", "gazing", "watching"], a: 0 }
+      ],
+      tip: "watch — процесс/движение; stare — пристально, от удивления; gaze — с восхищением, мечтательно; look — просто посмотреть или «выглядеть»." },
+
+    { part: "practice", type: "gaps", rule: 2, title: "say / tell / speak / talk",
+      instruction: "Вставь **say, tell, speak** или **talk** в правильной форме (said, told, speaking, talked…).",
+      items: [
+        "Excuse me, can you {tell} me the way to the station?",
+        "She {said} that the exam was easier than she had expected.",
+        "How many languages do you {speak}?",
+        "Last night we {talked} about our summer plans for hours.",
+        "Don't {tell} lies — sooner or later people find out the truth.",
+        "He left the party without {saying} goodbye.",
+        "Hello, could I {speak|talk} to Mr Brown, please?",
+        "My grandpa loves {telling} jokes at family dinners.",
+        "The teacher {told} us to switch off our phones.",
+        "What did you {say} to him? He looks upset.",
+        "Can you {tell} the difference between these two photos?",
+        "Please {speak} up — we can't hear you at the back!"
+      ],
+      tip: "tell + кому (tell me), say + что (say that…, say goodbye), speak + язык, talk + about." },
+
+    // 5. ГОВОРЕНИЕ
+    { part: "speak", type: "speak", max: 150, title: "Говорение",
+      tip: "Отвечай на каждый вопрос 3–4 предложениями. Используй take after / take up / take to, watch / gaze, tell / say / talk.",
+      items: [
+        "Who in your family do you take after? In what ways?",
+        "Have you ever taken up a hobby and then given it up? Why?",
+        "What do you like watching? Is there anything you could gaze at for hours?",
+        "Do you prefer to talk to your friends face to face or online? Why?"
+      ] },
+
+    // 6. ФОРМАТ ЭКЗАМЕНА — АУДИРОВАНИЕ (ЕГЭ 2017, досрочная волна; записи «Решу ЕГЭ»)
+    { part: "exam", type: "choice", rule: 5, title: "🎧 ЕГЭ Аудирование · Задание 1",
+      instruction: "🎧 Запись 1. Вы услышите **6 высказываний** о школьной форме. Установите соответствие между высказываниями каждого говорящего **A–F** и утверждениями **1–7**. Каждое утверждение используется только **один раз**, одно утверждение **лишнее**. Запись звучит дважды.",
+      items: [
+        { q: "**Speaker A**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 2, keep: true },
+        { q: "**Speaker B**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 3, keep: true },
+        { q: "**Speaker C**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 0, keep: true },
+        { q: "**Speaker D**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 5, keep: true },
+        { q: "**Speaker E**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 6, keep: true },
+        { q: "**Speaker F**", o: ["1. A uniform makes the school a better organized place.", "2. Uniforms help improve the discipline at schools.", "3. Uniforms can help prevent crimes at school.", "4. Uniforms will not make life at school better.", "5. Uniforms can teach students how to behave professionally.", "6. Getting used to uniforms is good for a future career.", "7. Uniforms make students focus more on their learning."], a: 4, keep: true }
+      ],
+      tip: "Одно утверждение лишнее. Слушай главную мысль: «за» форму говорящий или «против» и почему." },
+
+    { part: "exam", type: "choice", rule: 5, title: "🎧 ЕГЭ Аудирование · Задание 2",
+      instruction: "🎧 Запись 2. Вы услышите **диалог** Джейка и мисс Кларк. Определите, какие утверждения **A–G** соответствуют содержанию (**1 — True**), какие не соответствуют (**2 — False**) и о чём в тексте **не сказано** (**3 — Not stated**). Запись звучит дважды.",
+      items: [
+        { q: "**A.** Jake succeeded in his school-leaving exams.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 0, keep: true },
+        { q: "**B.** Jake has an elder brother.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 2, keep: true },
+        { q: "**C.** Jake wants to teach the subject Miss Clark teaches.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 2, keep: true },
+        { q: "**D.** Miss Clark is surprised with Jake's career choice.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 0, keep: true },
+        { q: "**E.** Jake doesn't believe in the abilities of every student.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 1, keep: true },
+        { q: "**F.** Miss Clark thinks Jake's made the right choice.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 0, keep: true },
+        { q: "**G.** Miss Clark isn't happy to hear Jake's words.", o: ["1 — True", "2 — False", "3 — Not stated"], a: 1, keep: true }
+      ],
+      tip: "**False** — в тексте сказано обратное. **Not stated** — об этом в тексте ничего нет." },
+
+    { part: "exam", type: "choice", rule: 5, title: "🎧 ЕГЭ Аудирование · Задания 3–9",
+      instruction: "🎧 Запись 3. Вы услышите **интервью** с актрисой Alice Jones. Выберите правильный ответ **1, 2 или 3**. Вопросы идут в том же порядке, что и интервью. Запись звучит дважды.",
+      items: [
+        { q: "**3.** What do we learn about Alice at the beginning of the interview?", o: ["1) She has an Academy award already.", "2) She's 18 years old.", "3) She was born in Brazil."], a: 2, keep: true },
+        { q: "**4.** Which of the following is TRUE about Alice's family?", o: ["1) She takes part in a business with her family.", "2) All of her relatives live in São Paolo.", "3) Many of her relatives work in show business."], a: 2, keep: true },
+        { q: "**5.** What made Alice want to become an actress?", o: ["1) A theatre play she once saw.", "2) Her school in São Paolo.", "3) Glossy magazines about stars."], a: 0, keep: true },
+        { q: "**6.** Which is TRUE about Alice's current project?", o: ["1) Her character is very beautiful.", "2) Her part isn't in English.", "3) Her friend offered her the role."], a: 1, keep: true },
+        { q: "**7.** Why did Alice sign up for Queen of the South?", o: ["1) Because of the film director.", "2) Because of the role she had to play.", "3) Because she had written the book."], a: 1, keep: true },
+        { q: "**8.** What does Alice's acting coach help her with?", o: ["1) Getting to know the character.", "2) Memorizing the lines.", "3) Suggesting ideas about costumes."], a: 0, keep: true },
+        { q: "**9.** What does Alice say about having to act in English?", o: ["1) It's easier when she spends a long time working on it.", "2) It's no problem for her anymore.", "3) It makes her translate all the time."], a: 0, keep: true }
+      ],
+      tip: "Прочитай вопрос и варианты ДО записи. Если в варианте есть слово из записи — это ещё не значит, что он верный." },
+
+    // 6. ФОРМАТ ЭКЗАМЕНА — ГРАММАТИКА И СЛОВООБРАЗОВАНИЕ
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: грамматика (задания 19–24)", time: 40, title: "ЕГЭ: грамматика", rule: 3,
+      instruction: "Текст «Plastic in the ocean». Преобразуй слово в скобках так, чтобы оно грамматически подходило. Почти везде нужен **Passive** — следи за временем!",
+      items: [
+        { q: "Every year millions of tonnes of plastic ___ into the ocean.", word: "THROW", a: ["are thrown"] },
+        { q: "In 2018 a huge «garbage island» ___ in the Pacific.", word: "DISCOVER", a: ["was discovered"] },
+        { q: "Since then, many new projects ___ to clean the water.", word: "START", a: ["have been started"] },
+        { q: "Right now a special cleaning machine ___ in the Netherlands.", word: "TEST", a: ["is being tested"] },
+        { q: "By the time the scientists arrived, the whole bay ___ by rubbish.", word: "POLLUTE", a: ["had been polluted"] },
+        { q: "While the beach ___, volunteers found a message in a bottle.", word: "CLEAN", a: ["was being cleaned"] },
+        { q: "Hopefully, plastic bags ___ in all shops in the near future.", word: "BAN", a: ["will be banned"] }
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: словообразование (задания 25–29)", time: 40, title: "ЕГЭ: словообразование", rule: 4,
+      instruction: "Текст «A young volunteer». Образуй от слова в скобках однокоренное слово, которое подходит по смыслу и грамматически.",
+      items: [
+        { q: "The ___ of volunteering among teenagers is growing every year.", word: "POPULAR", a: ["popularity"] },
+        { q: "After a long discussion with his parents, Tom ___ decided to help at an animal shelter.", word: "FINAL", a: ["finally"] },
+        { q: "At first, the work seemed ___ and boring: cleaning, feeding, cleaning again.", word: "END", a: ["endless"] },
+        { q: "But soon he realised how ___ his work was for the animals.", word: "MEANING", a: ["meaningful"] },
+        { q: "The manager of the shelter was ___ impressed by his efforts.", word: "REAL", a: ["really"] },
+        { q: "His regular ___ at the shelter every Saturday was noticed by everyone.", word: "APPEAR", a: ["appearance"] },
+        { q: "In the end he received an ___ award from the city.", word: "OFFICE", a: ["official"] },
+        { q: "Tom says it was the most ___ experience of his life.", word: "VALUE", a: ["valuable"] }
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: лексика (задания 30–36)", time: 40, title: "ЕГЭ: выбери слово (30–36)", rule: [0, 1, 2],
+      instruction: "Текст «My first summer job». Как в ЕГЭ, задания 30–36: выбери **одно из четырёх** слов, которое подходит в пропуск.",
+      items: [
+        { q: "30. Last summer the owner of a small café agreed to take me ___ as an assistant.", o: ["on", "up", "over", "after"], a: 0 },
+        { q: "31. On my first day he ___ me to watch the experienced waiters carefully.", o: ["told", "said", "spoke", "talked"], a: 0 },
+        { q: "32. For hours I ___ how they greeted guests, took orders and carried trays.", o: ["watched", "looked", "stared", "gazed"], a: 0 },
+        { q: "33. When I spilt coffee on a customer, he just ___ at me in silence — I wanted to disappear!", o: ["stared", "gazed", "watched", "saw"], a: 0 },
+        { q: "34. Luckily, an older waitress, Mary, took me under her ___ and taught me everything.", o: ["wing", "arm", "hand", "care"], a: 0 },
+        { q: "35. By August I could ___ English with foreign tourists without any fear.", o: ["speak", "talk", "tell", "say"], a: 0 },
+        { q: "36. That summer the café really took ___ — and so did my confidence!", o: ["off", "in", "down", "back"], a: 0 }
+      ] }
+  ]
+});
+</script>
+
+<!-- 🎧 Записи ЕГЭ-аудирования с сайта «Решу ЕГЭ» (en-ege.sdamgia.ru), ЕГЭ 2017, досрочная волна: № 3576, 3577, 3578.
+     Движок не трогаем: плеер сам встаёт под инструкцию «🎧 Запись N.» -->
+<script>
+(function () {
+  var AUDIO = {
+    "🎧 Запись 1.": "https://en-ege.sdamgia.ru/files/28064.mp3",
+    "🎧 Запись 2.": "https://en-ege.sdamgia.ru/files/28065.mp3",
+    "🎧 Запись 3.": "https://en-ege.sdamgia.ru/files/28066.mp3"
+  };
+
+  function makePanel(key) {
+    var url = AUDIO[key];
+    var box = document.createElement("div");
+    box.className = "ar-audio";
+    box.style.cssText = "margin:10px 0 14px;padding:12px;border-radius:16px;background:linear-gradient(90deg,rgba(255,95,174,.10),rgba(122,184,255,.14));border:2px solid rgba(255,95,174,.35);";
+    var au = document.createElement("audio");
+    au.controls = true; au.preload = "none"; au.src = url;
+    au.setAttribute("playsinline", "");
+    au.style.cssText = "width:100%;display:block;";
+    au.addEventListener("play", function () {
+      document.querySelectorAll(".ar-audio audio").forEach(function (x) { if (x !== au) x.pause(); });
+    });
+    box.appendChild(au);
+    var link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "Не включается? Открыть запись отдельно ↗";
+    link.style.cssText = "display:inline-block;margin-top:8px;font-size:14px;font-weight:700;color:#d6337f;";
+    box.appendChild(link);
+    var note = document.createElement("div");
+    note.style.cssText = "font-size:13px;opacity:.85;margin-top:6px;line-height:1.35;";
+    note.textContent = "🔇 Нет звука? Выключи беззвучный режим (переключатель сбоку на iPhone) и прибавь громкость. Если всё равно не играет — сразу напиши мне в Telegram, я поправлю!";
+    box.appendChild(note);
+    return box;
+  }
+
+  function scan() {
+    var els = document.body.getElementsByTagName("*");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(el.tagName)) continue;
+      if (el.closest && el.closest(".ar-audio")) continue;
+      for (var key in AUDIO) {
+        var own = false;
+        for (var c = el.firstChild; c; c = c.nextSibling) if (c.nodeType === 3 && c.textContent.indexOf(key) >= 0) { own = true; break; }
+        if (!own) continue;
+        var anchor = el;
+        if (anchor.parentElement && /flex|grid/.test(getComputedStyle(anchor.parentElement).display)) anchor = anchor.parentElement;
+        var nx = anchor.nextElementSibling;
+        if (nx && nx.classList && nx.classList.contains("ar-audio")) continue;
+        anchor.insertAdjacentElement("afterend", makePanel(key));
+      }
+    }
+  }
+
+  var pending = false;
+  function schedule() { if (pending) return; pending = true; setTimeout(function () { pending = false; scan(); }, 150); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", schedule); else schedule();
+  new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
+</body></html>
