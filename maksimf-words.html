@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "football",
+  teacher: "",
+  title: "Words: Festivals & Warriors",
+  intro: "Максим, тренируем **новые слова**! ⚽ Сначала послушай их во вкладке «Слова», потом — игры. Погнали!",
+  celebrate: { text: "ГОООЛ! Все слова твои!", emoji: "⚽", rain: ["⚽","🏆","🏮","🔥"], btn: "Ещё раз!", fx: "both" },
+  teacherSign: "Твой учитель английского",
+
+  rules: [
+    {
+      title: "Слова-семьи",
+      text: "Из прилагательного можно сделать существительное:\n**brave** (храбрый) → **bravery** (храбрость)\n**cruel** (жестокий) → **cruelty** (жестокость)\n**loyal** (верный) → **loyalty** (верность)\n**fire** (огонь) → **fiery** (огненный)",
+      examples: ["Messi is brave. I like his bravery.", "Fans are loyal. Loyalty is important."],
+      mistake: "❌ He is bravery. — ✅ He is brave."
+    },
+    {
+      title: "fall in love with — влюбиться в",
+      text: "После **fall in love** всегда **with**. В прошлом: **fell** in love with.",
+      examples: ["I fell in love with football."],
+      mistake: "❌ fall in love in / to — ✅ fall in love with"
+    }
+  ],
+
+  words: [
+    ["ancient times", "древние времена", "/ˈeɪnʃənt taɪmz/", ""],
+    ["hanging", "висящий, подвесной", "/ˈhæŋɪŋ/", ""],
+    ["lantern", "фонарь", "/ˈlæntən/", "ударение на LAN"],
+    ["grand", "величественный, грандиозный", "/ɡrænd/", ""],
+    ["start out", "начинаться, отправляться в путь", "/stɑːt aʊt/", ""],
+    ["fiery", "огненный", "/ˈfaɪəri/", "от fire — огонь"],
+    ["ribbon", "лента", "/ˈrɪbən/", ""],
+    ["kaleidoscope", "калейдоскоп", "/kəˈlaɪdəskəʊp/", "ударение на LAI"],
+    ["sharp", "острый, резкий", "/ʃɑːp/", ""],
+    ["high-pitched", "высокий, пронзительный (о звуке)", "/ˌhaɪ ˈpɪtʃt/", ""],
+    ["crowd", "толпа", "/kraʊd/", ""],
+    ["gather", "собираться, собирать", "/ˈɡæðə/", ""],
+    ["fall in love with", "влюбиться в", "/fɔːl ɪn lʌv wɪð/", "только with!"],
+    ["acrobatics", "акробатика", "/ˌækrəˈbætɪks/", ""],
+    ["emotion", "эмоция, чувство", "/ɪˈməʊʃn/", ""],
+    ["gallop", "скакать галопом", "/ˈɡæləp/", ""],
+    ["whip", "кнут, хлыст", "/wɪp/", ""],
+    ["somersault", "сальто, кувырок", "/ˈsʌməsɔːlt/", ""],
+    ["reveal", "раскрывать, показывать", "/rɪˈviːl/", ""],
+    ["loyalty", "верность, преданность", "/ˈlɔɪəlti/", ""],
+    ["bravery", "храбрость", "/ˈbreɪvəri/", "brave — храбрый"],
+    ["warrior", "воин", "/ˈwɒriə/", ""],
+    ["wild", "дикий", "/waɪld/", ""],
+    ["cruelty", "жестокость", "/ˈkruːəlti/", "cruel — жестокий"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: англ → рус", instruction: "Лови перевод, пока слово не упало! ⚽", count: 12, speed: 8, dir: "en-ru" },
+
+    { part: "practice", type: "match", title: "Пары 1", instruction: "Соедини слово и перевод.",
+      pairs: [["ancient times","древние времена"],["lantern","фонарь"],["grand","грандиозный"],["fiery","огненный"],["ribbon","лента"],["kaleidoscope","калейдоскоп"],["sharp","острый"],["high-pitched","пронзительный"]] },
+
+    { part: "practice", type: "match", title: "Пары 2", instruction: "Соедини слово и перевод.",
+      pairs: [["crowd","толпа"],["gather","собираться"],["acrobatics","акробатика"],["emotion","эмоция"],["gallop","скакать галопом"],["whip","кнут"],["somersault","сальто"],["reveal","раскрывать"]] },
+
+    { part: "practice", type: "match", title: "Пары 3", instruction: "Соедини слово и перевод.",
+      pairs: [["loyalty","верность"],["bravery","храбрость"],["warrior","воин"],["wild","дикий"],["cruelty","жестокость"],["hanging","висящий"],["start out","отправляться в путь"],["fall in love with","влюбиться в"]] },
+
+    { part: "practice", type: "memory", title: "Мемори", instruction: "Открывай карточки и находи пары!", count: 8, time: 120 },
+
+    { part: "practice", type: "bank", title: "Футбольные фразы", instruction: "Вставь слово из банка.", rule: [0,1],
+      items: [
+        "There is a big {crowd} at the stadium today!",
+        "Fans {gather} near the stadium before the match.",
+        "Maksim did a {somersault} after his goal! 🤸",
+        "Red {lanterns} hang in the streets of Beijing. 🏮",
+        "The horse can {gallop} very fast. 🐎",
+        "Fans show {loyalty} to their team. ❤️",
+        "Ronaldo is brave. I like his {bravery}.",
+        "A lion is a {wild} animal. 🦁",
+        "In {ancient times} people didn't have phones.",
+        "I fell in love {with} football when I was 4."
+      ],
+      extra: ["cruelty", "whip"],
+      tip: "Послушай слова во вкладке «Слова»." },
+
+    { part: "practice", type: "wordfall", title: "Словопад: рус → англ", instruction: "Теперь наоборот!", count: 10, speed: 8, dir: "ru-en" },
+
+    { part: "final", type: "race", skin: "football", title: "Футбольная гонка", instruction: "Отвечай быстро — веди мяч к воротам! ⚽",
+      items: [
+        { q: "толпа", o: ["crowd", "crown", "cruelty"], a: 0 },
+        { q: "воин", o: ["warrior", "wild", "whip"], a: 0 },
+        { q: "огненный", o: ["fiery", "grand", "sharp"], a: 0 },
+        { q: "храбрость", o: ["bravery", "loyalty", "emotion"], a: 0 },
+        { q: "сальто", o: ["somersault", "gallop", "ribbon"], a: 0 },
+        { q: "фонарь", o: ["lantern", "hanging", "kaleidoscope"], a: 0 },
+        { q: "жестокость", o: ["cruelty", "bravery", "acrobatics"], a: 0 },
+        { q: "раскрывать", o: ["reveal", "gather", "start out"], a: 0 }
+      ] }
+  ]
+});
+</script>
+</body></html>
