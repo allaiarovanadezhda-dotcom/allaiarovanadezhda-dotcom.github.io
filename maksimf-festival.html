@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "football",
+  teacher: "",
+  title: "Festivals & Used to",
+  intro: "Привет, Максим! ⚽ Сегодня новые слова про **праздники, фонари и воинов** и грамматика **used to** — «раньше делал, а теперь нет». Задания короткие, игр много. Вперёд, капитан! 🏆",
+  celebrate: { text: "ГОООООЛ! Всё верно, Максим!", emoji: "⚽", rain: ["⚽","🏆","🏮","🔥"], btn: "Ещё раз!", fx: "both" },
+  teacherSign: "Твой учитель английского",
+
+  rules: [
+    {
+      title: "Used to — раньше делал(а), а теперь нет",
+      text: "**used to + глагол** — так было раньше (привычка в прошлом), а сейчас уже не так.\n✅ I **used to** play in the yard. — Раньше я играл во дворе.\n❌ Отрицание: I **didn't use to** like fish. (после didn't — **use** без -d!)\n❓ Вопрос: **Did** you **use to** have a dog? (после Did — тоже **use**)",
+      examples: [
+        "Ronaldo used to play for Manchester United.",
+        "I didn't use to like vegetables. Now I love them!",
+        "Did Messi use to live in Argentina? — Yes, he did."
+      ],
+      mistake: "❌ I didn't used to… / Did you used to…? — после did / didn't пишем use без -d. ❌ I use to play… — про прошлое всегда used to."
+    },
+    {
+      title: "fall in love with — влюбиться в",
+      text: "После **fall in love** всегда идёт **with**. В прошлом: **fell** in love with.",
+      examples: ["I fell in love with football when I was 4.", "Fans fall in love with Messi."],
+      mistake: "❌ fall in love in / on / to — правильно только **with**."
+    }
+  ],
+
+  words: [
+    ["ancient times", "древние времена", "/ˈeɪnʃənt taɪmz/", ""],
+    ["hanging", "висящий, подвесной", "/ˈhæŋɪŋ/", ""],
+    ["lantern", "фонарь", "/ˈlæntən/", "ударение на LAN"],
+    ["grand", "величественный, грандиозный", "/ɡrænd/", ""],
+    ["start out", "начинаться, отправляться в путь", "/stɑːt aʊt/", ""],
+    ["fiery", "огненный", "/ˈfaɪəri/", "от fire — огонь"],
+    ["ribbon", "лента", "/ˈrɪbən/", ""],
+    ["kaleidoscope", "калейдоскоп", "/kəˈlaɪdəskəʊp/", "ударение на LAI"],
+    ["sharp", "острый, резкий", "/ʃɑːp/", ""],
+    ["high-pitched", "высокий, пронзительный (о звуке)", "/ˌhaɪ ˈpɪtʃt/", ""],
+    ["crowd", "толпа", "/kraʊd/", ""],
+    ["gather", "собираться, собирать", "/ˈɡæðə/", ""],
+    ["fall in love with", "влюбиться в", "/fɔːl ɪn lʌv wɪð/", "только with!"],
+    ["acrobatics", "акробатика", "/ˌækrəˈbætɪks/", ""],
+    ["emotion", "эмоция, чувство", "/ɪˈməʊʃn/", ""],
+    ["gallop", "скакать галопом", "/ˈɡæləp/", ""],
+    ["whip", "кнут, хлыст", "/wɪp/", ""],
+    ["somersault", "сальто, кувырок", "/ˈsʌməsɔːlt/", ""],
+    ["reveal", "раскрывать, показывать", "/rɪˈviːl/", ""],
+    ["loyalty", "верность, преданность", "/ˈlɔɪəlti/", ""],
+    ["bravery", "храбрость", "/ˈbreɪvəri/", "brave — храбрый"],
+    ["warrior", "воин", "/ˈwɒriə/", ""],
+    ["wild", "дикий", "/waɪld/", ""],
+    ["cruelty", "жестокость", "/ˈkruːəlti/", "cruel — жестокий"]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    { part: "warmup", type: "wordfall", title: "Словопад", instruction: "Лови перевод, пока слово не упало! ⚽", count: 10, speed: 7, dir: "en-ru" },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    { part: "review", type: "mistakes", count: 6, items: [
+      { q: "Messi ___ in Argentina when he was a child. (live)", a: ["lived"] },
+      { q: "Ronaldo ___ a great football player. (быть, сейчас)", o: ["is", "are", "am"], a: 0 }
+    ] },
+
+    // 3. ПОВТОРЯЕМ СЛОВА
+    { part: "words", type: "vocab", count: 8 },
+
+    // 4. ОТРАБОТКА
+    { part: "practice", type: "match", title: "Соедини пары", instruction: "Найди перевод.",
+      pairs: [["lantern","фонарь"],["crowd","толпа"],["warrior","воин"],["bravery","храбрость"],["somersault","сальто"],["ribbon","лента"],["wild","дикий"],["loyalty","верность"]] },
+
+    { part: "practice", type: "bank", title: "Слова в деле", instruction: "Вставь слово из банка.",
+      items: [
+        "In {ancient times} people didn't have phones.",
+        "There is a big {crowd} at the stadium today!",
+        "Fans {gather} near the stadium before the match.",
+        "Maksim did a {somersault} after his goal! 🤸",
+        "Red {lanterns} hang in the streets of Beijing. 🏮",
+        "The horse can {gallop} very fast. 🐎",
+        "Fans show {loyalty} to their team. ❤️"
+      ],
+      extra: ["cruelty", "whip"],
+      tip: "Повтори слова во вкладке «Слова»." },
+
+    { part: "practice", type: "choice", title: "Used to", instruction: "Выбери правильный вариант.", rule: 0,
+      items: [
+        { q: "When I was 5, I ___ play football in the yard.", o: ["used to", "use to", "using to"], a: 0 },
+        { q: "Messi ___ live in Argentina. Now he lives in the USA.", o: ["used to", "uses to", "use"], a: 0 },
+        { q: "Did you ___ have a dog?", o: ["use to", "used to", "using"], a: 0 },
+        { q: "I ___ like vegetables. Now I love them!", o: ["didn't use to", "didn't used to", "don't used to"], a: 0 },
+        { q: "In ancient times warriors ___ ride horses.", o: ["used to", "use to", "are used"], a: 0 }
+      ],
+      tip: "После did / didn't — use, без -d." },
+
+    { part: "practice", type: "memory", title: "Мемори", instruction: "Открывай карточки и находи пары!", count: 8, time: 120 },
+
+    { part: "practice", type: "order", title: "Собери предложение", instruction: "Нажимай слова по порядку.", rule: 0,
+      items: [
+        "Ronaldo used to play for Manchester United.",
+        "Did you use to watch cartoons?",
+        "I fell in love with football."
+      ] },
+
+    { part: "practice", type: "race", skin: "football", title: "Футбольная гонка", instruction: "Отвечай быстро — веди мяч к воротам! ⚽",
+      items: [
+        { q: "толпа", o: ["crowd", "crown", "cruelty"], a: 0 },
+        { q: "воин", o: ["warrior", "wild", "whip"], a: 0 },
+        { q: "I ___ play in a small club.", o: ["used to", "use to"], a: 0 },
+        { q: "огненный", o: ["fiery", "grand", "sharp"], a: 0 },
+        { q: "I fell in love ___ football.", o: ["with", "in", "to"], a: 0 },
+        { q: "храбрость", o: ["bravery", "loyalty", "emotion"], a: 0 }
+      ] },
+
+    // 5. ГОВОРЕНИЕ
+    { part: "speak", type: "speak", max: 120,
+      tip: "Говори просто: I used to… Now I… Отправь голосовое учителю в Telegram.",
+      items: [
+        "What did you use to do when you were 5? (I used to…)",
+        "Who is your favourite player — Messi or Ronaldo? Why? (bravery, emotion…)"
+      ] },
+
+    // 7. ПИШЕМ САМИ
+    { part: "write", type: "write", title: "Пишем сами", instruction: "Напиши 3 коротких предложения.",
+      items: [
+        { q: "Что ты раньше делал, а теперь нет? Используй used to / didn't use to. Пример: I used to play in the yard. Now I play in a club.", min: 15, must: ["used to"] }
+      ] },
+
+    // 8. ФИНАЛ
+    { part: "final", type: "quest", title: "Максим в Пекине 🏮", place: "Пекин",
+      intro: "Максим прилетел в Пекин на футбольный турнир — и попал прямо на Праздник фонарей! Гид Ли показывает ему город. Выбирай правильные фразы!",
+      scenes: [
+        { place: "Улица", scene: "🏮🏮🏮 Улица с фонарями", who: "Li (guide)", say: "Welcome to Beijing, Maksim! What do you see?",
+          choices: [
+            { t: "I see red hanging lanterns!", ok: true, reply: "Yes! It's the Lantern Festival!" },
+            { t: "I see red hanging warriors!", fb: "warrior — воин, а фонарь — lantern 🏮" }
+          ] },
+        { place: "Площадь", scene: "🐉 Танец дракона", who: "Li (guide)", say: "Look! Why are there so many people here?",
+          choices: [
+            { t: "A big crowd gathers to watch the dragon!", ok: true, reply: "Right! Everybody loves the dragon dance." },
+            { t: "A big crowd reveals to watch the dragon!", fb: "reveal — раскрывать. Собираться — gather." }
+          ] },
+        { place: "Цирк", scene: "🤸 Шоу акробатов", who: "Li (guide)", say: "Do you like the show?",
+          choices: [
+            { t: "Yes! The acrobatics are amazing! Look at that somersault!", ok: true, reply: "You can do a somersault too, I think! 😄" },
+            { t: "Yes! The cruelty is amazing!", fb: "cruelty — жестокость 😬 Акробатика — acrobatics." }
+          ] },
+        { place: "Музей", scene: "🐎⚔️ Зал древних воинов", who: "Li (guide)", say: "What did warriors do in ancient times?",
+          choices: [
+            { t: "They used to ride horses and gallop very fast.", ok: true, reply: "Exactly! They were very brave." },
+            { t: "They use to ride horses and gallop very fast.", fb: "Про прошлое — used to (с -d)." }
+          ] },
+        { place: "Стадион", scene: "⚽🏟️ Стадион перед матчем", who: "Coach Wang", say: "Maksim, play for our team tonight! What makes a good player?",
+          choices: [
+            { t: "Bravery and loyalty to the team!", ok: true, reply: "Great answer! You are in the team!" },
+            { t: "Cruelty and a whip!", fb: "Ой! cruelty — жестокость, whip — кнут. Нужны bravery и loyalty 💪" }
+          ] },
+        { place: "Финал", scene: "🏆 ГОЛ! Трибуны ревут!", who: "Fan", say: "What a goal! How do you feel, Maksim?",
+          choices: [
+            { t: "So many emotions! I fell in love with China!", ok: true, reply: "And China fell in love with you! 🇨🇳❤️" },
+            { t: "So many emotions! I fell in love on China!", fb: "fall in love WITH — только with!" }
+          ] }
+      ],
+      endings: [
+        { max: 0, emoji: "🏆", text: "Идеально! Максим — звезда Пекина! Ли и тренер Ванг уже ждут тебя снова. 你好, champion!" },
+        { max: 2, emoji: "⚽", text: "Отличная игра! Пара промахов — но гол забит, и болельщики в восторге!" },
+        { emoji: "💪", text: "Матч сложный, но настоящий футболист не сдаётся! Загляни в «Подсказку» и сыграй ещё раз." }
+      ] }
+  ]
+});
+</script>
+</body></html>
