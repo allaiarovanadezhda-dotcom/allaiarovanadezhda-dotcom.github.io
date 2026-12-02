@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Стёпа", nameEn: "Stepa", gender: "m",
+  theme: "sunny",
+  teacher: "",
+  title: "Experiences + Present Perfect 🎢",
+  intro: "Привет, Стёпа! 🌞 Сегодня на уроке мы говорили о **мечтах и приключениях**: прыгнуть с парашютом, прокатиться на верблюде, выиграть гонку на картинге 🏎️. И узнали новое время — **Present Perfect** (*Have you ever…?*). А ещё разберёмся раз и навсегда: **have** (иметь), **have to** и **must**. Если что-то забыл — загляни во вкладку «Подсказка» 💡",
+  celebrate: { text: "High five! ✋ Ты справился со всем!", emoji: "🏆", rain: ["🎢","🪂","🐫","🏎️","🐀","🦫","✋"], btn: "Ура! 🎉", fx: "both" },
+  rules: [
+    { title: "Present Perfect — have / has + V3",
+      text: "Говорим о **опыте в жизни** (когда-нибудь, хоть раз) или о том, что случилось **сегодня / только что** и важно сейчас. Время **не называем**.\n\n**+** I / you / we / they **have** ('ve) + V3 · he / she / it **has** ('s) + V3\n**–** **haven't** / **hasn't** + V3\n**?** **Have** you…? / **Has** he…? → Yes, I **have**. / No, I **haven't**. · Yes, he **has**. / No, he **hasn't**.",
+      examples: ["My rats have eaten all the cheese! 🧀", "Stepa has ridden a horse.", "Has your cat ever slept in your bed? — Yes, it has."],
+      mistake: "He have won ❌ → He **has** won ✅. На вопрос «Have you…?» не отвечаем «No, I didn't» ❌ → **No, I haven't** ✅" },
+    { title: "ever и never",
+      text: "**ever** = когда-нибудь (в жизни). Стоит в вопросе между Have/Has и V3: *Have you **ever** been…?*\n**never** = никогда. Ставим между have/has и V3. **not не нужно** — never уже отрицание!",
+      examples: ["Have you ever tried sushi? 🍣", "I've never done a parachute jump.", "Lera has never ridden a camel."],
+      mistake: "I haven't never been ❌ → I **have never** been ✅ (или I haven't been)" },
+    { title: "V3 — третья форма глагола",
+      text: "Правильные глаголы: + **-ed** (crash → crashed, invite → invited, try → tried).\nНеправильные — учим наизусть:",
+      examples: ["be → **been**", "break → **broken**", "eat → **eaten**", "go → **gone / been**", "have → **had**", "meet → **met**", "put → **put**", "ride → **ridden**", "see → **seen**", "sleep → **slept**", "win → **won**", "take → **taken**", "do → **done**", "catch → **caught**", "drive → **driven**"],
+      mistake: "breaked ❌ → **broken** ✅ · sleeped ❌ → **slept** ✅ · rided ❌ → **ridden** ✅" },
+    { title: "been или gone?",
+      text: "**been** = был и **вернулся** (опыт). **gone** = ушёл/уехал и **ещё там**.\nО занятиях с go тоже говорим через **been**: go scuba diving → I've **been** scuba diving.",
+      examples: ["I've been to the Maldives. (был и вернулся) 🏝️", "Mum has gone to the shop. (она сейчас там)", "I've never been snowboarding. 🏂"],
+      mistake: "I've never gone scuba diving ❌ → I've never **been** scuba diving ✅" },
+    { title: "have, have to, must, mustn't",
+      text: "**have / has** = **иметь** (у меня есть) или в выражениях: have a party, have lunch.\n**have to / has to + глагол** = **надо, приходится** (так нужно, правила, обстоятельства).\n**must + глагол** = **должен, обязательно** (строгое правило или «я сам так считаю»). После must **нет to**!\n**mustn't** = **нельзя**!\n**don't / doesn't have to** = **не обязательно, не нужно**.\nПрошедшее: **had to** (пришлось).\nВопрос: **Do** you have to…? / **Does** he have to…?",
+      examples: ["Stepa **has** four rats. (у него есть)", "Stepa **has to** feed his rats every day. (ему надо)", "You **must** wear a helmet on a go-kart!", "You **mustn't** run in the corridor! 🚫", "It's Sunday — I **don't have to** get up early. 😴"],
+      mistake: "I have feed my dog ❌ → I **have to** feed ✅ · He must to go ❌ → He **must** go ✅ · He have to ❌ → He **has to** ✅" },
+    { title: "Experiences: какие глаголы с чем",
+      text: "**ride** a horse / a camel / a roller coaster / in a hot-air balloon\n**go** scuba diving / bungee jumping / ice-skating / snowboarding / surfing\n**learn** to ski / to surf / to play the guitar / a language\n**win** a competition / a prize / a race / a football match\n**do** a parachute jump · **meet** a famous person · **stay** in a castle · **have** a party\n**catch** a big fish · **take** a selfie · **climb** a mountain · **play** the guitar · **write** a blog",
+      examples: ["I'd love to ride a camel in the desert. 🐫", "I'd like to go scuba diving in the Maldives. 🐠"],
+      mistake: "make a selfie ❌ → **take** a selfie ✅ · do a party ❌ → **have** a party ✅" },
+    { title: "⏰ Шпаргалка по временам",
+      text: "**Present Simple** — обычно, всегда: I **dance** every week. She **feeds** the cat. (usually, every day, always)\n**Past Simple** — было в прошлом, **время названо**: I **rode** a camel **last summer**. (yesterday, last…, ago, in 2025)\n**Past Continuous** — был в процессе: I **was dancing** when Mum called. (was/were + -ing)\n**Present Perfect** — опыт в жизни или результат сейчас, **без времени**: I **have ridden** a camel. (ever, never, today, just)",
+      examples: ["Have you ever ridden a camel? — Yes, I have. I rode a camel in Egypt last year.", "I've never won a race. Yesterday I was racing, but I crashed!"],
+      mistake: "I have ridden a camel last year ❌ → I **rode** a camel last year ✅ (есть «last year» → Past Simple)" }
+  ],
+  words: [
+    ["do a parachute jump", "прыгнуть с парашютом", "/duː ə ˈpærəʃuːt dʒʌmp/", "parachute — ch читается как «ш»"],
+    ["go scuba diving", "нырять с аквалангом", "/ɡəʊ ˈskuːbə ˌdaɪvɪŋ/", ""],
+    ["have a party", "устроить вечеринку", "/hæv ə ˈpɑːti/", "have, а не do!"],
+    ["learn to ski", "научиться кататься на лыжах", "/lɜːn tə skiː/", ""],
+    ["meet a famous person", "встретить знаменитость", "/miːt ə ˈfeɪməs ˈpɜːsn/", ""],
+    ["ride a camel", "прокатиться на верблюде", "/raɪd ə ˈkæml/", ""],
+    ["stay in a castle", "пожить в замке", "/steɪ ɪn ə ˈkɑːsl/", "t не читается"],
+    ["win a competition", "победить в конкурсе / соревновании", "/wɪn ə ˌkɒmpəˈtɪʃn/", ""],
+    ["ride a roller coaster", "прокатиться на американских горках", "/raɪd ə ˈrəʊlə ˌkəʊstə/", ""],
+    ["ride in a hot-air balloon", "полететь на воздушном шаре", "/raɪd ɪn ə ˌhɒt ˈeə bəˈluːn/", ""],
+    ["go bungee jumping", "прыгнуть с банджи (тарзанки)", "/ɡəʊ ˈbʌndʒi ˌdʒʌmpɪŋ/", ""],
+    ["go ice-skating", "кататься на коньках", "/ɡəʊ ˈaɪs ˌskeɪtɪŋ/", ""],
+    ["go snowboarding", "кататься на сноуборде", "/ɡəʊ ˈsnəʊbɔːdɪŋ/", ""],
+    ["learn a language", "выучить язык", "/lɜːn ə ˈlæŋɡwɪdʒ/", ""],
+    ["learn to surf", "научиться сёрфингу", "/lɜːn tə sɜːf/", ""],
+    ["win a prize", "выиграть приз", "/wɪn ə praɪz/", ""],
+    ["win a race", "выиграть гонку", "/wɪn ə reɪs/", ""],
+    ["catch a big fish", "поймать большую рыбу", "/kætʃ ə bɪɡ fɪʃ/", "catch → caught"],
+    ["take a selfie", "сделать селфи", "/teɪk ə ˈselfi/", "take, а не make!"],
+    ["climb a mountain", "подняться на гору", "/klaɪm ə ˈmaʊntən/", "b в climb не читается"],
+    ["write a blog", "вести / писать блог", "/raɪt ə blɒɡ/", "w не читается"],
+    ["try sushi", "попробовать суши", "/traɪ ˈsuːʃi/", ""],
+    ["break your arm", "сломать руку", "/breɪk jɔːr ɑːm/", "break → broken"],
+    ["extreme sports", "экстремальные виды спорта", "/ɪkˈstriːm spɔːts/", ""],
+    ["go-kart", "карт (гоночная машинка)", "/ˈɡəʊ kɑːt/", "go-karting track — картинг-трасса"],
+    ["crash", "врезаться, разбиться", "/kræʃ/", ""],
+    ["race", "гонка", "/reɪs/", ""],
+    ["loser", "проигравший", "/ˈluːzə/", ""],
+    ["terrified", "в ужасе, очень напуган", "/ˈterɪfaɪd/", ""],
+    ["excited", "в восторге, взволнован", "/ɪkˈsaɪtɪd/", ""],
+    ["Follow me!", "За мной! / Следуй за мной!", "/ˈfɒləʊ miː/", ""],
+    ["That's not fair!", "Так нечестно!", "/ðæts nɒt feə/", ""],
+    ["High five!", "Дай пять!", "/haɪ faɪv/", ""],
+    ["ever", "когда-нибудь", "/ˈevə/", "Have you ever…?"],
+    ["never", "никогда", "/ˈnevə/", "без not!"],
+    ["have (got)", "иметь, у меня есть", "/hæv/", "I have a cat."],
+    ["have to", "надо, приходится", "/ˈhæf tə/", "I have to feed my cat."],
+    ["must", "должен, обязательно", "/mʌst/", "без to!"],
+    ["mustn't", "нельзя", "/ˈmʌsnt/", "первая t не читается"],
+    ["don't have to", "не обязательно, не нужно", "/dəʊnt ˈhæf tə/", ""]
+  ],
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: приключения 🪂", count: 10, speed: 7, dir: "en-ru",
+      words: [
+        ["do a parachute jump","прыгнуть с парашютом"], ["go scuba diving","нырять с аквалангом"],
+        ["ride a camel","прокатиться на верблюде"], ["stay in a castle","пожить в замке"],
+        ["meet a famous person","встретить знаменитость"], ["win a competition","победить в конкурсе"],
+        ["learn to ski","научиться кататься на лыжах"], ["have a party","устроить вечеринку"],
+        ["ride a roller coaster","прокатиться на американских горках"], ["go bungee jumping","прыгнуть с банджи"],
+        ["ride in a hot-air balloon","полететь на воздушном шаре"], ["catch a big fish","поймать большую рыбу"],
+        ["climb a mountain","подняться на гору"], ["crash","врезаться, разбиться"],
+        ["terrified","в ужасе"], ["That's not fair!","Так нечестно!"]
+      ] },
+
+    { part: "review", type: "mistakes", title: "Работа над ошибками 🔎", count: 6,
+      tip: "Повтори одежду (tie — галстук, belt — ремень), фразы с take и противоположности с un- / dis- / im-.",
+      items: [
+        { q: "Dad wears a white shirt and a blue ___ to work. (галстук)", a: ["tie"] },
+        { q: "My jeans are too big. I need a ___. (ремень)", a: ["belt"] },
+        { q: "It's very hot in the dance hall! ___ your jumper. (сними)", a: ["take off"] },
+        { q: "Our plane will ___ at 10 a.m. and land in the Maldives. 🛫 (взлетать)", a: ["take off"] },
+        { q: "Stepa looks like his dad. He ___ after his dad.", o: ["takes", "makes", "looks"], a: 0 },
+        { q: "Water, cheese and money are ___ nouns — we can't count them.", o: ["uncountable", "countable"], a: 0 },
+        { q: "«Give me your phone! Now!» — He's so ___!", o: ["rude", "polite", "kind"], a: 0 },
+        { q: "Opposite of honest: ___", a: ["dishonest"] },
+        { q: "Opposite of polite: ___", a: ["impolite"] },
+        { q: "Opposite of kind: ___", a: ["unkind"] },
+        { q: "His hair stands up like a hedgehog's 🦔 — it's ___.", o: ["spiky", "curly", "wavy"], a: 0 },
+        { q: "Stepa loves ___ photos of his rats. 📸", o: ["taking", "making", "doing"], a: 0 }
+      ] },
+
+    { part: "words", type: "vocab", title: "Повторяем слова 🐢", count: 8 },
+
+    { part: "practice", type: "bank", title: "Dream Map Стёпы 🗺️", rule: 5,
+      instruction: "Стёпа сделал свою **Dream Map** — карту мечты, как Scarlett в учебнике. Вставь глагол из банка. Два слова лишние!",
+      tip: "Повтори, какие глаголы сочетаются с experiences: ride, go, learn, win, do, meet, stay, have, catch, take, climb.",
+      items: [
+        "I'd love to {ride} a camel in the desert. 🐫",
+        "I'd like to {go} scuba diving in the Maldives. 🐠",
+        "I want to {learn} to ski in the mountains. ⛷️",
+        "One day our folk dance group is going to {win} a big competition! 💃",
+        "I'd love to {stay} in an old castle for one night. 🏰",
+        "I'd like to {do} a parachute jump. It's scary but cool! 🪂",
+        "For my birthday I want to {have} a party with my friends — and my mini-pig! 🐷🎉",
+        "I'd love to {catch} a really big fish. 🎣",
+        "My big dream is to {take} a selfie with a capybara! 🦫🤳",
+        "I'd like to {climb} a very high mountain. 🏔️",
+        "I want to {meet} a famous person and get an autograph. ⭐"
+      ],
+      extra: ["make", "play"] },
+
+    { part: "practice", type: "match", title: "Неправильные глаголы: V3 🧩", rule: 2,
+      instruction: "Соедини глагол с его третьей формой (past participle).",
+      tip: "Выучи V3: broken, eaten, gone/been, had, met, put, ridden, seen, slept, won.",
+      pairs: [
+        ["break", "broken"], ["eat", "eaten"], ["go", "gone / been"], ["have", "had"],
+        ["meet", "met"], ["put", "put"], ["ride", "ridden"], ["see", "seen"],
+        ["sleep", "slept"], ["win", "won"]
+      ] },
+
+    { part: "practice", type: "gaps", title: "Present Perfect у Стёпы дома 🐀🏠", rule: [0, 1, 3],
+      instruction: "Поставь глагол в **Present Perfect**: have / has + V3. Помни: he / she / it → **has**.",
+      tip: "Повтори: I/you/we/they **have** + V3, he/she/it **has** + V3; never без not; been — был и вернулся, gone — ушёл и ещё там.",
+      items: [
+        "Oh no! My rats {have eaten} all the cheese! (eat) 🧀",
+        "Stepa {has ridden} a horse twice. (ride) 🐴",
+        "My dogs {have broken} my favourite cup! (break)",
+        "Mum {has put} the turtle in the bath. (put) 🐢",
+        "Lera {hasn't seen} a real capybara. (not see) 🦫",
+        "We {haven't met} a famous person. (not meet)",
+        "I {have never won} a race. (never / win) 🏎️",
+        "{Have} you ever {been} to the Maldives? — No, I {haven't}. (be) 🏝️",
+        "{Has} your cat ever {slept} in your bed? — Yes, it {has}. (sleep) 🐈",
+        "Where is the mini-pig? — Dad {has taken} it to the vet. (take) 🐷",
+        "Dad isn't at home. He {has gone} to work. (go — он ещё там)",
+        "I {have been} ice-skating, but I {have never been} snowboarding. (be) ⛸️🏂"
+      ] },
+
+    { part: "practice", type: "race", title: "Гонка: have, have to или must? 🏁", rule: 4,
+      tip: "have = иметь; have/has to + глагол = надо; must + глагол (без to) = обязательно; mustn't = нельзя; don't have to = не обязательно.",
+      items: [
+        { q: "Stepa ___ four rats. 🐀", o: ["has", "has to", "must"], a: 0 },
+        { q: "My dogs are hungry. I ___ feed them now.", o: ["have to", "have", "having"], a: 0 },
+        { q: "You ___ run in the school corridor! It's dangerous. 🚫", o: ["mustn't", "don't have to", "haven't"], a: 0 },
+        { q: "It's Sunday! I ___ go to school. 😴", o: ["don't have to", "mustn't", "haven't"], a: 0 },
+        { q: "Do you ___ a cat?", o: ["have", "have to", "must"], a: 0 },
+        { q: "Lera ___ do her homework every day.", o: ["has to", "have to", "must to"], a: 0 },
+        { q: "You ___ wear a helmet on a go-kart. It's the rule! ⛑️", o: ["must", "mustn't", "don't have to"], a: 0 },
+        { q: "Yesterday I ___ clean the rats' cage. It was dirty!", o: ["had to", "must", "have to"], a: 0 },
+        { q: "My mini-pig ___ a pink nose. 🐷", o: ["has", "has to", "must"], a: 0 },
+        { q: "___ he have to get up early tomorrow?", o: ["Does", "Has", "Must"], a: 0 },
+        { q: "Dancers ___ wear special costumes at the concert. 💃", o: ["have to", "has to", "must to"], a: 0 },
+        { q: "We ___ a big party for my birthday last year. 🎉", o: ["had", "had to", "must"], a: 0 }
+      ] },
+
+    { part: "practice", type: "chat", title: "Чат с Лерой: Have you ever…? 💬🏎️", rule: [0, 1, 4],
+      who: { name: "Lera", avatar: "👧" },
+      tip: "На вопрос Have you…? → Yes, I have / No, I haven't. Never — без not. Иметь = have, надо = have to.",
+      script: [
+        { say: "Stepa, have you ever driven a go-kart? 🏎️" },
+        { me: [
+          { t: "No, I haven't. But I'd love to!", ok: true, reply: "Me too! Let's go to the go-karting track on Saturday! 🙌" },
+          { t: "No, I didn't. But I'd love to!", fb: "💡 Вопрос в Present Perfect (Have you…?) — и ответ тоже: No, I haven't." },
+          { t: "No, I haven't drive.", fb: "💡 Короткий ответ: No, I haven't. Глагол после haven't не нужен." }
+        ] },
+        { say: "Cool! We have to wear helmets there. Have you got a helmet? ⛑️" },
+        { me: [
+          { t: "Yes, I have. I have a red one.", ok: true, reply: "Great! I have a pink one 😄" },
+          { t: "Yes, I have. I have to a red one.", fb: "💡 have to + глагол = «надо». А «у меня есть» — просто have: I have a red one." },
+          { t: "Yes, I must a red one.", fb: "💡 must = «обязательно должен», а нам нужно «у меня есть» — have." }
+        ] },
+        { say: "Have you ever crashed on your bike? 🚲" },
+        { me: [
+          { t: "Yes, I have. I've broken my arm once! 😬", ok: true, reply: "Oh no! So today please go slowly! 😅" },
+          { t: "Yes, I have. I've breaked my arm once!", fb: "💡 break — неправильный глагол: break → broke → broken." },
+          { t: "Yes, I have. I has broken my arm once!", fb: "💡 С I — have: I have ('ve) broken." }
+        ] },
+        { say: "Has Mum ever been to a go-karting track?" },
+        { me: [
+          { t: "No, she hasn't. She has never been there.", ok: true, reply: "Then let's take her with us! 😂" },
+          { t: "No, she hasn't. She hasn't never been there.", fb: "💡 never уже значит «никогда» — not не нужно: She has never been." },
+          { t: "No, she haven't.", fb: "💡 she → has / hasn't: No, she hasn't." }
+        ] },
+        { say: "OK! Ten laps, and the loser buys pizza! 🍕" },
+        { me: [
+          { t: "That's not fair! You've driven before! 😄", ok: true, reply: "Ha-ha, no, I haven't! Follow me! 😎" },
+          { t: "High five! You've driven before!", fb: "💡 High five! = «Дай пять!» (когда радуемся). Если нечестно — That's not fair!" },
+          { t: "That's not fair! You've drived before!", fb: "💡 drive — неправильный: drive → drove → driven." }
+        ] },
+        { say: "WOW! We've won! Both of us! 🏆" },
+        { me: [
+          { t: "High five! ✋ I've never been so excited!", ok: true, reply: "✋ Best day ever! 🎉" },
+          { t: "Follow me! I've never been so excited!", fb: "💡 Follow me! = «За мной!». Когда победили — High five!" },
+          { t: "High five! I've never been so terrible!", fb: "💡 terrible = ужасный. Нам нужно excited — в восторге!" }
+        ] }
+      ] },
+
+    { part: "final", type: "feed", title: "Блог Стёпы 📱🐀", account: "@stepa_and_his_rats", followers: 248,
+      tip: "Present Perfect (have/has + V3) — без времени; Past Simple — когда есть yesterday / last…; have to — надо; mustn't — нельзя; should — совет.",
+      posts: [
+        { avatar: "🐀", pic: "🐀🐀🐀🐀🧀", bg: "linear-gradient(135deg,#fff3b0,#ffd166)",
+          caption: "Breaking news! My four rats ___ all the cheese again! 😱", o: ["have eaten", "has eaten", "have eat"], a: 0,
+          fb: "@grammar_police: rats — они (they) → have + V3: have eaten 🧀" },
+        { avatar: "🐷", pic: "🐷🌊🏝️", bg: "linear-gradient(135deg,#bde0fe,#a2d2ff)",
+          caption: "My mini-pig has never ___ in the sea. Maybe one day — in the Maldives! 🏝️", o: ["been", "gone", "was"], a: 0,
+          fb: "@grammar_police: опыт в жизни → been ✈️" },
+        { avatar: "💃", pic: "💃🕺🏆", bg: "linear-gradient(135deg,#ffd6a5,#ffadad)",
+          caption: "Our folk dance group ___ a competition today! 🥇", o: ["has won", "have won", "has win"], a: 0,
+          fb: "@grammar_police: group — оно (it) → has + won (win — неправильный)" },
+        { avatar: "🦫", pic: "🦫🤳", bg: "linear-gradient(135deg,#caffbf,#9bf6ff)",
+          caption: "Yesterday I ___ a selfie with a capybara at the zoo! 🦫", o: ["took", "have taken", "made"], a: 0,
+          fb: "@grammar_police: yesterday → Past Simple: took. И помним: TAKE a selfie 📸" },
+        { avatar: "🐢", pic: "🐢🥬", bg: "linear-gradient(135deg,#d8f3dc,#95d5b2)",
+          caption: "My turtle is hungry, so I ___ go to the shop for salad. 🥬", o: ["have to", "has to", "have"], a: 0,
+          fb: "@grammar_police: I → have to + глагол = мне надо 🛒" },
+        { avatar: "🐕", pic: "🐕🐕⛸️🚫", bg: "linear-gradient(135deg,#e0e7ff,#c7d2fe)",
+          caption: "You ___ take dogs to the ice rink. It's the rule! 🚫", o: ["mustn't", "don't have to", "must"], a: 0,
+          fb: "@grammar_police: правило «нельзя» → mustn't" },
+        { avatar: "🧣", pic: "🧣🧤⛸️", bg: "linear-gradient(135deg,#fde2e4,#fad2e1)",
+          caption: "Going ice-skating today! It's cold — you ___ wear a warm hat and gloves. 🧤", o: ["should", "shouldn't", "has"], a: 0,
+          fb: "@grammar_police: совет → should + глагол 👍" },
+        { avatar: "🎢", pic: "🎢😱", bg: "linear-gradient(135deg,#ffc6ff,#bdb2ff)",
+          caption: "Question for you: ___ you ever ___ a roller coaster? Write in the comments! 👇", o: ["Have / ridden", "Has / ridden", "Have / rode"], a: 0,
+          fb: "@grammar_police: Have you ever + V3: ridden 🎢" },
+        { avatar: "🐈", pic: "🐈😴📚", bg: "linear-gradient(135deg,#fff1e6,#fde4cf)",
+          caption: "Look! My cat has ___ on my homework all morning! 😂", o: ["slept", "sleeped", "sleep"], a: 0,
+          fb: "@grammar_police: sleep → slept → slept 😴" },
+        { avatar: "🐀", pic: "🐀📸🌙", bg: "linear-gradient(135deg,#cdb4db,#ffc8dd)",
+          caption: "I ___ photos of my rats when Mum called me for dinner. 🍝", o: ["was taking", "have taken", "was making"], a: 0,
+          fb: "@grammar_police: был в процессе, когда… → Past Continuous: was taking 📷" }
+      ] }
+  ]
+});
+</script>
+</body></html>
