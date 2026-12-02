@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Кристина", nameEn: "Kristina", gender: "f",
+  theme: "pink",
+  teacher: "",
+  title: "7C · have to / must · adjectives + prepositions",
+  intro: "Привет, Кристина! 🌸 Сегодня: **have to / don't have to / must / mustn't** и **прилагательные с предлогами** (*afraid of, good at, famous for*…). Если что-то забыла — загляни во вкладку «Подсказка». Ты уже столько всего знаешь — у тебя точно получится! Grisha is waiting for you! 🐱",
+  celebrate: { text: "**Кристина, ты просто умница!** 💗 Всё верно — ты справилась **сама**! Ты умеешь, у тебя отлично получается, и с каждым ДЗ ты всё сильнее. **You should be proud of yourself!** Grisha is proud of you too 🐱🪽", emoji: "🪽", rain: ["🪽","💗","✨","🩰","🐱","🌸"], btn: "Я молодец! 💗", fx: "both" },
+
+  rules: [
+    { title: "Adjectives + prepositions",
+      text: "После некоторых прилагательных всегда идёт свой предлог — учим их парой, как одно слово. После предлога глагол ставим с **-ing**: *good at dancing*.",
+      examples: ["good at / bad at — хорошо / плохо получается", "good for — полезно для", "afraid of — бояться", "interested in — интересоваться", "full of — полный (чего-то)", "famous for — знаменит (чем-то)", "nice to — добрый, милый к", "angry with — злиться на (кого-то)", "different from — отличаться от", "excited about, worried about, proud of, tired of, similar to"],
+      mistake: "interested ~~on~~ → interested **in**; afraid ~~from~~ → afraid **of**; good at ~~dance~~ → good at **dancing**" },
+    { title: "have to / don't have to",
+      text: "**have to** — надо, обязательно (правило, закон, расписание). **don't have to** — не нужно, не обязательно (можно, если хочешь). В he/she/it: **has to / doesn't have to**. Вопрос через **do / does**.",
+      examples: ["I have to get up at 7 on school days.", "She has to practise every day.", "We don't have to wear a uniform.", "Do you have to show your passport?", "What time does she have to leave?"],
+      mistake: "~~Have you to go?~~ → **Do you have to** go?  ~~She have to~~ → She **has to**" },
+    { title: "must / mustn't",
+      text: "**must** — должен (часто личное решение или строгое правило). **mustn't** = must not — **нельзя, запрещено**. Форма одна для всех лиц, после must — глагол **без to**.",
+      examples: ["I must call my friend back tonight.", "You mustn't take photos in the museum.", "She must tidy her room."],
+      mistake: "~~I must to go~~ → I **must go**;  ~~she musts~~ → she **must**" },
+    { title: "⚠️ mustn't ≠ don't have to",
+      text: "Это САМОЕ важное! **mustn't** = нельзя, запрещено. **don't have to** = не обязательно, можно не делать.",
+      examples: ["You mustn't go. = Нельзя идти.", "You don't have to go. = Можешь не идти, если не хочешь.", "The museum is free — you don't have to pay.", "You mustn't smoke here — it's prohibited."],
+      mistake: "Музей бесплатный: ~~You mustn't pay~~ → You **don't have to** pay" }
+  ],
+
+  words: [
+    ["good at", "хорошо получается (что-то)", "/ɡʊd æt/", "I'm good at dancing"],
+    ["bad at", "плохо получается", "/bæd æt/", ""],
+    ["good for", "полезно для", "/ɡʊd fɔː/", ""],
+    ["afraid of", "бояться (чего-то)", "/əˈfreɪd ɒv/", ""],
+    ["interested in", "интересоваться (чем-то)", "/ˈɪntrəstɪd ɪn/", "ударение на IN-"],
+    ["full of", "полный (чего-то)", "/fʊl ɒv/", ""],
+    ["famous for", "знаменит (чем-то)", "/ˈfeɪməs fɔː/", ""],
+    ["nice to", "добрый, милый к (кому-то)", "/naɪs tuː/", ""],
+    ["angry with", "злиться на (кого-то)", "/ˈæŋɡri wɪð/", ""],
+    ["different from", "отличаться от", "/ˈdɪfrənt frɒm/", ""],
+    ["excited about", "в предвкушении, радоваться (чему-то)", "/ɪkˈsaɪtɪd əˈbaʊt/", ""],
+    ["worried about", "волноваться о", "/ˈwʌrid əˈbaʊt/", ""],
+    ["proud of", "гордиться (кем-то)", "/praʊd ɒv/", ""],
+    ["tired of", "устать от, надоело", "/ˈtaɪəd ɒv/", ""],
+    ["similar to", "похожий на", "/ˈsɪmələ tuː/", ""],
+    ["foreign language", "иностранный язык", "/ˈfɒrən ˈlæŋɡwɪdʒ/", "g в foreign не читается"],
+    ["nowadays", "в наши дни", "/ˈnaʊədeɪz/", ""],
+    ["abroad", "за границей, за границу", "/əˈbrɔːd/", ""],
+    ["phrase", "фраза", "/freɪz/", ""],
+    ["phrase book", "разговорник", "/ˈfreɪz bʊk/", ""],
+    ["motivation", "мотивация", "/ˌməʊtɪˈveɪʃn/", ""],
+    ["employee", "сотрудник", "/ɪmˈplɔɪiː/", "ударение на -EE"],
+    ["official language", "официальный язык", "/əˈfɪʃl ˈlæŋɡwɪdʒ/", ""],
+    ["carry on", "продолжать", "/ˈkæri ɒn/", ""],
+    ["intensive course", "интенсивный курс", "/ɪnˈtensɪv kɔːs/", ""],
+    ["survive", "выжить, справиться", "/səˈvaɪv/", ""],
+    ["mark", "оценка", "/mɑːk/", ""],
+    ["voicemail", "голосовая почта", "/ˈvɔɪsmeɪl/", ""],
+    ["directions", "как пройти (дорогу)", "/dəˈrekʃnz/", "ask for directions"],
+    ["mime", "объяснять жестами", "/maɪm/", ""],
+    ["chemist's", "аптека (брит.)", "/ˈkemɪsts/", ""],
+    ["prohibited", "запрещено", "/prəˈhɪbɪtɪd/", ""]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    { part:"warmup", type:"wordfall", title:"Словопад", count:10, speed:7, dir:"en-ru" },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    { part:"review", type:"mistakes", count:6, title:"Работа над ошибками", items:[
+      { q:"The shoes were too small, so I took ___ to the shop. (вернула их)", a:["them back"] },
+      { q:"Sorry, I'm at ballet now. Can I call you ___ later?", a:["back"] },
+      { q:"When will you ___ from Thailand?", o:["come back","give back","pay back"], a:0 },
+      { q:"You lent me 500 roubles. I'll ___ tomorrow.", o:["pay you back","pay back you","back pay you"], a:0 },
+      { q:"This is your dress. I'm giving ___ to you.", o:["it back","back it"], a:0 },
+      { q:"Grisha ran away, but he ___ when he was hungry.", o:["came back","went back","sent back"], a:0 }
+    ]},
+
+    // 3. ПОВТОРЯЕМ СЛОВА (новые + прошлые юниты)
+    { part:"words", type:"vocab", count:8, title:"Повторяем слова", vocab:[
+      ["pass (an exam)","сдать (экзамен)"], ["fail","провалить"], ["win","выиграть"], ["lose","проиграть, потерять"],
+      ["remember","помнить"], ["forget","забыть"], ["lend","одолжить (кому-то)"], ["borrow","занять (у кого-то)"],
+      ["turn on","включить"], ["turn off","выключить"], ["push","толкать"], ["pull","тянуть"],
+      ["give back","вернуть (вещь)"], ["call back","перезвонить"], ["pay back","вернуть деньги"], ["take back","отнести обратно"],
+      ["send back","отправить обратно"], ["come back","вернуться"]
+    ]},
+
+    // 4. ОТРАБОТКА — adjectives + prepositions
+    { part:"practice", type:"match", rule:0, title:"Запоминаем пары",
+      instruction:"Соедини выражение и перевод. Повтори пары вслух 2–3 раза — их надо выучить наизусть. Ты отлично запоминаешь слова — вперёд! 💪",
+      pairs:[
+        ["afraid of","бояться"], ["interested in","интересоваться"], ["good at","хорошо получается"],
+        ["famous for","знаменит чем-то"], ["full of","полный чего-то"], ["different from","отличаться от"],
+        ["angry with","злиться на"], ["nice to","милый к"], ["proud of","гордиться"], ["worried about","волноваться о"],
+        ["similar to","похожий на"], ["tired of","устать от"]
+      ]},
+
+    { part:"practice", type:"bank", rule:0, title:"Adjectives + prepositions",
+      instruction:"Вставь предлог. Ты только что выучила эти пары — сейчас всё получится! ✨",
+      items:[
+        "Grisha is afraid {of} the hairdryer.",
+        "When I was little, I was really good {at} ballet.",
+        "Chelyabinsk is famous {for} the meteorite of 2013.",
+        "In winter Thailand is full {of} tourists.",
+        "Are you interested {in} fashion?",
+        "Swimming is good {for} your back.",
+        "Thai food is very different {from} Russian food.",
+        "My teacher is always nice {to} me.",
+        "Mum was angry {with} me because I came back home late.",
+        "I'm so bad {at} getting up early!"
+      ],
+      extra:["about","on"],
+      tip:"Повтори пары во вкладке «Подсказка» → Adjectives + prepositions" },
+
+    { part:"practice", type:"choice", rule:0, title:"Выбери предлог",
+      items:[
+        { q:"I'm so excited ___ my holiday in Turkey!", o:["about","of","in"], a:0 },
+        { q:"My mum is very proud ___ me.", o:["of","for","at"], a:0 },
+        { q:"I'm tired ___ winter in Chelyabinsk — I want summer!", o:["of","from","with"], a:0 },
+        { q:"Are you worried ___ the test tomorrow?", o:["about","for","of"], a:0 },
+        { q:"Grisha is very similar ___ his mum.", o:["to","from","with"], a:0 },
+        { q:"Russia is famous ___ its ballet.", o:["for","of","in"], a:0 },
+        { q:"Is Chelyabinsk very different ___ Moscow?", o:["from","of","with"], a:0 },
+        { q:"I'm not very good ___ ___ directions in a foreign language.", o:["at asking","at ask","in asking"], a:0 }
+      ]},
+
+    // 4. ОТРАБОТКА — have to / must
+    { part:"practice", type:"gaps", rule:[1,2], title:"have to · must",
+      instruction:"Вставь правильную форму. В скобках подсказка: + утверждение, − отрицание, ? вопрос. Ты уже на середине — так держать! 🌸",
+      items:[
+        "On school days I {have to} get up at 7. (have to +)",
+        "Grisha {doesn't have to|does not have to} go to school. Lucky cat! (have to −)",
+        "{Do} you {have to} wear a uniform at your school? (have to ?)",
+        "In ballet you {have to} practise every day. (have to +)",
+        "We {don't have to|do not have to} get a visa to go to Turkey. (have to −)",
+        "What time {does} your mum {have to} start work? (have to ?)",
+        "My sister {has to} study a lot — she has exams soon. (have to +)",
+        "You {mustn't|must not} give Grisha chocolate — it's bad for cats! (must −)",
+        "I {must} call my friend back tonight — I promised! (must +)"
+      ],
+      tip:"has to для he/she/it; вопрос через do/does; после must — без to" },
+
+    { part:"practice", type:"choice", rule:3, title:"mustn't или don't have to?",
+      instruction:"Подумай: это ЗАПРЕЩЕНО или просто НЕ ОБЯЗАТЕЛЬНО? Это самое хитрое правило — и ты с ним справишься! 💗",
+      items:[
+        { q:"The museum is free. You ___ pay.", o:["don't have to","mustn't"], a:0 },
+        { q:"You ___ take photos during the ballet. It's prohibited.", o:["mustn't","don't have to"], a:0 },
+        { q:"Tomorrow is Sunday. I ___ get up early! 😴", o:["don't have to","mustn't"], a:0 },
+        { q:"Grisha, you ___ sleep on my new dress! 😾", o:["mustn't","don't have to"], a:0 },
+        { q:"You ___ forget to give the book back to the library.", o:["mustn't","don't have to"], a:0 },
+        { q:"In Thailand you ___ drive on the left. It's the law.", o:["have to","don't have to"], a:0 },
+        { q:"___ I have to show my passport at the airport?", o:["Do","Must","Have"], a:0 },
+        { q:"She ___ get up at 6 tomorrow — her flight is at 8.", o:["has to","have to","must to"], a:0 },
+        { q:"You ___ come to the party if you're tired. It's OK!", o:["don't have to","mustn't"], a:0 },
+        { q:"Passengers ___ use phones when the plane takes off.", o:["mustn't","don't have to"], a:0 }
+      ]},
+
+
+    // 8. ФИНАЛ
+    { part:"final", type:"quest", rule:[0,1,2,3], title:"Kristina's Test in Bangkok",
+      place:"Бангкок",
+      intro:"Как Макс из учебника, ты летишь на тест! Задание: выжить в Бангкоке **только на английском**. Правила: you **mustn't** use a translator app, you **mustn't** mime, and you **have to** pass four tests. Grisha is waiting at home… Go! ✈️",
+      scenes:[
+        { place:"Кафе", scene:"☕ Café on Khao San Road", who:"Waiter", say:"Hello! What would you like?",
+          choices:[
+            { t:"Can I have a coffee and a sandwich, please? How much is it?", ok:true, reply:"Of course! It's 150 baht. Your English is great! 😊" },
+            { t:"I want coffee. You must give me a sandwich.", fb:"💡 must звучит как приказ официанту — грубо. Вежливо: Can I have…, please?" }
+          ]},
+        { place:"Улица", scene:"🗺️ A busy street", who:"Woman", say:"You look lost. Can I help you?",
+          choices:[
+            { t:"Yes, please. I have to find a chemist's. Is it near here?", ok:true, reply:"Yes, go straight on, it's the first street on the left." },
+            { t:"Yes, please. I must to find a chemist's.", fb:"💡 После must глагол без to: I must find… или I have to find…" }
+          ]},
+        { place:"Такси", scene:"🚕 Taxi", who:"Taxi driver", say:"Hello, miss! Where to?",
+          choices:[
+            { t:"To the Grand Palace, please. I'm very interested in Thai history.", ok:true, reply:"Good choice! It's very famous. 15 minutes." },
+            { t:"To the Grand Palace, please. I'm very interested on Thai history.", fb:"💡 interested IN" }
+          ]},
+        { place:"Отель", scene:"🏨 Hotel reception", who:"Receptionist", say:"Welcome! Breakfast is included in the price.",
+          choices:[
+            { t:"Oh, great! So I don't have to pay for it?", ok:true, reply:"No, you don't. Enjoy!" },
+            { t:"Oh, great! So I mustn't pay for it?", fb:"💡 mustn't = запрещено. «Не нужно платить» — I don't have to pay." }
+          ]},
+        { place:"Голосовая почта", scene:"📱 Voicemail", who:"Voicemail", say:"Hi, this is Anna's phone. Please leave a message after the beep. BEEP!",
+          choices:[
+            { t:"Hi Anna, it's Kristina. Can you call me back, please? Thanks!", ok:true, reply:"Message saved. ✅ Ты звучишь как настоящая путешественница! 🌍" },
+            { t:"Hi Anna, it's Kristina. Can you call back me, please?", fb:"💡 Местоимение стоит между: call ME back" }
+          ]},
+        { place:"Звонок домой", scene:"🏠 Phone call", who:"Mum", say:"Kristina! When are you coming back? Grisha misses you! 🐱",
+          choices:[
+            { t:"I'm coming back on Sunday. Don't worry, I'm not afraid of flying!", ok:true, reply:"OK, darling! We're very proud of you! 💗" },
+            { t:"I'm coming back on Sunday. Don't worry, I'm not afraid from flying!", fb:"💡 afraid OF" }
+          ]}
+      ],
+      endings:[
+        { max:0, emoji:"🏆", text:"Perfect! 10 out of 10 — you passed all the tests! 🏆 Кристина, ты можешь путешествовать по всему миру с таким английским! You don't have to worry about travelling abroad. Grisha is proud of you! 🐱🪽" },
+        { max:2, emoji:"🥈", text:"Very good! Совсем чуть-чуть ошибок — ты большая молодец! Your final mark is 8 out of 10. Попробуй ещё раз — и будет 10! 💪" },
+        { emoji:"🩰", text:"You survived! 💗 Ошибки — это нормально, так и учатся. Загляни в «Подсказку» и попробуй ещё раз — у тебя обязательно получится!" }
+      ]}
+  ]
+});
+</script>
+</body></html>
