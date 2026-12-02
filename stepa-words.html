@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Стёпа", nameEn: "Stepa", gender: "m",
+  theme: "sunny",
+  teacher: "",
+  title: "Повторяем слова: внешность, одежда, характер, профессии",
+  intro: "Стёпа, вставь нужные слова в предложения ☀️ Слова — в банке под заданием. Одно слово в каждом задании лишнее!",
+  celebrate: { text: "Все слова на месте! 🐹", emoji: "🐹", rain: ["🐀","🐖","🐢","☀️"], btn: "Ура!", fx: "confetti" },
+
+  rules: [
+    { title: "⏰ Подсказка по временам",
+      text: "**Present Simple** — обычно: he *wears*, she *has got*.\n**Past Simple** — вчера: he *wore*, she *was*.\n**Past Continuous** — в тот момент в прошлом: she *was wearing*.\n**should** + глагол без to: You *should* wear…",
+      examples: ["Yesterday Lera was wearing a floral dress.", "He has got a beard."],
+      mistake: "❌ He has bald hair → ✅ He is bald" },
+    { title: "😊 Характер: un- / im- / dis-",
+      text: "**un-**: unfriendly, unkind · **im-**: impatient, impolite · **dis-**: dishonest, disorganised",
+      examples: ["My cat is impatient."],
+      mistake: "❌ unpolite → ✅ impolite" }
+  ],
+
+  words: [
+    ["curly hair","кудрявые волосы"],["wavy hair","волнистые волосы"],["straight hair","прямые волосы"],["spiky hair","волосы «ёжиком»"],["dyed hair","крашеные волосы"],["shaved hair","бритые волосы"],["bald","лысый"],["beard","борода"],["moustache","усы"],
+    ["belt","ремень"],["boots","ботинки"],["bracelet","браслет"],["cardigan","кофта на пуговицах"],["earrings","серёжки"],["handbag","сумочка"],["hoodie","толстовка"],["leggings","легинсы"],["sandals","сандалии"],["scarf","шарф"],["tie","галстук"],["tights","колготки"],["trainers","кроссовки"],
+    ["checked","в клетку"],["floral","в цветочек"],["plain","однотонный"],["spotted","в горошек"],["striped","в полоску"],["baggy","мешковатый"],["casual","повседневный"],["smart","нарядный"],["tight","облегающий, тесный"],
+    ["generous","щедрый"],["hard-working","трудолюбивый"],["honest","честный"],["lazy","ленивый"],["patient","терпеливый"],["impatient","нетерпеливый"],["rude","грубый"],["selfish","эгоистичный"],["shy","застенчивый"],["talkative","болтливый"],["disorganised","неорганизованный"],["impolite","невежливый"],
+    ["architect","архитектор"],["dentist","зубной врач"],["engineer","инженер"],["firefighter","пожарный"],["hairdresser","парикмахер"],["journalist","журналист"],["tour guide","экскурсовод"],["dangerous","опасный"],["well-paid","хорошо оплачиваемый"],["boring","скучный"]
+  ],
+
+  tasks: [
+    { part: "practice", type: "bank", title: "💇 Внешность", rule: 0,
+      items: [
+        "Grandpa hasn't got any hair — he's {bald}.",
+        "Dad has got hair on his face under his nose — a {moustache}.",
+        "Santa Claus has got a long white {beard}.",
+        "Lera's hair isn't straight — it's {curly}.",
+        "Kostya's hair stands up like a hedgehog — it's {spiky}.",
+        "My friend's hair was brown, but now it's pink — it's {dyed}."
+      ],
+      extra: ["wavy"] },
+
+    { part: "practice", type: "bank", title: "👕 Одежда",
+      items: [
+        "It's cold! Put on your {scarf} and your hat.",
+        "Mum's {earrings} are gold.",
+        "I always wear {trainers} when I run.",
+        "In summer I wear shorts and {sandals}.",
+        "My jeans are too big — I need a {belt}.",
+        "Dad wears a shirt and a {tie} at work.",
+        "Lera put her phone in her {handbag}."
+      ],
+      extra: ["tights"] },
+
+    { part: "practice", type: "bank", title: "🎨 Какая одежда?", rule: 0,
+      items: [
+        "My dance shirt has red and white lines — it's {striped}.",
+        "Granny's dress has lots of flowers — it's {floral}.",
+        "Lera's scarf has small round spots — it's {spotted}.",
+        "Dad's shirt has squares — it's {checked}.",
+        "These jeans are very big — they're {baggy}.",
+        "At the concert we wear {smart} clothes, at home we wear {casual} clothes."
+      ],
+      extra: ["plain", "tight"] },
+
+    { part: "practice", type: "bank", title: "😊 Характер", rule: 1,
+      items: [
+        "My turtle sleeps all day. He's {lazy}.",
+        "Lera talks all the time! She's {talkative}.",
+        "My dog shares his food with the cat. He's {generous}.",
+        "The new boy doesn't talk much. He's {shy}.",
+        "My cat can't wait for her food. She's {impatient}.",
+        "He never tells lies. He's {honest}.",
+        "She never says «please» or «thank you». She's {impolite}."
+      ],
+      extra: ["selfish"] },
+
+    { part: "practice", type: "bank", title: "👷 Профессии",
+      items: [
+        "A {firefighter} puts out fires. The job is very {dangerous}.",
+        "When I had toothache, I went to the {dentist}.",
+        "A {hairdresser} cuts and dyes hair.",
+        "A {journalist} writes stories for newspapers.",
+        "In the Maldives, a {tour guide} showed us the beaches.",
+        "An {architect} designs houses.",
+        "Doctors get a lot of money — it's a {well-paid} job."
+      ],
+      extra: ["engineer", "boring"] }
+  ]
+});
+</script>
+</body></html>
