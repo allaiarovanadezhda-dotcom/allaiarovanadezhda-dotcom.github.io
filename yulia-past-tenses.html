@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  /* таблица и диаграмма для задания 38 (вставляются на место ⟦T38⟧ и ⟦D38⟧) */
+  _t38: (function(){
+  var css = "border-collapse:collapse;width:100%;max-width:420px;margin:10px auto;font-size:15px;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 4px 14px rgba(233,30,140,.25)";
+  var th = "background:linear-gradient(90deg,#e91e8c,#ff6fb5);color:#fff;padding:9px 10px;text-align:left";
+  var td = "padding:8px 10px;border-top:1px solid #ffd1e8;color:#222";
+  var rows = [["Adventure","55.4"],["Detective/war/spy stories","55.3"],["Sports stories","49.2"],["Animal stories","27.2"],["Romance","17.6"]];
+  var T = '<div style="margin:12px 0"><div style="font-weight:700;text-align:center;color:#c2185b">📚 What book genres are popular among teenagers in Zetland</div>'
+    + '<table style="'+css+'"><tr><th style="'+th+'">Book genre</th><th style="'+th+';text-align:center">Number of readers (%)</th></tr>'
+    + rows.map(function(r){return '<tr><td style="'+td+'">'+r[0]+'</td><td style="'+td+';text-align:center;font-weight:700">'+r[1]+'</td></tr>';}).join('')
+    + '</table></div>';
+  var bars = [["Email",79],["Making phone calls",78],["Surfing the Internet",58],["Playing games",48],["Paying for purchases",15]];
+  var D = '<div style="margin:12px auto;max-width:440px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(233,30,140,.25)">'
+    + '<div style="font-weight:700;text-align:center;color:#c2185b;margin-bottom:8px">📱 What people use their smartphones for</div>'
+    + bars.map(function(b){return '<div style="margin:7px 0"><div style="font-size:14px;color:#222;margin-bottom:3px">'+b[0]+'</div>'
+      + '<div style="display:flex;align-items:center;gap:8px"><div style="height:18px;width:'+(b[1]*0.85)+'%;border-radius:9px;background:linear-gradient(90deg,#ff9ccc,#e91e8c)"></div>'
+      + '<b style="font-size:14px;color:#111">'+b[1]+'%</b></div></div>';}).join('')
+    + '</div>';
+  var MAP = {"⟦T38⟧":T, "⟦D38⟧":D};
+  function fix(){
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null), n, hits = [];
+    while ((n = w.nextNode())) { for (var k in MAP) if (n.nodeValue.indexOf(k) > -1) { hits.push([n,k]); break; } }
+    hits.forEach(function(h){
+      var node = h[0], key = h[1]; if (!node.parentNode) return;
+      var parts = node.nodeValue.split(key), frag = document.createDocumentFragment();
+      parts.forEach(function(p,i){
+        if (p) frag.appendChild(document.createTextNode(p));
+        if (i < parts.length-1) { var box = document.createElement("div"); box.innerHTML = MAP[key]; frag.appendChild(box); }
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  new MutationObserver(fix).observe(document.documentElement, {childList:true, subtree:true});
+  document.addEventListener("DOMContentLoaded", fix); setTimeout(fix,300); setTimeout(fix,1500); return 1;
+})(),
+  student: "Юлия", nameEn: "Yulia", gender: "f", formal: true,
+  theme: "barbie",
+  teacher: "",
+  title: "Past tenses: PS, PC, PP, Present Perfect + ЕГЭ",
+  intro: "Юлия, сегодня собираем все «прошедшие» времена вместе: **Past Simple, Past Continuous, Past Perfect и Present Perfect**. Сначала разберём ошибки прошлого ДЗ, потом отработаем времена, пройдём два **ЕГЭ-шоу** (грамматика и словообразование, на каждый вопрос минута) и напишем **задание 38**. 🎾✨",
+  celebrate: { text: "Game, set and match, Yulia! 🏆", emoji: "🎾", rain: ["🎾","💖","✨","🏆","🎀"], btn: "Ещё раз!", fx: "both" },
+  teacherSign: "Your teacher 💖",
+
+  rules: [
+    { title: "Past Simple — факт в прошлом",
+      text: "Законченное действие в **конкретное прошлое время** (yesterday, last week, in 2019, two years ago, when I was a child) или цепочка действий по порядку. Вопрос «How long **ago**…?» и «When…?» — тоже Past Simple.",
+      examples: ["I took up tennis when I was six.", "How long ago did you start Pilates?", "When I was a child, I never ate vegetables."],
+      mistake: "❌ How long ago have you started? → ✅ How long ago did you start?" },
+    { title: "Past Continuous — процесс в прошлом",
+      text: "Действие **было в процессе** в какой-то момент прошлого или когда его прервало другое действие (Past Simple). Слова-подсказки: while, when, at 5 p.m. yesterday, all evening.",
+      examples: ["I was training when it started to rain.", "While she was stretching, her phone rang."],
+      mistake: "❌ While I warmed up, I saw him. → ✅ While I was warming up, I saw him." },
+    { title: "Past Perfect — «предпрошедшее»",
+      text: "Действие произошло **раньше другого прошлого действия** или к моменту в прошлом. Подсказки: by the time, before, after, already, never…before, It was the first time…, Hardly… when, No sooner… than. В косвенной речи Past Simple → Past Perfect, yesterday → the day before.",
+      examples: ["By the time we arrived, the match had already finished.", "It was the first time she had ever played on grass.", "No sooner had the match started than it began to rain.", "Hardly had I sat down when my phone rang."],
+      mistake: "❌ No sooner the match had started… → ✅ No sooner had the match started than…" },
+    { title: "Present Perfect — результат сейчас",
+      text: "Время **не указано**, важен результат или опыт к настоящему; период ещё не закончился. Подсказки: ever, never, already, yet, just, so far, since, for, this week. Если человек уже умер или период закончился — Past Simple.",
+      examples: ["Have you ever been to Wimbledon?", "I haven't watched the final yet.", "She hasn't stopped talking about it since.", "Agatha Christie wrote 66 novels. My favourite blogger has written only one book so far."],
+      mistake: "❌ I didn't watch it yet. → ✅ I haven't watched it yet." }
+  ],
+
+  words: [
+    ["take over", "взять на себя управление, перенять", "/teɪk ˈəʊvə/", ""],
+    ["take in", "понять, усвоить (информацию)", "/teɪk ˈɪn/", ""],
+    ["take through", "объяснить по шагам, провести через", "/teɪk ˈθruː/", ""],
+    ["sensible", "здравомыслящий, благоразумный", "/ˈsensəbl/", "≠ sensitive — чувствительный"],
+    ["fussy", "привередливый", "/ˈfʌsi/", ""],
+    ["a gossip", "сплетник, сплетница", "/ˈɡɒsɪp/", ""],
+    ["a coward", "трус", "/ˈkaʊəd/", ""],
+    ["a couch potato", "лежебока, лентяй", "/kaʊtʃ pəˈteɪtəʊ/", ""],
+    ["a liar", "лжец, врун", "/ˈlaɪə/", ""],
+    ["moody", "человек настроения", "/ˈmuːdi/", ""],
+    ["amusing", "забавный, смешной", "/əˈmjuːzɪŋ/", ""],
+    ["stubborn", "упрямый", "/ˈstʌbən/", ""],
+    ["nosey", "любопытный (суёт нос в чужие дела)", "/ˈnəʊzi/", "негативное"],
+    ["curious", "любопытный, любознательный", "/ˈkjʊəriəs/", "позитивное"],
+    ["selfish", "эгоистичный", "/ˈselfɪʃ/", ""],
+    ["arrogant", "высокомерный, заносчивый", "/ˈærəɡənt/", "SYN big-headed"],
+    ["demanding", "требовательный", "/dɪˈmɑːndɪŋ/", ""],
+    ["absent-minded", "рассеянный, забывчивый", "/ˌæbsənt ˈmaɪndɪd/", ""],
+    ["vain", "тщеславный, самодовольный", "/veɪn/", ""],
+    ["broad-minded", "широких взглядов", "/ˌbrɔːd ˈmaɪndɪd/", "SYN tolerant"],
+    ["narrow-minded", "с узким кругозором", "/ˌnærəʊ ˈmaɪndɪd/", ""],
+    ["cheerful", "бодрый, неунывающий", "/ˈtʃɪəfl/", "SYN optimistic"],
+    ["miserable", "несчастный, печальный", "/ˈmɪzrəbl/", ""],
+    ["faithful", "верный", "/ˈfeɪθfl/", "SYN loyal"],
+    ["self-assured", "уверенный в себе (полож.)", "/ˌself əˈʃʊəd/", ""],
+    ["generous", "щедрый", "/ˈdʒenərəs/", ""],
+    ["mean", "жадный", "/miːn/", "SYN greedy"],
+    ["witty", "остроумный", "/ˈwɪti/", ""],
+    ["quick-witted", "сообразительный, находчивый", "/ˌkwɪk ˈwɪtɪd/", ""],
+    ["sensitive", "чувствительный, впечатлительный", "/ˈsensətɪv/", ""],
+    ["sympathetic", "сочувствующий, отзывчивый", "/ˌsɪmpəˈθetɪk/", "≠ симпатичный!"],
+    ["trustworthy", "надёжный, заслуживающий доверия", "/ˈtrʌstwɜːði/", "SYN reliable"],
+    ["considerate", "внимательный к другим, тактичный", "/kənˈsɪdərət/", "SYN thoughtful"],
+    ["down-to-earth", "практичный, приземлённый", "/ˌdaʊn tu ˈɜːθ/", "SYN realistic, practical"],
+    ["outgoing", "общительный", "/ˌaʊtˈɡəʊɪŋ/", "SYN sociable"],
+    ["easygoing", "добродушный, спокойный", "/ˌiːziˈɡəʊɪŋ/", ""],
+    ["modest", "скромный, сдержанный", "/ˈmɒdɪst/", ""],
+    ["shy", "застенчивый", "/ʃaɪ/", ""],
+    ["well-mannered", "воспитанный", "/ˌwel ˈmænəd/", ""],
+    ["ill-mannered", "невоспитанный", "/ˌɪl ˈmænəd/", ""],
+    ["affectionate", "любящий, ласковый", "/əˈfekʃənət/", ""],
+    ["bold", "смелый и уверенный", "/bəʊld/", ""],
+    ["irresponsible", "безответственный", "/ˌɪrɪˈspɒnsəbl/", ""],
+    ["indecisive", "нерешительный", "/ˌɪndɪˈsaɪsɪv/", ""],
+    ["bad-tempered", "вспыльчивый", "/ˌbæd ˈtempəd/", ""],
+    ["even-tempered", "уравновешенный", "/ˌiːvn ˈtempəd/", "SYN laid-back"],
+    ["mature", "зрелый, взрослый", "/məˈtʃʊə/", ""],
+    ["immature", "незрелый", "/ˌɪməˈtʃʊə/", ""],
+    ["childish", "ребяческий, инфантильный", "/ˈtʃaɪldɪʃ/", ""],
+    ["eccentric", "эксцентричный, со странностями", "/ɪkˈsentrɪk/", ""],
+    ["spoilt", "избалованный", "/spɔɪlt/", ""],
+    ["cautious", "осторожный", "/ˈkɔːʃəs/", ""],
+    ["careless", "неосторожный, небрежный", "/ˈkeələs/", ""],
+    ["rude", "грубый, невежливый", "/ruːd/", ""],
+    ["pushy", "напористый", "/ˈpʊʃi/", ""],
+    ["intolerant", "нетерпимый", "/ɪnˈtɒlərənt/", ""],
+    ["patient", "терпеливый", "/ˈpeɪʃnt/", ""],
+    ["impatient", "нетерпеливый", "/ɪmˈpeɪʃnt/", ""],
+    ["wise", "мудрый", "/waɪz/", ""],
+    ["cheeky", "наглый, нахальный", "/ˈtʃiːki/", ""],
+    ["dishonest", "нечестный", "/dɪsˈɒnɪst/", ""],
+    ["clumsy", "неуклюжий", "/ˈklʌmzi/", ""],
+    ["tactful", "тактичный", "/ˈtæktfl/", ""]
+  ],
+
+  tasks: [
+    /* 1. РАЗМИНКА */
+    { part: "warmup", type: "wordfall", title: "Словопад: Personality", count: 10, speed: 7, dir: "en-ru" },
+    { part: "warmup", type: "race", skin: "tennis", title: "Разминка: маркеры времён",
+      instruction: "Какое время подсказывает слово? Отвечайте быстро — это гонка! 🎾",
+      items: [
+        { q: "… two years **ago**", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "… **so far**", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "**By the time** we arrived, the match …", o: ["had finished", "finished"], a: 0 },
+        { q: "**While** I … , it started to rain.", o: ["was running", "ran"], a: 0 },
+        { q: "… **yet**?", o: ["Have you watched", "Did you watch"], a: 0 },
+        { q: "**It was the first time** she … on grass.", o: ["had played", "has played"], a: 0 },
+        { q: "**How long ago** … up tennis?", o: ["did you take", "have you taken"], a: 0 },
+        { q: "**No sooner** … than it rained.", o: ["had we started", "we had started"], a: 0 }
+      ] },
+
+    /* 2. РАБОТА НАД ОШИБКАМИ */
+    { part: "review", type: "mistakes", count: 6, title: "Работа над ошибками", rule: [0,2,3],
+      instruction: "Новые примеры на ваши ошибки из прошлого ДЗ.",
+      items: [
+        { q: "Исправьте ошибку и напишите предложение целиком: *Could you explain me how this exercise works?*", a: ["Could you explain to me how this exercise works", "Could you explain how this exercise works to me"] },
+        { q: "Mia said: «I saw him yesterday.» → Mia said that ___.", a: ["she had seen him the day before", "she had seen him the previous day"] },
+        { q: "After the director left, a young manager took ___ the club.", o: ["over", "off", "in"], a: 0 },
+        { q: "The text was so difficult that I couldn't take it all ___.", o: ["in", "down", "over"], a: 0 },
+        { q: "The instructor took us ___ the new Pilates routine slowly.", o: ["through", "over", "after"], a: 0 },
+        { q: "How long ago ___ (you / move) to this city?", a: ["did you move"] },
+        { q: "She went to Paris last spring and she ___ (not stop) talking about it since.", a: ["hasn't stopped", "has not stopped"] },
+        { q: "— Have you read the new book? — No, I ___ (not read) it yet.", a: ["haven't read", "have not read"] },
+        { q: "When I was little, I ___ (never / wear) dresses. Now I love them!", a: ["never wore"] },
+        { q: "The teacher was upset because we ___ (not learn) the words she had given us.", a: ["hadn't learnt", "hadn't learned", "had not learnt", "had not learned"] },
+        { q: "Hardly ___ (we / start) the game when the lights went out.", a: ["had we started"] },
+        { q: "It was the first time he ___ (ever / fly) on a plane, so he was nervous.", a: ["had ever flown"] },
+        { q: "Rewrite: «We came home. Immediately the phone rang.» → No sooner ___ home than the phone rang.", a: ["had we come"] },
+        { q: "When we got to the cinema, the film ___ (already / finish).", a: ["had already finished"] },
+        { q: "If I had gone to bed earlier, I ___ (not feel) so sleepy now.", a: ["wouldn't feel", "would not feel"] },
+        { q: "Unless you ___ (hurry), you ___ (miss) the bus. — напишите две формы через пробел", a: ["hurry will miss", "hurry, will miss"] },
+        { q: "By the time the concert started, the fans ___ (fill) the whole hall.", a: ["had filled"] },
+        { q: "My coach never loses his temper, even when we play badly. He is very ___.", o: ["even-tempered", "bad-tempered", "moody"], a: 0 },
+        { q: "You can tell her any secret — she is completely ___.", o: ["trustworthy", "a gossip", "dishonest"], a: 0 },
+        { q: "He thinks he is the best player in the world. He's so ___.", o: ["arrogant", "self-assured", "shy"], a: 0 },
+        { q: "My grandma always forgets where she put her glasses. She's a bit ___.", o: ["absent-minded", "careless", "indecisive"], a: 0 },
+        { q: "She can't decide which racket to buy — she's been in the shop for two hours! She's so ___.", o: ["indecisive", "stubborn", "pushy"], a: 0 },
+        { q: "Он сочувствующий, всегда выслушает. → He is very ___.", a: ["sympathetic"] },
+        { q: "Она не ест ничего, кроме салата без масла. → She is really ___ about food.", a: ["fussy"] },
+        { q: "Он всегда делает то, что хочет, и ни за что не меняет своё мнение. → He is very ___.", a: ["stubborn"] },
+        { q: "Ей 25, но она ведёт себя как ребёнок. → She is so ___.", a: ["immature", "childish"] },
+        { q: "Он умеет сказать неприятную правду, никого не обидев. → He is ___.", a: ["tactful", "considerate"] },
+        { q: "Она всегда думает о чувствах других. → She is very ___ (SYN thoughtful).", a: ["considerate"] }
+      ] },
+
+    /* 3. ПОВТОРЯЕМ СЛОВА */
+    { part: "words", type: "vocab", count: 8, title: "Повторяем слова" },
+
+    /* 4. ОТРАБОТКА */
+    { part: "practice", type: "choice", title: "Four tenses: choose", rule: [0,1,2,3],
+      instruction: "Выберите правильное время. Смотрите на слова-подсказки!",
+      items: [
+        { q: "I ___ my racket — I can't find it anywhere!", o: ["have lost", "lost", "had lost"], a: 0 },
+        { q: "I ___ my racket in the changing room yesterday.", o: ["left", "have left", "was leaving"], a: 0 },
+        { q: "When I came back, somebody ___ it.", o: ["had taken", "has taken", "was taking"], a: 0 },
+        { q: "At 7 a.m. yesterday we ___ on the court.", o: ["were warming up", "warmed up", "have warmed up"], a: 0 },
+        { q: "My coach ___ at the club since 2015.", o: ["has worked", "worked", "was working"], a: 0 },
+        { q: "My coach ___ at a club in Spain for five years before he came to Russia.", o: ["had worked", "has worked", "was working"], a: 0 },
+        { q: "While she ___ her Pilates class, her friend called.", o: ["was having", "had", "has had"], a: 0 },
+        { q: "___ you ever ___ a match on clay?", o: ["Have … played", "Did … play", "Had … played"], a: 0 },
+        { q: "We ___ the gym and then went to a café.", o: ["left", "had left", "were leaving"], a: 0 },
+        { q: "She told me she ___ her ankle the week before.", o: ["had twisted", "has twisted", "twisted"], a: 0 },
+        { q: "How many tournaments ___ this season so far?", o: ["have you played", "did you play", "were you playing"], a: 0 },
+        { q: "Scarcely ___ the court when the rain started.", o: ["had we reached", "we had reached", "did we reached"], a: 0 }
+      ], tip: "Повторите маркеры: ago → PS, so far/since/yet → PresPerf, by the time/before → PP, while → PC." },
+
+    { part: "practice", type: "gaps", title: "Yulia's first interview", rule: [0,1,2,3],
+      instruction: "Поставьте глагол в правильную форму: Past Simple, Past Continuous, Past Perfect или Present Perfect.",
+      items: [
+        "Yulia {has played|has been playing} tennis since she was six. (play)",
+        "She {won} her first trophy when she was nine. (win)",
+        "Last summer she {was training} on the court when a journalist came up to her. (train)",
+        "Before that day, Yulia {had never spoken} to a journalist. (never / speak)",
+        "While they {were talking}, it started to rain. (talk)",
+        "The journalist asked her what she {had done} before the final. (do)",
+        "Since then, she {has given} three more interviews. (give)",
+        "Yesterday she {went} to Pilates right after training. (go)",
+        "When she got home, her mum {had already cooked} dinner. (already / cook)",
+        "— {Have you ever been} to a real tennis tournament? (you / ever / be)"
+      ], tip: "Найдите в предложении маркер (since, when, while, before, already, ever) — он подскажет время." },
+
+    { part: "practice", type: "spot", title: "Find the mistakes: Yulia's diary", rule: [0,1,2,3],
+      instruction: "В дневнике Юлии 6 ошибок во временах. Найдите и исправьте их.",
+      text: "Last Saturday I [have played=>played] in a tournament in Kazan. When I arrived at the club, my coach [already left=>had already left|had left] for the courts, so I went there alone. While I [warmed=>was warming] up, I noticed a crowd of fans. I [have never seen=>had never seen] so many people at a junior match before! I [win=>won] the first set 6–3 and the second 6–4. Since then I [didn't lose=>haven't lost|have not lost] a single match." },
+
+    /* 6. ЕГЭ */
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: грамматика 19–24", time: 60, title: "ЕГЭ Шоу: грамматика",
+      instruction: "Задания 19–24 ЕГЭ (из банков ФИПИ / Решу ЕГЭ). Преобразуйте слово в скобках так, чтобы оно подходило по смыслу. На каждый вопрос — **1 минута**. ⏱",
+      items: [
+        { q: "In 1926, thirteen-year-old Bennie Benson from the USA designed a flag for Alaska. His design ___ as the winner of a flag-designing competition.", word: "CHOOSE", a: ["was chosen"] },
+        { q: "The Eiffel Tower is located on the banks of the Seine River in Paris. The construction ___ in 1886.", word: "BEGIN", a: ["began"] },
+        { q: "Since then, the tower ___ the most famous symbol of Paris.", word: "BECOME", a: ["has become"] },
+        { q: "The dog came to the shelter without a collar. They thought she ___ from a market.", word: "ESCAPE", a: ["had escaped"] },
+        { q: "Before he became a writer, Mark Twain tried many jobs. His various careers ___ riverboat pilot, prospector and newspaper agent.", word: "INCLUDE", a: ["included"] },
+        { q: "This year our family went camping. It was our ___ trip of this kind.", word: "ONE", a: ["first"] },
+        { q: "When our neighbour saw all our bags, she was surprised. She said she ___ we were leaving.", word: "NOT KNOW", a: ["had not known", "hadn't known", "did not know", "didn't know"] },
+        { q: "Mark Twain's work is still enjoyed by ___ and grown-ups today.", word: "CHILD", a: ["children"] },
+        { q: "When I came into the room, my sister ___ to music, so she didn't hear me.", word: "LISTEN", a: ["was listening"] },
+        { q: "New York City animal control officers ___ understand that either.", word: "NOT CAN", a: ["could not", "couldn't"] },
+        { q: "The cat used to be very weak. Now she is a lot ___.", word: "HEALTHY", a: ["healthier"] },
+        { q: "By the time the firefighters arrived, the fire ___ half of the building.", word: "DESTROY", a: ["had destroyed"] }
+      ], tip: "Повторите: пассив (was chosen), порядковые числительные (first), степени сравнения, время в прошлом." },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: словообразование 25–29", time: 60, title: "ЕГЭ Шоу: словообразование",
+      instruction: "Задания 25–29 ЕГЭ. Образуйте однокоренное слово, которое подходит по смыслу. На каждый вопрос — **1 минута**. ⏱",
+      items: [
+        { q: "Peter loved the quiet rooms of the library with ___ shelves of books.", word: "END", a: ["endless"] },
+        { q: "He loved looking at people sitting ___ in armchairs and reading.", word: "LAZY", a: ["lazily"] },
+        { q: "He tried turning back but couldn't find the right ___.", word: "DIRECT", a: ["direction"] },
+        { q: "Peter started feeling ___ when he noticed more dust on the books.", word: "COMFORTABLE", a: ["uncomfortable"] },
+        { q: "He saw something little moving on the ___ floor.", word: "DIRT", a: ["dirty"] },
+        { q: "He saw a tiny bird in his hand and ___ filled up his heart.", word: "HAPPY", a: ["happiness"] },
+        { q: "Everyone was impressed by her ___ in the final.", word: "PERFORM", a: ["performance"] },
+        { q: "The match was ___ cancelled because of the storm.", word: "EXPECT", a: ["unexpectedly"] },
+        { q: "Regular Pilates classes improve your ___ and balance.", word: "FLEXIBLE", a: ["flexibility"] },
+        { q: "Young players should be ___ but also patient.", word: "AMBITION", a: ["ambitious"] }
+      ], tip: "Посмотрите, какая часть речи нужна: перед существительным — прилагательное, после глагола — наречие, после the/her — существительное. Не забывайте приставки un-/in-/dis-." },
+
+    /* 7. ПИШЕМ САМИ — ЗАДАНИЕ 38 */
+    { part: "write", type: "write", title: "ЕГЭ, задание 38",
+      instruction: "Выберите **ОДНО** задание: 38.1 или 38.2. Напишите **200–250 слов**.\n\n**38.1.** Imagine that you are doing a project on **what book genres are popular among teenagers in Zetland**. You have found some data on the subject — the results of the opinion polls (see the table below). **Comment on the data in the table and give your personal opinion on the subject of the project.**\n⟦T38⟧\nUse the following plan:\n— make an opening statement on the subject of the project;\n— select and report 2–3 facts;\n— make 1–2 comparisons where relevant and give your comments;\n— outline a problem that can arise with reading and suggest a way of solving it;\n— conclude by giving and explaining your opinion on the importance of reading for teenagers.\n\n**38.2.** Imagine that you are doing a project on **what people use their smartphones for in Zetland**. You have found some data on the subject — the results of the opinion polls (see the diagram below). **Comment on the data in the diagram and give your personal opinion on the subject of the project.**\n⟦D38⟧\nUse the following plan:\n— make an opening statement on the subject of the project;\n— select and report 2–3 facts;\n— make 1–2 comparisons where relevant and give your comments;\n— outline a problem that one can face using smartphones and suggest a way of solving it;\n— conclude by giving and explaining your opinion on the role of smartphones in our life.",
+      items: [
+        { q: "Напишите номер задания (38.1 или 38.2) и ваш текст. 200–250 слов, 5 абзацев по плану.", min: 200, rows: 14 }
+      ] },
+
+    /* 8. ФИНАЛ */
+    { part: "final", type: "feed", title: "Финал: @yulia.court.pilates", account: "@yulia.court.pilates", followers: 12400,
+      instruction: "Юлия, это ваш блог! Выберите правильную форму, чтобы посты вышли без ошибок — иначе прилетит @grammar_police 👮‍♀️",
+      posts: [
+        { avatar: "🎀", pic: "🎾🏆✨", bg: "linear-gradient(135deg,#ff9ccc,#e91e8c)", caption: "Guess what? I ___ my first adult tournament today!", o: ["have just won", "just won yesterday", "had just won"], a: 0, fb: "just + результат сейчас → Present Perfect" },
+        { avatar: "🎀", pic: "🌧️🎾", bg: "linear-gradient(135deg,#ffd1e8,#ff6fb5)", caption: "No sooner ___ the court than it started pouring 😅", o: ["had I left", "I had left", "I left"], a: 0, fb: "No sooner + инверсия: had I left … than" },
+        { avatar: "🎀", pic: "🧘‍♀️🤍", bg: "linear-gradient(135deg,#fff,#ffc4e1)", caption: "While I ___ at Pilates this morning, my coach texted me the news!", o: ["was stretching", "stretched", "have stretched"], a: 0, fb: "while + процесс → Past Continuous" },
+        { avatar: "🎀", pic: "🏟️💖", bg: "linear-gradient(135deg,#ff6fb5,#111)", caption: "By the time I came out, 300 fans ___ for an autograph!", o: ["had lined up", "have lined up", "lined up"], a: 0, fb: "by the time → Past Perfect" },
+        { avatar: "🎀", pic: "📸🎾", bg: "linear-gradient(135deg,#e91e8c,#ff9ccc)", caption: "I ___ my first racket when I was six. I still keep it!", o: ["got", "have got", "had got"], a: 0, fb: "when I was six — конкретное прошлое → Past Simple" },
+        { avatar: "🎀", pic: "🥂🏆", bg: "linear-gradient(135deg,#111,#e91e8c)", caption: "It was the first time I ___ in front of such a big crowd 💕", o: ["had ever played", "have ever played", "ever played"], a: 0, fb: "It was the first time + Past Perfect" }
+      ] }
+  ]
+});
+</script>
+</body></html>
