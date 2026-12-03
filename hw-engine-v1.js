@@ -62,6 +62,7 @@
 
   var H, T, F = true, progEl = null, lastPct = 0, collBox = null, STORE_KEY, S = { v: {}, checks: {}, game: {} };
   var apis = [], celebratedOnce = false;
+  var MIN_TIME = 40; // таймер в ДЗ — не меньше 40 секунд (дети не успевают писать)
 
   /* ---------- Мелкие помощники ---------- */
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
@@ -293,35 +294,75 @@
     };
   }
 
-  // order: собрать предложение из слов
+  // order: собрать предложение из пазликов (перетаскивание или нажатие; extra — лишние слова)
   function buildOrder(t, ti, body) {
     var rows = [], list = el("ol", "items");
+    function inside(box, ev) { var r = box.getBoundingClientRect(), p = 12; return ev.clientX >= r.left - p && ev.clientX <= r.right + p && ev.clientY >= r.top - p && ev.clientY <= r.bottom + p; }
     (t.items || []).forEach(function (it, i) {
       var o = typeof it === "string" ? { a: it } : it, key = "t" + ti + "_" + i;
       var words = o.a.replace(/[.,!?;:]/g, "").split(/\s+/).filter(Boolean);
       if (words.length && !/^I('|$)/.test(words[0]) && !o.keepCase) words[0] = words[0].charAt(0).toLowerCase() + words[0].slice(1);
-      var tiles = shuffle(words.map(function (w, k) { return { w: w, k: k }; }), ti * 100 + i * 7 + 1);
+      var extra = [].concat(o.extra || []).map(function (w) { return String(w).replace(/[.,!?;:]/g, "").trim(); }).filter(Boolean);
+      var all = words.map(function (w, k) { return { w: w, k: k }; }).concat(extra.map(function (w, j) { return { w: w, k: words.length + j, x: true }; }));
+      var tiles = shuffle(all, ti * 100 + i * 7 + 1);
       if (tiles.length > 1 && tiles.every(function (x, k) { return x.k === k; })) tiles.reverse();
       var li = el("li");
       if (o.q) li.appendChild(el("div", "q", md(o.q)));
       var wrap = el("div", "gw wide"), built = el("div", "built"), pool = el("div", "pool"), fb = el("div", "fb");
       wrap.appendChild(built); wrap.appendChild(pool); wrap.appendChild(fb); li.appendChild(wrap);
+      var snap = -1;
       function cur() { return (S.v[key] || "").split(",").filter(function (x) { return x !== ""; }).map(Number); }
       function setCur(n) { S.v[key] = n.join(","); save(); unmark(wrap, fb); draw(); }
+      function dropIndex(ev, skipPos) {
+        var cnt = 0, stop = false;
+        Array.prototype.forEach.call(built.querySelectorAll(".chip"), function (c) {
+          if (stop || +c.dataset.pos === skipPos) return;
+          var r = c.getBoundingClientRect();
+          if (ev.clientY < r.top || (ev.clientY <= r.bottom && ev.clientX < r.left + r.width / 2)) { stop = true; return; }
+          cnt++;
+        });
+        return cnt;
+      }
+      function drag(b, idx, fromBuilt, pos) {
+        b.addEventListener("pointerdown", function (e) {
+          if (e.button > 0) return;
+          var sx = e.clientX, sy = e.clientY, ghost = null, moved = false;
+          function mv(ev) {
+            var dx = ev.clientX - sx, dy = ev.clientY - sy;
+            if (!moved && dx * dx + dy * dy < 64) return;
+            if (!moved) { moved = true; ghost = b.cloneNode(true); ghost.classList.add("ghost"); document.body.appendChild(ghost); b.classList.add("dragsrc"); }
+            if (ev.cancelable) ev.preventDefault();
+            ghost.style.left = (ev.clientX - ghost.offsetWidth / 2) + "px"; ghost.style.top = (ev.clientY - ghost.offsetHeight / 2) + "px";
+            built.classList.toggle("over", inside(built, ev));
+          }
+          function up(ev) {
+            document.removeEventListener("pointermove", mv); document.removeEventListener("pointerup", up); document.removeEventListener("pointercancel", up);
+            if (!moved) return;
+            b._dragT = Date.now(); if (ghost) ghost.remove(); b.classList.remove("dragsrc"); built.classList.remove("over");
+            if (ev.type === "pointercancel") return;
+            var n = cur(), inB = inside(built, ev), at = inB ? dropIndex(ev, fromBuilt ? pos : -1) : -1;
+            if (fromBuilt) n.splice(pos, 1);
+            if (inB) { n.splice(at, 0, idx); snap = idx; }
+            setCur(n);
+          }
+          document.addEventListener("pointermove", mv, { passive: false }); document.addEventListener("pointerup", up); document.addEventListener("pointercancel", up);
+        });
+      }
       function draw() {
         var c = cur(); built.innerHTML = ""; pool.innerHTML = "";
-        if (!c.length) built.appendChild(el("span", "ph", "нажимай на слова по порядку"));
+        if (!c.length) built.appendChild(el("span", "ph", "перетаскивай пазлики сюда или нажимай на них по порядку"));
         c.forEach(function (idx, pos) {
-          var b = el("button", "chip in", esc(tiles[idx].w)); b.type = "button";
-          b.addEventListener("click", function () { var n = cur(); n.splice(pos, 1); setCur(n); });
-          built.appendChild(b);
+          var b = el("button", "chip pz in" + (idx === snap ? " snap" : ""), esc(tiles[idx].w)); b.type = "button"; b.dataset.pos = pos;
+          b.addEventListener("click", function () { if (Date.now() - (b._dragT || 0) < 500) return; var n = cur(); n.splice(pos, 1); setCur(n); });
+          drag(b, idx, true, pos); built.appendChild(b);
         });
         tiles.forEach(function (tl, idx) {
           if (c.indexOf(idx) >= 0) return;
-          var b = el("button", "chip", esc(tl.w)); b.type = "button";
-          b.addEventListener("click", function () { var n = cur(); n.push(idx); setCur(n); });
-          pool.appendChild(b);
+          var b = el("button", "chip pz", esc(tl.w)); b.type = "button";
+          b.addEventListener("click", function () { if (Date.now() - (b._dragT || 0) < 500) return; var n = cur(); n.push(idx); snap = idx; setCur(n); });
+          drag(b, idx, false, -1); pool.appendChild(b);
         });
+        snap = -1;
       }
       draw(); list.appendChild(li);
       rows.push({ key: key, wrap: wrap, fb: fb, ans: [o.a].concat(o.alt || []), tiles: tiles, cur: cur,
@@ -741,7 +782,7 @@
 
   /* ---------- Экзамен-шоу с таймером ---------- */
   function buildExam(t, ti, body) {
-    var items = t.items || [], N = items.length, T0 = t.time || 25;
+    var items = t.items || [], N = items.length, T0 = Math.max(MIN_TIME, t.time || MIN_TIME);
     var info = el("div", "finfo", lastResult(ti) || (N + " вопросов, на каждый " + T0 + " сек. Чем быстрее верный ответ — тем больше очков!"));
     var st = el("div", "show"), start = btnEl("🎬 Начать шоу");
     st.innerHTML = "<div class='shtop'><span class='shlogo'>🎤 " + esc(t.show || "Exam Show") + "</span><span class='shpts'>⭐ 0</span></div>" +
@@ -1107,6 +1148,7 @@
     var src = t.pairs || H.words || [];
     var pairs = src.slice(0, t.count || 8).map(function (p) { return Array.isArray(p) ? [plain(p[0]), plain(p[1])] : [plain(p.en), plain(p.ru)]; });
     var N = pairs.length;
+    if (t.time) t = Object.assign({}, t, { time: Math.max(MIN_TIME, t.time) });
     var info = el("div", "finfo", lastResult(ti) || "Открывай по две карточки и ищи пары «слово — перевод»" + (t.time ? ". Время: " + t.time + " сек!" : "!"));
     var stats = el("div", "mstats"), grid = el("div", "memgrid"), start = btnEl("🃏 Начать");
     body.appendChild(info); body.appendChild(stats); body.appendChild(grid); body.appendChild(start);
@@ -1577,6 +1619,11 @@
       ".built{background:#fff;border:2px solid var(--accent2);margin-bottom:4px}",
       ".gw.ok .built{border-color:#22c55e;background:#ecfdf3}.gw.bad .built{border-color:#ef4444;background:#fef2f2}.gw.empty .built{border-color:#f59e0b;border-style:dashed}",
       ".ph{opacity:.5;font-size:14px;align-self:center;padding-left:4px}",
+      ".chip.pz{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;border-radius:10px;font-weight:700;padding:8px 14px;box-shadow:0 3px 0 var(--accent2);cursor:grab}",
+      ".chip.pz.in{box-shadow:0 3px 0 var(--accent)}.chip.pz.snap{animation:pop .25s}",
+      ".chip.ghost{position:fixed;z-index:200;pointer-events:none;margin:0;transform:scale(1.12) rotate(-3deg);box-shadow:0 10px 24px rgba(0,0,0,.25);background:#fff}",
+      ".chip.dragsrc{opacity:.3}",
+      ".built.over{border-color:var(--accent);border-style:dashed;background:var(--soft)}",
       ".mrow{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;align-items:center;margin:10px 0}",
       ".ml{font-weight:700}",
       ".fall{position:relative;height:300px;border-radius:16px;background:linear-gradient(#fff,var(--soft));overflow:hidden;border:2px solid var(--accent2);margin:8px 0}",
