@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+var TASKS = [
+  { part:"warmup", type:"memory", title:"Разминка: слова прошлых уроков",
+    instruction:"Найди пары «слово — перевод». Тело, спорт, take и прилагательные — всё, что мы уже прошли 💜",
+    pairs:[
+      ["nod", "кивать"],
+      ["stare at", "пристально смотреть"],
+      ["take after", "быть похожей на родственника"],
+      ["take up", "начать (хобби)"],
+      ["beat", "обыграть (соперника)"],
+      ["referee", "судья (футбол)"],
+      ["exhausted", "измученный"],
+      ["rely on", "полагаться на"]
+    ] },
+
+  { part:"review", type:"mistakes", count:6, title:"Работа над ошибками",
+    instruction:"Новые примеры на то, где были ошибки, и короткий повтор прошлых тем.",
+    items:[
+      { q:"He didn't say a word — he just ___ to show that he agreed.", o:["nodded","waved","pointed"], a:0 },
+      { q:"She ___ goodbye to us from the window of the bus.", o:["waved","nodded","clapped"], a:0 },
+      { q:"I've decided to take ___ tennis — my first lesson is on Saturday.", o:["up","after","off"], a:0 },
+      { q:"Real Madrid ___ Barcelona 3–1 last night.", o:["beat","won","scored"], a:0 },
+      { q:"The lecture was so ___ (BORE) that half the students fell asleep.", a:["boring"] },
+      { q:"I'm really fed up ___ this cold weather!", a:["with"] }
+    ] },
+
+  { part:"practice", type:"bank", rule:0, title:"1a · The school system in the UK",
+    instruction:"Упражнение из учебника (стр. 161). Вставь слова из списка. Номер 1 уже сделан: Children start **primary** school when they're five.",
+    items:[
+      "Before that, many children go to {nursery} school, e.g. between the ages of two and four, but this is not compulsory.",
+      "From 11–18, children go to {secondary} school.",
+      "The majority of schools in the UK (about 90%) are {state} schools, which means that they are paid for by the government and education is free.",
+      "The other 10% are {private} schools, where parents have to pay.",
+      "A few of these are {boarding} schools, where children study, eat, and sleep.",
+      "Children at primary school are often called {pupils} and children at secondary school are usually called {students}, as are people who are studying at university.",
+      "The person who is in charge of a school is called the {head} teacher.",
+      "The school year is divided into three {terms}.",
+      "If you want to go to university, you have to take exams called A levels in your last year at school. A person who has finished university and has a {degree} is called a graduate."
+    ],
+    tip:"**state** school — бесплатная (государственная), **private** — платная, **boarding** — школа-пансион. **pupils** — младшие школьники, **students** — старшеклассники и студенты." },
+
+  { part:"practice", type:"bank", rule:0, title:"1c · The school system in the US",
+    instruction:"А теперь Америка. Номер 1 уже сделан: The school system is divided into three levels, **elementary** school, middle school and…",
+    items:[
+      "…middle school (sometimes called junior high school), and {high} school.",
+      "Schoolchildren are divided by age groups into {grades}.",
+      "The youngest children start in {kindergarten} (followed by first grade) and continue until {twelfth grade}, which is the final year of high school.",
+      "The school year is divided into two {semesters}.",
+      "Higher education in the US is often called {college}."
+    ],
+    tip:"UK: **terms** (3), **year 7, 8…** US: **semesters** (2), **grades** (first grade… twelfth grade). В США любой вуз в разговоре — **college**." },
+
+  { part:"practice", type:"bank", rule:1, title:"2a · Discipline and exams",
+    instruction:"Упражнение из учебника. Вставь глаголы. В тексте A первый уже сделан: We **aren't allowed to** take our phones to school.",
+    items:[
+      "**A** They don't {let} us bring unhealthy food for lunch, like crisps or fizzy drinks.",
+      "Most children behave well, but if you {misbehave}, for example, talk too much in class, you'll {be punished} and the teacher will probably {make} you stay behind after class.",
+      "If you do something more serious, like {cheat} in an exam, you might even {be expelled}.",
+      "**B** Marc has to {take} an important English exam next week.",
+      "He hopes he'll {pass}, but he hasn't had much time to {revise}, so he's worried that he might {fail}.",
+      "He won't get the {results} until July."
+    ],
+    tip:"**revise** — повторять к экзамену (не «пересматривать»!). **be expelled** — быть исключённой, **cheat** — списывать. **take / do an exam** — сдавать, **pass** — сдать успешно, **fail** — провалить." },
+
+  { part:"practice", type:"choice", rule:1, title:"make, let or allow?",
+    instruction:"Выбери правильный вариант. Смотри, есть ли после глагола **to**.",
+    items:[
+      { q:"My parents don't ___ me to stay out after 11 p.m.", o:["allow","let","make"], a:0 },
+      { q:"Our teacher ___ us rewrite the essay because it was too short.", o:["made","let","allowed"], a:0 },
+      { q:"We ___ use calculators in the maths exam.", o:["aren't allowed to","aren't let","don't allow"], a:0 },
+      { q:"My mum lets my cat ___ on my bed. 🐱", o:["sleep","to sleep","sleeping"], a:0 },
+      { q:"At my old school they made us ___ a uniform.", o:["wear","to wear","wearing"], a:0 },
+      { q:"Students are allowed ___ their phones during the break.", o:["to use","use","using"], a:0 },
+      { q:"Passengers ___ to take liquids over 100 ml on the plane. ✈️", o:["aren't allowed","aren't let","don't allow"], a:0 },
+      { q:"The guide in the museum ___ us take photos, but without flash.", o:["let","allowed","made"], a:0 },
+      { q:"The teacher didn't ___ anyone leave before the bell.", o:["let","allow","make"], a:0 }
+    ],
+    tip:"**make / let** + кого-то + глагол БЕЗ to. **allow** + кого-то + **to** + глагол. В пассиве — только **be allowed to** (❌ We're let…)." },
+
+  { part:"practice", type:"gaps", rule:[2,3,4], title:"Догадки: must, might or can't?",
+    instruction:"Вставь **must**, **might (not)** или **can't**. Ищи подсказку: уверена, что да? не уверена? уверена, что нет?",
+    items:[
+      "Lisa got 100 points in the mock exam. She {must} be really clever!",
+      "That {can't|cannot} be our new teacher — he looks about fifteen!",
+      "I'm not sure where Alex is. He {might|may|could} be in the library.",
+      "The classroom is empty and the lights are off. The lesson {must} be over.",
+      "You've just had a big lunch! You {can't|cannot} be hungry again.",
+      "Everyone in Room 12 is laughing. They {must} be watching something funny.",
+      "Don't call Tom now — I'm not sure, but he {might|may|could} be sleeping.",
+      "This {can't|cannot} be the right answer — 2 + 2 isn't 5!",
+      "It {might not|may not|mightn't} be easy to get into a top university, but you should try!",
+      "My friend has visited 30 countries. She {must} love travelling ✈️"
+    ],
+    tip:"Не уверена → **might / may / could**. Уверена, что ДА → **must**. Уверена, что НЕТ → **can't** (не mustn't!)." },
+
+  { part:"practice", type:"choice", rule:[2,3,4,5], title:"may be, maybe or can't be?",
+    instruction:"Самые частые ошибки: **maybe** или **may be**, **can't** или **mustn't**. Выбери вариант.",
+    items:[
+      { q:"___ she's at home — let's call her.", o:["Maybe","May be"], a:0 },
+      { q:"She ___ at home — let's call her.", o:["may be","maybe"], a:0 },
+      { q:"The exam ___ difficult, so start revising now.", o:["might be","maybe","can be"], a:0 },
+      { q:"That ___ Diana's cat — her cat is black, and this one is ginger!", o:["can't be","mustn't be","maybe isn't"], a:0 },
+      { q:"Look at his huge suitcase! He ___ going on holiday.", o:["must be","can be","mustn't be"], a:0 },
+      { q:"— Where's the head teacher? — I don't know. She ___ in a meeting.", o:["might be","must be","can't be"], a:0 },
+      { q:"The results ___ ready yet — the exam was only yesterday.", o:["can't be","mustn't be","maybe aren't"], a:0 },
+      { q:"You ___ exhausted after a twelve-hour flight!", o:["must be","can be","maybe"], a:0 }
+    ],
+    tip:"**Maybe** (одно слово) = «может быть», стоит в начале: *Maybe she's ill.* **may be** (два слова) = глагол: *She may be ill.* **mustn't** = «запрещено», для догадок — **can't**." },
+
+  { part:"exam", type:"choice", rule:6, title:"ЕГЭ · Аудирование, задание 1",
+    audio:"https://en-ege.sdamgia.ru/files/4912.mp3", page:"https://en-ege.sdamgia.ru/problem?id=84",
+    instruction:"Вы услышите **6 высказываний** про школу. Установите соответствие между высказываниями каждого говорящего **A–F** и утверждениями **1–7**. Каждое утверждение используйте **один раз**; одно утверждение — **лишнее**. Запись звучит дважды.",
+    items:[
+      { q:"**Говорящий A**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:0, keep:true },
+      { q:"**Говорящий B**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:5, keep:true },
+      { q:"**Говорящий C**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:2, keep:true },
+      { q:"**Говорящий D**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:6, keep:true },
+      { q:"**Говорящий E**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:1, keep:true },
+      { q:"**Говорящий F**", o:["1. The speaker feels unhappy about changes in her/his former classmates.","2. The speaker thinks that uniforms give students a tidier look.","3. The speaker is unhappy with his rich classmates' attitude to expensive gifts.","4. The speaker says that his school building is inconvenient because of its size.","5. The speaker says that students prefer casual clothes to school uniform.","6. The speaker thinks it depends on the person what type of school is better for her/him.","7. The speaker thinks private school gives better opportunities to study different subjects."], a:3, keep:true }
+    ],
+    tip:"До записи подчеркни ключевые слова в каждом утверждении (uniform, rich, building, private…). Говорящие используют синонимы, а не те же слова. Одно утверждение лишнее — не обязательно последнее." },
+
+  { part:"exam", type:"choice", rule:6, title:"ЕГЭ · Аудирование, задание 2",
+    audio:"https://en-ege.sdamgia.ru/files/15936.mp3", page:"https://en-ege.sdamgia.ru/problem?id=2668",
+    instruction:"Вы услышите **диалог** Питера и Люси. Определите, какие утверждения **A–G** соответствуют содержанию (**1 — True**), какие не соответствуют (**2 — False**) и о чём в тексте **не сказано** (**3 — Not stated**). Запись звучит дважды.",
+    items:[
+      { q:"**A.** Lucy wasn't at school for several days.", o:["1 — True","2 — False","3 — Not stated"], a:1, keep:true },
+      { q:"**B.** Lucy felt bad because of overeating.", o:["1 — True","2 — False","3 — Not stated"], a:0, keep:true },
+      { q:"**C.** Lucy's mother is a doctor.", o:["1 — True","2 — False","3 — Not stated"], a:2, keep:true },
+      { q:"**D.** Peter did exercises with the map of the UK.", o:["1 — True","2 — False","3 — Not stated"], a:2, keep:true },
+      { q:"**E.** Peter is not afraid of the test.", o:["1 — True","2 — False","3 — Not stated"], a:0, keep:true },
+      { q:"**F.** Peter offers his notes to Lucy.", o:["1 — True","2 — False","3 — Not stated"], a:1, keep:true },
+      { q:"**G.** Lucy and Peter are going to review for the test later.", o:["1 — True","2 — False","3 — Not stated"], a:0, keep:true }
+    ],
+    tip:"**False** — в тексте сказано обратное. **Not stated** — об этом вообще ничего нет (например, кем работает мама). *review for the test* = *revise* — повторять к тесту." },
+
+  { part:"exam", type:"choice", rule:6, title:"ЕГЭ · Аудирование, задания 3–9",
+    audio:"https://en-ege.sdamgia.ru/files/4921.mp3", page:"https://en-ege.sdamgia.ru/problem?id=293",
+    instruction:"Вы услышите **интервью** с Карой, которая говорит на двух языках — испанском и английском. Выберите правильный ответ **1, 2 или 3**. Запись звучит дважды. Вопросы идут в том же порядке, что и интервью.",
+    items:[
+      { q:"**3.** Before moving to the USA Kara's parents decided to…", o:["1) …send her to a bilingual school.","2) …start teaching her English at home.","3) …take a basic English course themselves."], a:2, keep:true },
+      { q:"**4.** Kara thinks it's easier to learn a foreign language at an early age because children…", o:["1) …are not afraid to communicate with strangers.","2) …learn it the way they learn their mother tongue.","3) …are highly motivated learners."], a:1, keep:true },
+      { q:"**5.** The main problem the children from immigrant families face in the USA is that they…", o:["1) …quickly forget their native language.","2) …have a hard time learning English.","3) …can't fit into the English-speaking environment."], a:0, keep:true },
+      { q:"**6.** Kara thinks the key element in learning French is…", o:["1) …language environment.","2) …a good teacher.","3) …a good textbook."], a:1, keep:true },
+      { q:"**7.** Kara uses Spanglish when she…", o:["1) …talks only to the older members of her family.","2) …lacks words to express her thoughts.","3) …talks to the Spanish who are beginners in English."], a:1, keep:true },
+      { q:"**8.** The adults in Kara's family are against…", o:["1) …teaching their children Spanish after they have started school.","2) …making English the only language of communication in the family.","3) …their children speaking English after they are five years old."], a:1, keep:true },
+      { q:"**9.** Kara buys books in English if…", o:["1) …she wants to practice and improve her language.","2) …they are not translated into Spanish.","3) …she wants to read them in the original."], a:2, keep:true }
+    ],
+    tip:"Прочитай все вопросы и варианты ДО прослушивания. Неверные варианты часто содержат слова из записи — выбирай по смыслу." },
+
+  { part:"final", type:"chat", rule:[1,2,3,4,5], title:"Финал: новая девочка в классе",
+    instruction:"Одноклассница Кейт пишет тебе про новенькую из Лондона. Выбирай правильные ответы 💬",
+    who:{ name:"Kate", avatar:"👩🏻" },
+    script:[
+      { say:"Diana!! Have you seen the new girl in our class? She's from London! 😱" },
+      { me:[
+        { t:"Really? She must be very good at English then 😄", ok:true, reply:"Haha, obviously! Her name's Emily." },
+        { t:"Really? She can be very good at English then 😄", fb:"💡 Для догадки «наверняка» — **must**, а не can." }
+      ] },
+      { say:"She was sitting alone at lunch today, though." },
+      { me:[
+        { t:"She might feel a bit shy. Let's invite her to sit with us tomorrow!", ok:true, reply:"Good idea! 💜" },
+        { t:"She maybe feel a bit shy. Let's invite her to sit with us tomorrow!", fb:"💡 **maybe** — наречие, после него нужен обычный глагол: *Maybe she feels…* Или: *She might feel…*" }
+      ] },
+      { say:"Emily says that at her old school they had to wear a uniform with a tie! Every day!" },
+      { me:[
+        { t:"Wow! So they made them wear a tie every day?", ok:true, reply:"Yes! And they weren't allowed to wear trainers." },
+        { t:"Wow! So they made them to wear a tie every day?", fb:"💡 **make** + кого-то + глагол БЕЗ to: *made them wear*." }
+      ] },
+      { say:"And it was a boarding school, so she only saw her parents at the weekends." },
+      { me:[
+        { t:"That can't be easy. I'd miss my cat too much! 🐱", ok:true, reply:"Same! 😂" },
+        { t:"That mustn't be easy. I'd miss my cat too much! 🐱", fb:"💡 Уверены, что НЕТ — **can't**. *mustn't* значит «нельзя, запрещено»." }
+      ] },
+      { say:"She also told me she got top grades in all her exams last year." },
+      { me:[
+        { t:"She must be really clever. Maybe she can help us revise for our exam!", ok:true, reply:"Let's ask her tomorrow! See you 💜" },
+        { t:"She must be really clever. May be she can help us revise for our exam!", fb:"💡 «Может быть» в начале предложения — **Maybe** одним словом. *May be* (два слова) — это глагол: *She may be clever.*" }
+      ] }
+    ] }
+];
+
+HW({
+  student: "Диана", nameEn: "Diana", gender: "f",
+  theme: "purple",
+  decor: ["💜", "🎓", "✨", "🐱", "📚"],
+  teacher: "",
+  teacherSign: "Надежда",
+  title: "7A · Education + must / might / can't",
+  intro: "Привет! 💜 Новая тема — **Education**: как устроены школы в Британии и США (стр. 161), **make / let / allow** и слова про экзамены. Ещё раз тренируем догадки **must / might / can't** и разбираемся, где **maybe**, а где **may be**. В конце — **аудирование ЕГЭ** (задания 1, 2 и 3–9), лучше в наушниках 🎧\n\nПрогресс сохраняется — можно делать по частям. Если что-то забыла — открой вкладку «Подсказка» 💡",
+  celebrate: { text: "Идеально! Выпускница с отличием! 🎓", emoji: "🎓💜🎓", rain: ["🎓", "💜", "✨", "📜", "⭐", "🐱"], btn: "Ура! 💜", fx: "both" },
+
+  rules: [
+    { title: "Школа в UK и в US",
+      text: "**UK:** nursery school (2–4) → primary school (5–11) → secondary school (11–18) → university\n**state** school — бесплатная, **private** — платная, **boarding** — пансион\n**pupils** — младшие школьники, **students** — старшеклассники и студенты\n**head teacher** — директор, **terms** — триместры (3)\n**A levels** — выпускные экзамены, **degree** — диплом, **graduate** — выпускник вуза\n\n**US:** kindergarten → elementary school → middle school → high school → college\n**grades** — классы (first grade… **twelfth grade**), **semesters** — полугодия (2)",
+      examples: ["She's in twelfth grade. (US)", "He goes to a boarding school. (UK)"],
+      mistake: "Учитель — teacher, директор — head teacher (UK) / principal (US). ❌ director" },
+    { title: "make, let, allow",
+      text: "**make** sb **do** — заставлять\n**let** sb **do** — разрешать\n**allow** sb **to do** — разрешать\nВ пассиве: **be allowed to do** (let в пассиве нельзя!)\n\nДисциплина: **misbehave** — плохо себя вести, **be punished** — быть наказанной, **cheat** — списывать, **be expelled** — быть исключённой\nЭкзамены: **take / do** — сдавать, **pass** — сдать, **fail** — провалить, **revise** — повторять к экзамену, **results** — результаты",
+      examples: ["My teacher made me do extra homework.", "Our IT teacher lets us play games every Friday.", "We aren't allowed to use phones."],
+      mistake: "❌ made me to do ✅ made me do · ❌ We're let to play ✅ We're allowed to play" },
+    { title: "might / may / could — возможно",
+      text: "Когда думаешь, что что-то **возможно** правда (примерно 50/50). Подсказки: *I'm not sure, I don't know, perhaps*.\n**might / may / could + глагол**\nОтрицание: **might not / may not** (не couldn't!).",
+      examples: ["Her phone is off. She might be on the plane.", "Take an umbrella — it may rain later.", "He might not know about the party."],
+      mistake: "❌ He can be at home now. ✅ He might / may / could be at home now." },
+    { title: "must — уверена, что ДА",
+      text: "Когда ты **уверена**, что что-то правда, потому что есть доказательства.\n**must + глагол**, о том, что происходит сейчас — **must be + -ing**.",
+      examples: ["All the lights are off. They must be out.", "The music is so loud. They must be having a party."],
+      mistake: "Здесь must — не «должна», а «наверняка». Сравни: You must wear a helmet (правило) / He must be tired (догадка)." },
+    { title: "can't — уверена, что НЕТ",
+      text: "Когда ты **уверена**, что что-то **неправда** или невозможно. Это противоположность must в догадках.",
+      examples: ["That can't be Jack's wife — his wife has dark hair.", "You've just eaten! You can't be hungry."],
+      mistake: "❌ They mustn't be out — the lights are on. ✅ They can't be out. (mustn't = запрещено)" },
+    { title: "maybe или may be?",
+      text: "**Maybe** — одно слово, наречие «может быть». Обычно стоит **в начале** предложения, дальше — обычный глагол.\n**may be** — два слова, это **глагол**: may + be. Стоит **после** подлежащего.",
+      examples: ["Maybe she's at home. = She may be at home.", "Maybe he knows. = He might know."],
+      mistake: "❌ She maybe at home. ✅ She may be at home. · ❌ May be she's ill. ✅ Maybe she's ill." },
+    { title: "ЕГЭ: как делать аудирование",
+      text: "**Задание 1:** до записи подчеркни ключевые слова в 7 утверждениях; в записи ищи синонимы. Одно утверждение лишнее.\n**Задание 2:** True — сказано то же; False — сказано обратное; Not stated — об этом нет информации.\n**Задания 3–9:** вопросы идут по порядку интервью. Неверные варианты часто повторяют слова из записи — выбирай по смыслу.\nЗапись всегда звучит **дважды**.",
+      examples: ["tidier look = looks neater", "review for the test = revise"],
+      mistake: "Не путай False и Not stated: если в тексте нет информации — это Not stated, даже если утверждение кажется неправдой." }
+  ],
+
+  words: [
+    ["nursery school", "детский сад (UK)", "/ˈnɜːsəri/", ""],
+    ["primary school", "начальная школа (UK)", "/ˈpraɪməri/", ""],
+    ["secondary school", "средняя школа (UK)", "/ˈsekəndri/", ""],
+    ["state school", "государственная школа", "/steɪt/", ""],
+    ["private school", "частная школа", "/ˈpraɪvɪt/", ""],
+    ["boarding school", "школа-пансион", "/ˈbɔːdɪŋ/", ""],
+    ["pupil", "школьник (младший)", "/ˈpjuːpl/", ""],
+    ["student", "старшеклассник; студент", "/ˈstjuːdnt/", ""],
+    ["head teacher", "директор школы", "/hed/", ""],
+    ["term", "четверть, триместр", "/tɜːm/", ""],
+    ["degree", "диплом, учёная степень", "/dɪˈɡriː/", ""],
+    ["graduate", "выпускник вуза", "/ˈɡrædʒuət/", ""],
+    ["kindergarten", "подготовительный класс (US)", "/ˈkɪndəɡɑːtn/", ""],
+    ["elementary school", "начальная школа (US)", "/elɪˈmentəri/", ""],
+    ["high school", "старшая школа (US)", "/haɪ/", ""],
+    ["grade", "класс (US); оценка", "/ɡreɪd/", ""],
+    ["twelfth grade", "12-й, выпускной класс (US)", "/twelfθ/", ""],
+    ["semester", "семестр, полугодие", "/sɪˈmestə/", ""],
+    ["college", "колледж; вуз (US)", "/ˈkɒlɪdʒ/", ""],
+    ["be allowed to", "иметь разрешение", "/əˈlaʊd/", "We aren't allowed to…"],
+    ["be expelled", "быть исключённым", "/ɪkˈspeld/", ""],
+    ["be punished", "быть наказанным", "/ˈpʌnɪʃt/", ""],
+    ["cheat", "списывать, жульничать", "/tʃiːt/", ""],
+    ["let", "разрешать", "/let/", "let sb do"],
+    ["make", "заставлять", "/meɪk/", "make sb do"],
+    ["misbehave", "плохо себя вести", "/mɪsbɪˈheɪv/", ""],
+    ["fail", "провалить (экзамен)", "/feɪl/", ""],
+    ["pass", "сдать (экзамен)", "/pɑːs/", ""],
+    ["result", "результат", "/rɪˈzʌlt/", ""],
+    ["revise", "повторять к экзамену", "/rɪˈvaɪz/", ""],
+    ["take / do an exam", "сдавать экзамен", "/teɪk/", ""]
+  ],
+
+  tasks: TASKS
+});
+
+/* ---------- Аудио для заданий ЕГЭ (вставляется в карточку задания) ---------- */
+(function () {
+  TASKS.forEach(function (t, i) {
+    if (!t.audio) return;
+    var card = document.getElementById("task-" + i);
+    if (!card) return;
+    var inner = card.querySelector(".inner"), body = card.querySelector(".body");
+    if (!inner || !body) return;
+    var box = document.createElement("div");
+    box.style.cssText = "background:#fff;border:2px dashed #8b5cf6;border-radius:16px;padding:12px;margin:0 0 12px";
+    var head = document.createElement("div");
+    head.style.cssText = "font-weight:800;margin-bottom:8px";
+    head.textContent = "🎧 Запись (слушай 2 раза, как на экзамене)";
+    var au = document.createElement("audio");
+    au.controls = true; au.preload = "none"; au.src = t.audio;
+    au.setAttribute("playsinline", ""); au.style.cssText = "width:100%;display:block";
+    var note = document.createElement("div");
+    note.style.cssText = "font-size:14px;line-height:1.4;background:#f4efff;border-radius:10px;padding:8px 10px;margin-top:8px";
+    note.textContent = "🔇 Если звук не включается — на iPhone переключи сбоку кнопку беззвучного режима (чтобы не было оранжевой полоски) и прибавь громкость кнопками сбоку. Если всё равно не играет — открой задание на «Решу ЕГЭ» по ссылке ниже и послушай там.";
+    var link = document.createElement("a");
+    link.href = t.page || t.audio; link.target = "_blank"; link.rel = "noopener";
+    link.textContent = "Открыть это аудирование на «Решу ЕГЭ» ↗";
+    link.style.cssText = "display:inline-block;margin-top:8px;font-weight:700;color:#8b5cf6";
+    box.appendChild(head); box.appendChild(au); box.appendChild(note); box.appendChild(link);
+    inner.insertBefore(box, body);
+  });
+})();
+</script>
+</body></html>
