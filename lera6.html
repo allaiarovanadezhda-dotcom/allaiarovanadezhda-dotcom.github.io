@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Лера", nameEn: "Lera", gender: "f",
+  theme: "pink",
+  teacher: "",
+  title: "HW 2B · Clothes and fashion · the + adjective · Adjective order",
+  intro: "Привет, Лера! 🌸 Сегодня тема — **одежда и мода** (Vocabulary Bank *Clothes and fashion*), **слова о характере** и грамматика 2B: **the + прилагательное** и **порядок прилагательных** (тут будет игра на перетаскивание 👗). Ещё будет работа над ошибками и история про кинопремьеру. В финале ты — стилист на съёмках фильма 🎬",
+  celebrate: { text: "Perfect! Всё верно — ты справилась сама! Это был gorgeous little pink perfect result 💖", emoji: "👗", rain: ["👗","👠","🎀","💄","🐱","✨"], btn: "Ура! 💖", fx: "both" },
+
+  rules: [
+    { title: "the + прилагательное = группа людей",
+      text: "**the + прилагательное** = все люди этой группы: *the young, the old / the elderly, the rich, the poor, the sick, the blind, the deaf, the homeless, the unemployed, the injured, the dead*.\nГлагол — во **множественном числе**: *The rich **are** getting richer.*\n**Национальности на -ch, -sh, -ese, -ss**: *the French, the Dutch, the British, the Spanish, the Irish, the Chinese, the Japanese, the Swiss* — без -s!\nОстальные национальности — обычные существительные с -s: *the Italians, the Brazilians, the Russians, the Turks*.",
+      examples: ["The homeless need warm clothes in winter.", "The Spanish have dinner very late.", "The Brazilians love football.", "a rich man / a Japanese woman — про одного человека"],
+      mistake: "Про одного человека так нельзя: ~~a Japanese~~, ~~a rich~~ → **a Japanese woman, a rich man**. И никакого -s: ~~the poors~~, ~~the Frenches~~." },
+    { title: "Порядок прилагательных",
+      text: "Сначала **мнение** (*beautiful, lovely, gorgeous, stylish, scruffy*), потом **факты** в таком порядке:\n**размер → возраст → форма/длина → цвет → узор → происхождение → материал → СУЩЕСТВИТЕЛЬНОЕ**.\nЗапомни: *Opinion – Size – Age – Shape – Colour – Pattern – Origin – Material*.\nОбычно 2 прилагательных, иногда 3. И не забудь **a → an**, если первое прилагательное начинается с гласного звука.",
+      examples: ["a gorgeous little white lace top", "an elegant old French bag", "long black suede boots", "a striped cotton T-shirt"],
+      mistake: "~~a pink lovely dress~~ → **a lovely pink dress** (мнение всегда первым). ~~a silk red scarf~~ → **a red silk scarf** (материал — ближе всего к существительному)." },
+    { title: "fit / suit / match / go with + dress up, get changed…",
+      text: "**fit** — подходит по **размеру**: *These jeans don't fit me — they're too small.*\n**suit** — **идёт, к лицу** (цвет, стиль): *Pink really suits you!*\n**match** — **совпадает** по цвету / почти одинаковые: *Her bag matches her shoes.*\n**go with** — **сочетается** с чем-то другим: *That tie doesn't go with your shirt.*\n**dress up** — нарядиться; **get dressed** — одеться; **get undressed** — раздеться; **get changed** — переодеться; **hang up** — повесить (на вешалку).",
+      examples: ["The dress fits me, but the colour doesn't suit me.", "I need to get changed — I've spilt juice on my top.", "Do these earrings go with my dress?"],
+      mistake: "~~match with~~ → **match** (без with), но **go with** (с with). Размер — только **fit**." }
+  ],
+
+  words: [
+    ["loose", "свободный (об одежде)", "/luːs/"],
+    ["tight", "облегающий, тесный", "/taɪt/"],
+    ["hooded", "с капюшоном", "/ˈhʊdɪd/"],
+    ["long-sleeved", "с длинным рукавом", "/ˌlɒŋ ˈsliːvd/"],
+    ["short-sleeved", "с коротким рукавом", "/ˌʃɔːt ˈsliːvd/"],
+    ["polo neck", "водолазка, высокий воротник", "/ˈpəʊləʊ nek/"],
+    ["sleeveless", "без рукавов", "/ˈsliːvləs/"],
+    ["V-neck", "с V-образным вырезом", "/ˈviː nek/"],
+    ["checked", "в клетку", "/tʃekt/"],
+    ["patterned", "с узором", "/ˈpætənd/"],
+    ["plain", "однотонный", "/pleɪn/"],
+    ["spotted", "в горошек", "/ˈspɒtɪd/"],
+    ["striped", "в полоску", "/straɪpt/"],
+    ["a cotton vest", "хлопковая майка", "/ˌkɒtn ˈvest/", "vest в британском английском — майка"],
+    ["a denim waistcoat", "джинсовый жилет", "/ˌdenɪm ˈweɪskəʊt/"],
+    ["a fur collar", "меховой воротник", "/ˌfɜː ˈkɒlə/"],
+    ["a lace top", "кружевной топ", "/ˌleɪs ˈtɒp/"],
+    ["a linen suit", "льняной костюм", "/ˌlɪnɪn ˈsuːt/"],
+    ["a lycra swimsuit", "купальник из лайкры", "/ˌlaɪkrə ˈswɪmsuːt/"],
+    ["a silk scarf", "шёлковый шарф", "/ˌsɪlk ˈskɑːf/"],
+    ["a velvet bow tie", "бархатная бабочка", "/ˌvelvɪt bəʊ ˈtaɪ/"],
+    ["a woollen cardigan", "шерстяной кардиган", "/ˌwʊlən ˈkɑːdɪɡən/", "можно и a wool cardigan"],
+    ["leather sandals", "кожаные сандалии", "/ˌleðə ˈsændlz/"],
+    ["suede boots", "замшевые сапоги / ботинки", "/ˌsweɪd ˈbuːts/"],
+    ["casual", "повседневный, неформальный", "/ˈkæʒuəl/"],
+    ["classic", "классический", "/ˈklæsɪk/"],
+    ["old-fashioned", "старомодный", "/ˌəʊld ˈfæʃnd/"],
+    ["scruffy", "неопрятный, потрёпанный", "/ˈskrʌfi/"],
+    ["smart", "нарядный, элегантный", "/smɑːt/"],
+    ["dress up", "нарядиться", "/ˌdres ˈʌp/"],
+    ["hang up", "повесить (одежду)", "/ˌhæŋ ˈʌp/"],
+    ["fit", "подходить по размеру", "/fɪt/"],
+    ["suit", "идти, быть к лицу", "/suːt/"],
+    ["match", "совпадать (по цвету), сочетаться", "/mætʃ/"],
+    ["go with", "сочетаться с чем-то", "/ˈɡəʊ wɪð/"],
+    ["get changed", "переодеться", "/ˌɡet ˈtʃeɪndʒd/"],
+    ["get dressed", "одеться", "/ˌɡet ˈdrest/"],
+    ["get undressed", "раздеться", "/ˌɡet ʌnˈdrest/"],
+    ["active", "активный", "/ˈæktɪv/"],
+    ["brave", "смелый", "/breɪv/"],
+    ["energetic", "энергичный", "/ˌenəˈdʒetɪk/"],
+    ["funny", "смешной, забавный", "/ˈfʌni/"],
+    ["glamorous", "гламурный, эффектный", "/ˈɡlæmərəs/"],
+    ["impulsive", "импульсивный", "/ɪmˈpʌlsɪv/"],
+    ["independent", "самостоятельный, независимый", "/ˌɪndɪˈpendənt/"],
+    ["lively", "живой, жизнерадостный", "/ˈlaɪvli/"],
+    ["open-minded", "открытый новому, без предрассудков", "/ˌəʊpən ˈmaɪndɪd/"],
+    ["sociable", "общительный", "/ˈsəʊʃəbl/"]
+  ],
+
+  tasks: [
+    /* ===== 1. РАЗМИНКА ===== */
+    { part: "warmup", type: "memory", title: "Мемори: какая это одежда?",
+      instruction: "Найди пары: слово — перевод. Быстрое напоминание слов из Vocabulary Bank 🃏",
+      count: 6, time: 120,
+      pairs: [
+        ["striped", "в полоску"],
+        ["spotted", "в горошек"],
+        ["checked", "в клетку"],
+        ["plain", "однотонный"],
+        ["loose", "свободный"],
+        ["tight", "облегающий"]
+      ] },
+
+    /* ===== 2. РАБОТА НАД ОШИБКАМИ ===== */
+    { part: "review", type: "mistakes", title: "Работа над ошибками", count: 6,
+      items: [
+        { q: "How long ___ your aerial hoop? It still looks brand new! (you / have)", a: ["have you had"] },
+        { q: "The lights went out while I ___ my homework. (do)", a: ["was doing"] },
+        { q: "A wasp ___ my little cousin on the arm yesterday. (sting)", a: ["stung"] },
+        { q: "By the end of this school year I ___ all the units of English File. (finish)", a: ["will have finished", "'ll have finished"] },
+        { q: "I didn't like Pilates at first, but now I've really taken ___ it.", o: ["to", "up", "on", "after"], a: 0 },
+        { q: "My new phone keeps switching off. I'm going to take it ___ with the shop manager.", o: ["up", "out", "over", "to"], a: 0 },
+        { q: "Polina offered to lend me her dress for the party, and I took her ___ on it.", o: ["up", "on", "through", "in"], a: 0 },
+        { q: "Paris is one of the ___ cities in the world. (ROMANTIC)", a: ["most romantic"] },
+        { q: "Interest in Pilates ___ a lot over the last five years. (GROW)", a: ["has grown", "has been growing"] },
+        { q: "This café offers a great ___ of vegan desserts. (VARY)", a: ["variety"] },
+        { q: "It's almost ___ to find a parking place in the city centre on Saturdays. (POSSIBLE)", a: ["impossible"] },
+        { q: "You could feel the ___ in the cinema before the premiere started. (EXCITE)", a: ["excitement"] },
+        { q: "Исправь ошибку: I would advise to you to buy good trainers.", a: ["I would advise you to buy good trainers", "I'd advise you to buy good trainers"] }
+      ] },
+
+    /* ===== 3. ПОВТОРЯЕМ СЛОВА ===== */
+    { part: "words", type: "vocab", title: "Повторяем слова", count: 8 },
+
+    { part: "words", type: "match", title: "Describing clothes: что это значит?", rule: 1,
+      instruction: "Соедини слово с определением на английском.",
+      pairs: [
+        ["loose", "big and comfortable, not close to your body"],
+        ["tight", "very close to your body, sometimes too small"],
+        ["sleeveless", "with no parts for your arms"],
+        ["polo neck", "with a high collar that folds over"],
+        ["checked", "with a pattern of squares"],
+        ["spotted", "with a pattern of small round marks"],
+        ["striped", "with a pattern of lines"],
+        ["plain", "in one colour, with no pattern"]
+      ] },
+
+    { part: "words", type: "bank", title: "Materials: из чего это сделано?", rule: 1,
+      instruction: "Вставь материал из банка. Два слова — лишние.",
+      items: [
+        "At the gala, Lera's partner wore a black {velvet} bow tie — it looked soft and very elegant.",
+        "Don't wear {suede} boots in the rain — water ruins the material.",
+        "Gymnasts love {lycra} because it stretches in every direction.",
+        "Grandma knitted me a warm {woollen} cardigan for the winter.",
+        "This {silk} scarf is so smooth and light — it's a present from China.",
+        "My mum's wedding dress had long sleeves made of white {lace}.",
+        "I've had this {denim} waistcoat since I was thirteen, and it still goes with all my dresses.",
+        "A plain white {cotton} vest is a must-have for every Pilates girl.",
+        "These {leather} sandals were expensive, but I've been wearing them every summer for five years."
+      ],
+      extra: ["plastic", "fur"],
+      tip: "Повтори Vocabulary Bank 1c: cotton, denim, fur, lace, linen, lycra, silk, velvet, wool(len), leather, suede." },
+
+    { part: "words", type: "bank", title: "Учебник, упр. 2a: Complete the sentences", rule: 1,
+      instruction: "Vocabulary Bank, упр. 2a. Вставь прилагательное: casual, classic, old-fashioned, scruffy, smart.",
+      items: [
+        "She always wears {casual} clothes to work — she hates dressing formally.",
+        "He looks really {scruffy}. His clothes are old and a bit dirty.",
+        "Jane looked very {smart} in her new suit. She wanted to make a good impression.",
+        "That tie's a bit {old-fashioned}! Is it your dad's?",
+        "I like wearing {classic} clothes that don't go out of fashion."
+      ],
+      tip: "casual — повседневный, smart — нарядный, scruffy — неопрятный, classic — вне моды, old-fashioned — устаревший." },
+
+    { part: "words", type: "match", title: "Учебник, упр. 3a: Match the sentences", rule: 2,
+      instruction: "Vocabulary Bank, упр. 3a. Соедини фразу 1–9 с продолжением A–I.",
+      pairs: [
+        ["1. I'm going to dress up tonight.", "C. I'm going to a party."],
+        ["2. Please hang up your coat.", "A. Don't leave it on the chair."],
+        ["3. These jeans don't fit me.", "F. They're too small."],
+        ["4. That skirt really suits you.", "H. You look great in it."],
+        ["5. Your bag matches your shoes.", "G. They're almost the same colour."],
+        ["6. I need to get changed.", "B. I've just spilt coffee on my shirt."],
+        ["7. Hurry up and get undressed.", "E. It's bath time."],
+        ["8. Get up and get dressed.", "I. Breakfast is on the table."],
+        ["9. That tie doesn't really go with your shirt.", "D. They don't look good together."]
+      ] },
+
+    { part: "words", type: "gaps", title: "fit, suit, match, go with + все времена", rule: 2,
+      instruction: "Поставь глагол из скобок в нужное время и форму.",
+      items: [
+        "These boots {fitted|fit} me perfectly last winter, but my feet {have grown|'ve grown} since then. (fit / grow)",
+        "Red really {suits} you — you should wear it more often! (suit)",
+        "I {was getting changed} after training when the fire alarm went off. (get changed)",
+        "Your green scarf {doesn't go with|does not go with} your orange coat. Try the grey one. (not / go with)",
+        "{Have you ever dressed up} as a film character for a party? (you / ever / dress up)",
+        "If you {had hung up|'d hung up} your coat, it wouldn't be so creased now. (hang up)",
+        "Her earrings exactly {match} her dress — they're the same shade of pink. (match)",
+        "Don't worry, I {'ll get changed|will get changed} after the show — I've brought clean clothes. (get changed)"
+      ],
+      tip: "fit — размер, suit — к лицу, match — почти одинаковый цвет, go with — сочетается." },
+
+    { part: "words", type: "bank", title: "Какой у неё характер?",
+      instruction: "Новые прилагательные о характере. Вставь подходящее слово.",
+      items: [
+        "My cousin is so {sociable} — she can make friends with anyone at a party in five minutes.",
+        "You need to be really {brave} to do tricks on the silks five metres above the floor.",
+        "She always looks {glamorous}: red lipstick, high heels and a fur collar, even at the supermarket!",
+        "My little nephew is so {energetic} — he runs around all day and never gets tired.",
+        "Masha is very {independent}: she's sixteen, but she already earns her own money and travels alone.",
+        "He's so {impulsive} — he saw a leather jacket in a shop window and bought it without even trying it on.",
+        "My grandad is 75 but still very {active}: he swims, cycles and goes to the gym.",
+        "Our teacher is really {funny} — we laugh a lot in her lessons.",
+        "Try to be {open-minded} about new food when you travel — you might love it!",
+        "The party was very {lively}, with loud music, dancing and lots of laughter."
+      ],
+      tip: "impulsive — действует, не подумав; independent — ни от кого не зависит; open-minded — открыт новому; lively — полон жизни." },
+
+    { part: "words", type: "gaps", title: "Характер: слово в другой форме",
+      instruction: "Как в ЕГЭ 25–29: образуй от слова в скобках однокоренное слово.",
+      items: [
+        "What I admire most about my sister is her {independence}. (INDEPENDENT)",
+        "He acted {impulsively} and regretted it the next day. (IMPULSIVE)",
+        "Aerial gymnastics takes a lot of {energy}, so I always have a big breakfast. (ENERGETIC)",
+        "Everyone was surprised by the {bravery} of the young firefighter. (BRAVE)",
+        "There are lots of outdoor {activities} at the summer camp. (ACTIVE)"
+      ],
+      tip: "-ent → -ence (independence), -ive → -ively (наречие), brave → bravery, glamorous → glamour." },
+
+    /* ===== 4. ОТРАБОТКА: GRAMMAR 2B ===== */
+    { part: "practice", type: "gaps", title: "GB 2B, упр. a: the + прилагательное", rule: 0,
+      instruction: "Grammar Bank 2B, упр. a. Замени фразу в скобках на **the + прилагательное**.",
+      items: [
+        "{The Dutch} tend to be good at languages. (people from the Netherlands)",
+        "Florence Nightingale looked after {the sick} during the Crimean War. (the people who weren't well)",
+        "The system of reading for {the blind} is called Braille. (people who can't see)",
+        "{The French} think that their cuisine is the best in the world. (people from France)",
+        "Ambulances arrived to take {the injured} to hospital. (the people who had been injured)",
+        "{The Swiss} are usually very punctual. (people from Switzerland)",
+        "The worst season for {the homeless} is winter. (people without a home)",
+        "There is a discount for {the unemployed}. (people without a job)"
+      ],
+      tip: "Национальности на -ch, -sh, -ese, -ss — без -s: the Dutch, the Swiss." },
+
+    { part: "practice", type: "choice", title: "the + adjective: выбери верный вариант", rule: 0,
+      instruction: "Выбери правильный вариант.",
+      items: [
+        { q: "In this city the rich ___ in huge houses on the hill.", o: ["live", "lives"], a: 0 },
+        { q: "At the airport I met ___ who helped me with my suitcase.", o: ["a kind Japanese man", "a kind Japanese", "the kind Japanese"], a: 0 },
+        { q: "The government should do more to help ___.", o: ["the homeless", "the homelesses", "homeless"], a: 0 },
+        { q: "___ invented paper money and gunpowder.", o: ["The Chinese", "The Chineses", "Chinese"], a: 0 },
+        { q: "___ are famous for their carnival in Rio.", o: ["The Brazilians", "The Brazilian", "Brazilian"], a: 0 },
+        { q: "This charity collects warm clothes for ___.", o: ["poor people", "the poors", "a poor"], a: 0 },
+        { q: "My new neighbour is ___.", o: ["a young Swiss woman", "a young Swiss", "the young Swiss"], a: 0 },
+        { q: "___ drink a lot of tea, usually with milk.", o: ["The British", "The Britishes", "The Britain"], a: 0 }
+      ],
+      tip: "Про одного человека: a Japanese man, a rich woman. Про всю группу: the + adj, глагол во множественном числе." },
+
+    { part: "practice", type: "rewrite", title: "Перепиши: the + прилагательное", rule: 0,
+      instruction: "Перепиши предложение по подсказке, используя **the + прилагательное**.",
+      items: [
+        { q: "Life can be very hard for people who don't have a job.", hint: "Life can be very hard for the …", a: ["Life can be very hard for the unemployed"] },
+        { q: "People from Spain usually have dinner very late.", hint: "The …", a: ["The Spanish usually have dinner very late"] },
+        { q: "Young people today spend hours on their phones.", hint: "The …", a: ["The young today spend hours on their phones"] },
+        { q: "The film is about a girl who helps people who can't see.", hint: "… who helps the …", a: ["The film is about a girl who helps the blind"] },
+        { q: "People from Ireland love music and dancing.", hint: "The …", a: ["The Irish love music and dancing"] }
+      ],
+      tip: "Глагол после the + adj — во множественном числе: The Irish love…, The old need…" },
+
+    { part: "practice", type: "order", title: "Игра: расставь прилагательные (GB 2B, упр. b)", rule: 1,
+      instruction: "Grammar Bank 2B, упр. b. **Перетаскивай** слова в рамку в нужном порядке (или просто нажимай на них по очереди). Не забудь, где нужно **an** вместо **a**!",
+      items: [
+        { q: "a man (young / attractive)", a: "an attractive young man" },
+        { q: "shoes (old / dirty)", a: "dirty old shoes" },
+        { q: "a velvet jacket (black / beautiful)", a: "a beautiful black velvet jacket" },
+        { q: "a girl (teenage / tall / American)", a: "a tall teenage American girl" },
+        { q: "a country house (magnificent / 17th-century)", a: "a magnificent 17th-century country house" },
+        { q: "a leather bag (Italian / stylish)", a: "a stylish Italian leather bag" },
+        { q: "a dog (black / friendly / old)", a: "a friendly old black dog" },
+        { q: "a T-shirt (striped / cotton)", a: "a striped cotton T-shirt" }
+      ],
+      tip: "Мнение → размер → возраст → форма → цвет → узор → происхождение → материал." },
+
+    { part: "practice", type: "order", title: "Игра: собери образ 👗", rule: 1,
+      instruction: "Теперь вещи из Vocabulary Bank. **Перетаскивай** слова в правильном порядке (или нажимай по очереди).",
+      items: [
+        { q: "a jacket (denim / scruffy / old)", a: "a scruffy old denim jacket" },
+        { q: "a scarf (silk / gorgeous / pink)", a: "a gorgeous pink silk scarf" },
+        { q: "boots (suede / brown / long)", a: "long brown suede boots" },
+        { q: "a top (lace / white / lovely / little)", a: "a lovely little white lace top" },
+        { q: "a cardigan (woollen / Scottish / warm / grey)", a: "a warm grey Scottish woollen cardigan" },
+        { q: "a hat (French / elegant / straw / wide)", a: "an elegant wide French straw hat" }
+      ],
+      tip: "Материал — всегда ближе всего к существительному, мнение — всегда первым." },
+
+    { part: "practice", type: "rewrite", title: "Опиши сама: порядок прилагательных", rule: 1,
+      instruction: "Переведи на английский. Слова даны в подсказке — расставь их в правильном порядке и не забудь артикль.",
+      items: [
+        { q: "очаровательное маленькое чёрное платье", hint: "dress: little / black / charming", a: ["a charming little black dress"] },
+        { q: "старый мамин кожаный ремень (старый, коричневый, кожаный)", hint: "belt: leather / old / brown", a: ["an old brown leather belt"] },
+        { q: "стильная новая джинсовая куртка", hint: "jacket: denim / new / stylish", a: ["a stylish new denim jacket"] },
+        { q: "элегантный длинный итальянский шёлковый шарф", hint: "scarf: Italian / long / silk / elegant", a: ["an elegant long Italian silk scarf"] }
+      ],
+      tip: "a → an перед гласным звуком: an old…, an elegant…" },
+
+    { part: "practice", type: "spot", title: "Найди ошибки: пост Леры", rule: [0, 1, 2],
+      instruction: "Лера пишет пост перед кинопремьерой. Найди и исправь **6 ошибок**: порядок прилагательных, the + прилагательное, глаголы про одежду. Остальное верно!",
+      text: "Hi girls! 💗 Tonight is the premiere, so I'm going to [dress=>dress up] — no casual clothes today! My outfit: a [pink lovely=>lovely pink] silk dress and my new suede boots. Mum says pink really [fits=>suits] me 😍 My [denim old=>old denim] jacket doesn't really go with the dress, so I'll wear my long cream coat. At the last premiere I sat next to [a French=>a French woman|a Frenchwoman|a French girl] who designs costumes for films. She says fashion should be for everyone, not only for [the riches=>the rich]! 🎬"
+    },
+
+    { part: "practice", type: "gaps", title: "Все времена: Лера на кинопремьере",
+      instruction: "Поставь глаголы в скобках в нужное время: Past Simple, Past Continuous, Past Perfect (Continuous), Present Perfect (Continuous), Passive, Future…",
+      items: [
+        "Last Friday Lera {was invited} to the premiere of a new fantasy film. (invite)",
+        "She {had never been} to a real premiere before, so she was very nervous. (never / be)",
+        "For two days she {had been looking} for the perfect outfit, and on Thursday she finally {found} it: a long dark-blue velvet dress. (look / find)",
+        "Unfortunately, the dress {didn't fit|did not fit} her — it was too loose, so a tailor {took it in} in one evening. (not fit / take in)",
+        "On the day of the premiere, while she {was getting dressed}, her cat {jumped} onto the dress and left white hair all over it! (get dressed / jump)",
+        "When Lera arrived, photographers {were taking} pictures of the actors on the red carpet. (take)",
+        "A journalist asked her: «How long {have you been waiting} for this film?» (you / wait)",
+        "«I {'ve read|have read} all three books, so I {'ve been waiting|have been waiting} for it for ages!» she answered. (read / wait)",
+        "Next year she hopes she {will be watching|'ll be watching|will watch} the second part from the same red carpet. (watch)"
+      ],
+      tip: "Фон — Past Continuous, событие — Past Simple, «до этого» — Past Perfect, «до сих пор» — Present Perfect." },
+
+    /* ===== 8. ФИНАЛ ===== */
+    { part: "final", type: "quest", title: "Квест: Лера — стилист на съёмках фильма",
+      place: "Киностудия «Pink Cat Pictures»",
+      intro: "Тебя пригласили стилистом на съёмки нового фильма! Помоги режиссёру и актёрам — отвечай правильно, чтобы съёмочный день прошёл идеально 🎬🐱",
+      scenes: [
+        { place: "Гримёрка", scene: "🎬 Режиссёр заходит с текстом сцены", who: "Director",
+          say: "Lera, our main actress must look really glamorous in the party scene. What should she wear?",
+          choices: [
+            { t: "A gorgeous long red silk dress.", ok: true, reply: "Perfect! Everyone will look at her." },
+            { t: "A red long silk gorgeous dress.", fb: "Мнение (gorgeous) — всегда первым, дальше длина → цвет → материал: a gorgeous long red silk dress." },
+            { t: "A silk gorgeous long red dress.", fb: "Материал (silk) стоит прямо перед существительным: a gorgeous long red silk dress." }
+          ] },
+        { place: "Примерочная", scene: "😣 Актриса Мия выходит из примерочной", who: "Mia",
+          say: "Lera, this dress is too tight. I can hardly breathe!",
+          choices: [
+            { t: "It doesn't fit you. Let's try a bigger size.", ok: true, reply: "Much better, thank you!" },
+            { t: "It doesn't suit you. Let's try a bigger size.", fb: "suit — идёт по цвету и стилю. Размер — fit: It doesn't fit you." },
+            { t: "It doesn't match you. Let's try a bigger size.", fb: "match — совпадает по цвету с другой вещью. Размер — fit." }
+          ] },
+        { place: "Примерочная", scene: "💍 Ассистент держит серёжки", who: "Costume assistant",
+          say: "Do these silver earrings go with the red dress?",
+          choices: [
+            { t: "Not really. Gold ones would go with it much better.", ok: true, reply: "You're right, gold looks amazing!" },
+            { t: "Not really. Gold ones would go it much better.", fb: "Сочетаться с чем-то — go WITH: would go with it." },
+            { t: "Not really. Gold ones would match with it much better.", fb: "match — без with: would match it. Но здесь лучше go with — разные вещи сочетаются." }
+          ] },
+        { place: "Съёмочная площадка", scene: "📋 Режиссёр показывает сценарий", who: "Director",
+          say: "In the next scene our heroine works at a shelter for people who have no home. What shall we call the scene?",
+          choices: [
+            { t: "«Helping the homeless».", ok: true, reply: "Great title!" },
+            { t: "«Helping the homelesses».", fb: "the + прилагательное не получает -s: the homeless." },
+            { t: "«Helping a homeless».", fb: "Про группу людей — the homeless. Про одного — a homeless man / woman." }
+          ] },
+        { place: "Перерыв", scene: "☕ Продюсер обсуждает героиню", who: "Producer",
+          say: "Our heroine travels alone, earns her own money and never asks anyone for help. How would you describe her?",
+          choices: [
+            { t: "She's very independent.", ok: true, reply: "Exactly! That's the word for the poster." },
+            { t: "She's very impulsive.", fb: "impulsive — действует, не подумав. Тот, кто ни от кого не зависит, — independent." },
+            { t: "She's very sociable.", fb: "sociable — общительный. Здесь нужно independent — самостоятельная." }
+          ] },
+        { place: "Конец дня", scene: "🌟 Режиссёр доволен", who: "Director",
+          say: "Wonderful work, Lera! How long have you been working as a stylist?",
+          choices: [
+            { t: "Since this morning — it's my first day! 😄", ok: true, reply: "Then I'm taking you on for the whole film! 🎀" },
+            { t: "I work since this morning — it's my first day!", fb: "Действие с прошлого до сих пор → Present Perfect: I've been working since this morning." },
+            { t: "I've been working for this morning — it's my first day!", fb: "since + момент (since this morning), for + период (for five hours)." }
+          ] }
+      ],
+      endings: [
+        { max: 0, emoji: "🏆", text: "Идеально! Режиссёр взял тебя главным стилистом на весь фильм. Твоё имя будет в титрах! 🎬✨" },
+        { max: 2, emoji: "🌸", text: "Отличный съёмочный день! Пара мелочей — и ты готова одевать звёзд на красной дорожке." },
+        { emoji: "💪", text: "День был непростой, но ты справилась! Повтори слова во вкладке «Слова» и правила во вкладке «Подсказка» и попробуй ещё раз." }
+      ] }
+  ]
+});
+</script>
+
+<!-- 👗 Перетаскивание слов в заданиях «order» (собери фразу).
+     Движок не трогаем: скрипт просто «нажимает» на те же кнопки-слова за ученицу,
+     поэтому проверка, сохранение и отчёт работают как обычно. Нажатия тоже работают. -->
+<script>
+(function () {
+  var css = document.createElement("style");
+  css.textContent =
+    ".built .chip,.pool .chip{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}" +
+    ".dg-ghost{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-60%) scale(1.08);box-shadow:0 8px 22px rgba(214,51,127,.35);opacity:.95}" +
+    ".dg-src{opacity:.3}" +
+    ".built.dg-over,.pool.dg-over{outline:3px dashed #ff5fae;outline-offset:2px}" +
+    ".chip.dg-before{box-shadow:-5px 0 0 #ff5fae}.chip.dg-after{box-shadow:5px 0 0 #ff5fae}";
+  document.head.appendChild(css);
+
+  var drag = null, suppressUntil = 0, synthetic = false;
+
+  function words(box) { return Array.prototype.map.call(box.querySelectorAll(".chip"), function (c) { return c.textContent; }); }
+  function clearMarks() {
+    document.querySelectorAll(".dg-over").forEach(function (x) { x.classList.remove("dg-over"); });
+    document.querySelectorAll(".dg-before,.dg-after").forEach(function (x) { x.classList.remove("dg-before", "dg-after"); });
+  }
+  function click(el) { synthetic = true; try { el.click(); } finally { synthetic = false; } }
+
+  // Собрать в рамке ровно такой список слов: всё вернуть в банк и нажать слова по порядку.
+  function rebuild(wrap, list) {
+    var guard = 0, first;
+    while ((first = wrap.querySelector(".built .chip")) && guard++ < 200) click(first);
+    list.forEach(function (w) {
+      var pick = Array.prototype.filter.call(wrap.querySelectorAll(".pool .chip"), function (c) { return c.textContent === w; })[0];
+      if (pick) click(pick);
+    });
+  }
+
+  // Куда бросили: зона и позиция вставки в рамке.
+  function target(x, y, wrap) {
+    var el = document.elementFromPoint(x, y);
+    if (!el || !wrap.contains(el)) return null;
+    var built = wrap.querySelector(".built"), pool = wrap.querySelector(".pool");
+    if (pool.contains(el)) return { zone: "pool" };
+    if (!built.contains(el)) return null;
+    var chips = Array.prototype.slice.call(built.querySelectorAll(".chip"));
+    var chip = el.closest(".chip");
+    if (chip && chips.indexOf(chip) >= 0) {
+      var r = chip.getBoundingClientRect(), after = x > r.left + r.width / 2;
+      return { zone: "built", index: chips.indexOf(chip) + (after ? 1 : 0), chip: chip, after: after };
+    }
+    // Пустое место в рамке: ближайшая позиция по строке, иначе в конец.
+    var idx = chips.length;
+    for (var i = 0; i < chips.length; i++) {
+      var b = chips[i].getBoundingClientRect();
+      if (y < b.bottom && (y < b.top || x < b.left + b.width / 2)) { idx = i; break; }
+    }
+    return { zone: "built", index: idx };
+  }
+
+  document.addEventListener("pointerdown", function (e) {
+    suppressUntil = 0; // новое касание — значит, следующий клик настоящий
+    if (e.button !== undefined && e.button !== 0) return;
+    var chip = e.target.closest && e.target.closest(".built .chip, .pool .chip");
+    if (!chip) return;
+    var wrap = chip.closest(".gw");
+    if (!wrap || wrap.querySelector(".built") === null) return;
+    var fromBuilt = !!chip.closest(".built");
+    var builtChips = Array.prototype.slice.call(wrap.querySelectorAll(".built .chip"));
+    drag = { chip: chip, wrap: wrap, fromBuilt: fromBuilt, srcIndex: builtChips.indexOf(chip),
+             word: chip.textContent, x0: e.clientX, y0: e.clientY, on: false, ghost: null, id: e.pointerId };
+  }, true);
+
+  document.addEventListener("pointermove", function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (!drag.on) {
+      if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 8) return;
+      drag.on = true;
+      var g = drag.chip.cloneNode(true);
+      g.classList.add("dg-ghost"); document.body.appendChild(g); drag.ghost = g;
+      drag.chip.classList.add("dg-src");
+    }
+    e.preventDefault();
+    drag.ghost.style.left = e.clientX + "px"; drag.ghost.style.top = e.clientY + "px";
+    clearMarks();
+    var t = target(e.clientX, e.clientY, drag.wrap);
+    if (!t) return;
+    drag.wrap.querySelector(t.zone === "pool" ? ".pool" : ".built").classList.add("dg-over");
+    if (t.chip && t.chip !== drag.chip) t.chip.classList.add(t.after ? "dg-after" : "dg-before");
+  }, { passive: false });
+
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var d = drag; drag = null;
+    if (!d.on) return; // обычное нажатие — его обработает движок
+    if (d.ghost) d.ghost.remove();
+    d.chip.classList.remove("dg-src");
+    clearMarks();
+    suppressUntil = Date.now() + 400;
+    if (e.type === "pointercancel") return;
+    var t = target(e.clientX, e.clientY, d.wrap);
+    if (!t) return;
+    var list = words(d.wrap.querySelector(".built"));
+    if (t.zone === "pool") {
+      if (d.fromBuilt) click(d.chip); // вернуть слово в банк
+      return;
+    }
+    var idx = t.index;
+    if (d.fromBuilt) {
+      if (idx === d.srcIndex || idx === d.srcIndex + 1) return;
+      list.splice(d.srcIndex, 1);
+      if (idx > d.srcIndex) idx--;
+    }
+    list.splice(idx, 0, d.word);
+    rebuild(d.wrap, list);
+  }
+  document.addEventListener("pointerup", end, true);
+  document.addEventListener("pointercancel", end, true);
+
+  // Не даём «клику» после перетаскивания сработать как нажатию.
+  document.addEventListener("click", function (e) {
+    if (synthetic || Date.now() > suppressUntil) return;
+    if (e.target.closest && e.target.closest(".built, .pool")) { e.stopPropagation(); e.preventDefault(); }
+  }, true);
+
+  // Подсказка в пустой рамке.
+  function hint() {
+    document.querySelectorAll(".built .ph").forEach(function (p) {
+      if (p.textContent !== "перетаскивай слова сюда или нажимай по порядку") p.textContent = "перетаскивай слова сюда или нажимай по порядку";
+    });
+  }
+  new MutationObserver(function () { hint(); }).observe(document.documentElement, { childList: true, subtree: true });
+})();
+</script>
+</body></html>
