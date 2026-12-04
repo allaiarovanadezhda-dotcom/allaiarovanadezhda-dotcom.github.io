@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Егор", nameEn: "Egor", gender: "m",
+  theme: "football",
+  teacher: "",
+  whatsapp: true,
+  title: "School Supplies ✏️⚽",
+  intro: "Привет, Егор! ⚽ Сегодня играем со **школьными вещами**: карандаши, ручки, линейки, рюкзак. Пройди все игры и стань **чемпионом**! 🏆",
+  celebrate: { text: "Егор — на 1 месте! 🥇 Ты молодец, ты красавчик!", emoji: "🥇👦🏼⚽", rain: ["⚽","🥇","✏️","🖍️","⭐"], btn: "Ура! ⚽", fx: "both" },
+
+  rules: [
+    { title: "Цвет + предмет",
+      text: "Сначала говорим **цвет**, потом **предмет**: красный карандаш = a **red pencil**.",
+      examples: ["🔴✏️ a red pencil", "🔵📏 a blue ruler", "🟢🎒 a green schoolbag"],
+      mistake: "❌ a pencil red → ✅ a red pencil" },
+    { title: "Сколько?",
+      text: "Если предметов много, добавляем **-s** в конце: one pencil → two pencil**s**.",
+      examples: ["✏️ one pencil", "✏️✏️ two pencils", "📕📕📕 three books"],
+      mistake: "❌ three pencil → ✅ three pencils" }
+  ],
+
+  words: [
+    ["pencil", "карандаш", "/ˈpensl/"],
+    ["pen", "ручка", "/pen/"],
+    ["eraser", "ластик", "/ɪˈreɪzə/"],
+    ["ruler", "линейка", "/ˈruːlə/"],
+    ["sharpener", "точилка", "/ˈʃɑːpnə/"],
+    ["pencil case", "пенал", "/ˈpensl keɪs/"],
+    ["schoolbag", "рюкзак, портфель", "/ˈskuːlbæɡ/"],
+    ["book", "книга", "/bʊk/"],
+    ["crayon", "мелок", "/ˈkreɪɒn/"],
+    ["scissors", "ножницы", "/ˈsɪzəz/"]
+  ],
+
+  tasks: [
+    // 1. Разминка — пенальти
+    { part: "warmup", type: "race", skin: "football", title: "⚽ Пенальти!",
+      instruction: "Смотри на картинку и выбери, как это по-английски. Верно — гол! ⚽",
+      items: [
+        { q: "✏️ What is it?", o: ["pencil", "pen", "ruler"], a: 0 },
+        { q: "📏 What is it?", o: ["ruler", "book", "crayon"], a: 0 },
+        { q: "🎒 What is it?", o: ["schoolbag", "pencil case", "scissors"], a: 0 },
+        { q: "🖊️ What is it?", o: ["pen", "pencil", "eraser"], a: 0 },
+        { q: "🖍️ What is it?", o: ["crayon", "ruler", "sharpener"], a: 0 },
+        { q: "✂️ What is it?", o: ["scissors", "book", "pen"], a: 0 },
+        { q: "👝 Сюда кладём ручки и карандаши. What is it?", o: ["pencil case", "schoolbag", "eraser"], a: 0 }
+      ] },
+
+    // 2. Повторение — Hello & Goodbye (в прошлый раз мемори не сыграна)
+    { part: "review", type: "memory", title: "🧠 Мемори: Hello & Goodbye",
+      instruction: "Найди пары: фраза + картинка.",
+      pairs: [
+        ["Good morning", "🌅"],
+        ["Good night", "🌙"],
+        ["Good evening", "🌆"],
+        ["Goodbye", "👋"],
+        ["See you later, alligator", "🐊"],
+        ["Goodbye, butterfly", "🦋"]
+      ],
+      count: 6 },
+
+    // 3. Отработка — посчитай
+    { part: "practice", type: "choice", title: "🔢 Посчитай и выбери", rule: 1,
+      instruction: "Посчитай предметы и выбери ответ.",
+      items: [
+        { q: "📏📏", o: ["two rulers", "three rulers", "two pens"], a: 0 },
+        { q: "📕📕📕📕", o: ["four books", "five books", "four pencils"], a: 0 },
+        { q: "🖍️🖍️🖍️🖍️🖍️", o: ["five crayons", "four crayons", "five pencils"], a: 0 },
+        { q: "🖊️🖊️🖊️", o: ["three pens", "three pencils", "two pens"], a: 0 }
+      ] },
+
+    // 4. Отработка — банк слов
+    { part: "practice", type: "bank", title: "🧩 Вставь слово", rule: 0,
+      instruction: "Нажми на нужное слово. Одно слово лишнее!",
+      items: [
+        "📏 It's a {ruler}.",
+        "🎒 My {schoolbag} is green.",
+        "🖍️ I've got a red {crayon}.",
+        "✏️ This {pencil} is yellow."
+      ],
+      extra: ["book"] },
+
+    // 5. Шоу — цвета + предметы
+    { part: "practice", type: "millionaire", title: "💰 Кто хочет стать миллионером?", rule: 0,
+      instruction: "Смотри на цвет и предмет. Выбери правильный ответ! Ошибка — игра заново.",
+      items: [
+        { q: "🔴 ✏️", o: ["red pencil", "yellow pencil", "blue eraser", "black ruler"], a: 0 },
+        { q: "🔵 📏", o: ["blue ruler", "blue pen", "green ruler", "red book"], a: 0 },
+        { q: "🟢 🎒", o: ["green schoolbag", "green book", "yellow schoolbag", "pink pencil case"], a: 0 },
+        { q: "🟡 🖍️", o: ["yellow crayon", "yellow pencil", "orange crayon", "white eraser"], a: 0 },
+        { q: "⚫ ✂️", o: ["black scissors", "black ruler", "brown scissors", "blue pen"], a: 0 },
+        { q: "🟣 📖", o: ["purple book", "pink book", "purple pen", "grey ruler"], a: 0 },
+        { q: "🟠 🖊️", o: ["orange pen", "orange pencil", "red pen", "yellow sharpener"], a: 0 },
+        { q: "🩷 👝", o: ["pink pencil case", "pink schoolbag", "purple pencil case", "red eraser"], a: 0 },
+        { q: "🔴✏️ 🔴✏️ 🔴✏️", o: ["three red pencils", "two red pencils", "three yellow pencils", "three red pens"], a: 0 },
+        { q: "🟤📏 🟤📏", o: ["two brown rulers", "two black rulers", "three brown rulers", "two brown books"], a: 0 }
+      ] },
+
+    // 6. Финал — Escape Room
+    { part: "final", type: "escape", title: "🔐 Собери рюкзак!",
+      story: "Егор, у тебя сегодня школа, а вечером — тренировка! ⚽ Рюкзак закрыт на 6 замков. Открой все и успей на матч!",
+      rooms: [
+        { q: "🌅 Утро. Мама говорит: «___, Egor!»", o: ["Good morning", "Good night", "Goodbye"], a: 0 },
+        { q: "📏 Положи в рюкзак это. Что это?", o: ["ruler", "sharpener", "pen"], a: 0 },
+        { q: "✏️💥 Карандаш сломался! Что нужно?", o: ["sharpener", "eraser", "book"], a: 0 },
+        { q: "✍️❌ Ошибка в тетради. Чем стереть?", o: ["eraser", "ruler", "scissors"], a: 0 },
+        { q: "🏫 Уроки закончились. Ты говоришь учителю: «___!»", o: ["See you tomorrow", "Good morning", "Good night"], a: 0 },
+        { q: "🌆⚽ Вечер, тренировка. Тренер говорит: «Good ___, Egor!»", o: ["evening", "morning", "night"], a: 0 }
+      ] }
+  ]
+});
+</script>
+</body></html>
