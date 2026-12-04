@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Дарья", gender: "f",
+  theme: "pink",
+  teacher: "",
+  title: "Traits of character · Self-esteem",
+  intro: "Дарья, здравствуйте! 🌸 Сегодня тема — **черты характера**. Будем учиться различать *kind* (добрая) и *kindness* (доброта): на устной части ЕГЭ это очень важно. Ещё поговорим о **self-esteem**, повторим времена и пройдём **ЕГЭ-шоу** с таймером: на каждое задание одна минута. Удачи! ✨",
+  celebrate: { text: "Безупречно! Вы настоящая confidence queen 🎀", emoji: "🎀", rain: ["🎀","🌸","💗","✨"], btn: "Ещё раз полюбоваться", fx: "confetti" },
+
+  rules: [
+    { title: "Качество — это существительное",
+      text: "Если спрашивают **What qualities…?**, **What do you value in…?** или **What is the most important quality…?**, отвечаем **существительным**: *kindness, patience, honesty*.\nЕсли спрашивают **What is he/she like?** или **What kind of person…?**, отвечаем **прилагательным**: *kind, patient, honest*.\nПодсказка: после **her / his / my / a lot of / great** и в роли подлежащего нужно существительное.",
+      examples: ["What do you value in friends? — I value **kindness** and **patience**.", "What is your best friend like? — She is **kind** and **patient**.", "Her **honesty** helped me. — She is very **honest**."],
+      mistake: "The most important quality for me is patient ❌ → patience ✅" },
+    { title: "Как из прилагательного сделать существительное",
+      text: "**-ness**: kind → kindness, calm → calmness, friendly → friendliness\n**-ence**: patient → patience, confident → confidence, intelligent → intelligence\n**-ity**: generous → generosity, curious → curiosity, creative → creativity, reliable → reliability, positive → positivity\n**-y**: brave → bravery, honest → honesty, loyal → loyalty\n**-ism**: enthusiastic → enthusiasm",
+      examples: ["Thank you for your **patience**!", "Children are full of **curiosity**.", "**Honesty** is the basis of friendship."],
+      mistake: "generousness ❌ → generosity ✅; curiousness ❌ → curiosity ✅" },
+    { title: "Self-esteem — самооценка",
+      text: "**self-esteem**: самооценка, неисчисляемое (без a). **high / low self-esteem**: высокая / низкая самооценка. **boost / raise your self-esteem**: повысить самооценку.\n**confident** (прил.): уверенный. **confidence / self-confidence** (сущ.): уверенность (в себе).",
+      examples: ["She has **low self-esteem**.", "Sport can **boost your self-esteem**.", "I feel **confident**. — I have more **confidence** now."],
+      mistake: "I have a low self-esteem ❌ → I have low self-esteem ✅" },
+    { title: "Повтор: Past Simple или Present Perfect",
+      text: "**Past Simple**: событие закончилось, известно когда (*yesterday, last year, in 2024, when…?*). Вопрос с **When** — всегда Past Simple.\n**Present Perfect**: опыт без времени, результат сейчас (*ever, never, already, yet, just, since, for*).\n**has been** — побывал и вернулся; **has gone** — уехал и сейчас там.\n**Past Perfect** (*had + V3*): что случилось ещё раньше другого события в прошлом.",
+      examples: ["**When did** you **buy** it? (не have you bought)", "She **has been** to Milan twice. (побывала)", "I was nervous because I **had never been** on stage before."],
+      mistake: "When have you bought…? ❌ → When did you buy…? ✅" },
+    { title: "Повтор: порядок слов",
+      text: "Вопрос: **Have/Has + подлежащее + V3**. Наречия **never, already, just** стоят между have и V3, а **yet** — в конце.",
+      examples: ["**Have you watched** the trailer **yet**?", "I **have never been** to a fashion show.", "**Has** the film **already started**?"],
+      mistake: "You have watched the trailer yet? ❌ → Have you watched the trailer yet? ✅" }
+  ],
+
+  words: [
+    ["traits of character", "черты характера", "/treɪts əv ˈkærəktə/", "character: ударение на первый слог, «к» в начале"],
+    ["kind — kindness", "добрый — доброта", "/kaɪnd/ — /ˈkaɪndnəs/", ""],
+    ["patient — patience", "терпеливый — терпение", "/ˈpeɪʃnt/ — /ˈpeɪʃns/", "«пэйшнт» — «пэйшнс»"],
+    ["confident — confidence", "уверенный — уверенность", "/ˈkɒnfɪdənt/ — /ˈkɒnfɪdəns/", "ударение на КОН"],
+    ["brave — bravery", "смелый — смелость", "/breɪv/ — /ˈbreɪvəri/", ""],
+    ["generous — generosity", "щедрый — щедрость", "/ˈdʒenərəs/ — /ˌdʒenəˈrɒsəti/", "в generosity ударение на RO"],
+    ["curious — curiosity", "любопытный — любопытство", "/ˈkjʊəriəs/ — /ˌkjʊəriˈɒsəti/", ""],
+    ["creative — creativity", "творческий — креативность", "/kriˈeɪtɪv/ — /ˌkriːeɪˈtɪvəti/", ""],
+    ["reliable — reliability", "надёжный — надёжность", "/rɪˈlaɪəbl/ — /rɪˌlaɪəˈbɪləti/", ""],
+    ["honest — honesty", "честный — честность", "/ˈɒnɪst/ — /ˈɒnəsti/", "h не читается!"],
+    ["loyal — loyalty", "верный — верность", "/ˈlɔɪəl/ — /ˈlɔɪəlti/", ""],
+    ["enthusiastic — enthusiasm", "восторженный — энтузиазм", "/ɪnˌθjuːziˈæstɪk/ — /ɪnˈθjuːziæzəm/", ""],
+    ["intelligent — intelligence", "умный — ум, интеллект", "/ɪnˈtelɪdʒənt/ — /ɪnˈtelɪdʒəns/", ""],
+    ["calm — calmness", "спокойный — спокойствие", "/kɑːm/ — /ˈkɑːmnəs/", "l не читается"],
+    ["sociable", "общительный", "/ˈsəʊʃəbl/", ""],
+    ["talented", "талантливый", "/ˈtæləntɪd/", ""],
+    ["sensible", "разумный", "/ˈsensəbl/", "не «чувствительный» (это sensitive)"],
+    ["careful — careless", "осторожный — неосторожный", "/ˈkeəfl/ — /ˈkeələs/", ""],
+    ["unkind", "недобрый", "/ʌnˈkaɪnd/", ""],
+    ["unfriendly", "недружелюбный", "/ʌnˈfrendli/", ""],
+    ["self-esteem", "самооценка", "/ˌself ɪˈstiːm/", "без артикля a"],
+    ["high / low self-esteem", "высокая / низкая самооценка", "/haɪ/ /ləʊ/", ""],
+    ["boost your self-esteem", "повысить самооценку", "/buːst/", ""],
+    ["self-confidence", "уверенность в себе", "/ˌself ˈkɒnfɪdəns/", ""]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: черты характера", count: 10, speed: 7, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", count: 8, title: "Работа над ошибками",
+      tip: "Повторите правила «Past Simple или Present Perfect» и «Порядок слов».",
+      rule: [3, 4],
+      items: [
+        { q: "My sister ___ to Paris three times, so she can tell you all about it. (be)", a: ["has been"] },
+        { q: "— Where's Mike? — He ___ to the shop. He'll be back in ten minutes.", o: ["has gone", "has been"], a: 0 },
+        { q: "When ___ your favourite film for the first time? (you / see)", a: ["did you see"] },
+        { q: "— I went to a concert last night. — Cool! ___ the band after the show? (you / meet)", a: ["did you meet"] },
+        { q: "She was nervous because she ___ on stage before. (never / sing)", a: ["had never sung"] },
+        { q: "Соберите вопрос: you / finished / have / the / yet / essay", a: ["have you finished the essay yet"] },
+        { q: "Соберите предложение: never / I / to / have / Paris / been", a: ["I have never been to Paris"] },
+        { q: "I'm interested ___ photography.", o: ["in", "on", "at"], a: 0 },
+        { q: "runway — это…", o: ["подиум", "к тому времени как", "примерочная"], a: 0 }
+      ] },
+
+    { part: "words", type: "vocab", count: 8, title: "Повторяем слова" },
+
+    { part: "practice", type: "match", title: "Прилагательное → существительное", rule: 1,
+      instruction: "Соедините прилагательное с существительным.",
+      pairs: [["kind", "kindness"], ["patient", "patience"], ["generous", "generosity"], ["brave", "bravery"], ["confident", "confidence"], ["curious", "curiosity"], ["honest", "honesty"], ["enthusiastic", "enthusiasm"]] },
+
+    { part: "practice", type: "choice", title: "Kind или kindness?", rule: 0,
+      instruction: "Выберите прилагательное или существительное.",
+      tip: "«Какие качества?» → существительное; «Какой человек?» → прилагательное.",
+      items: [
+        { q: "What do you value most in friends? — ___ and loyalty.", o: ["Honesty", "Honest"], a: 0 },
+        { q: "My best friend is very ___ — she always tells the truth.", o: ["honest", "honesty"], a: 0 },
+        { q: "Teachers need a lot of ___.", o: ["patience", "patient"], a: 0 },
+        { q: "Be ___ — she'll answer soon.", o: ["patient", "patience"], a: 0 },
+        { q: "Her ___ helped me in a difficult situation.", o: ["kindness", "kind"], a: 0 },
+        { q: "He felt ___ before the exam because he had studied a lot.", o: ["confident", "confidence"], a: 0 },
+        { q: "Sport helps teenagers build ___.", o: ["confidence", "confident"], a: 0 },
+        { q: "I admire people who show ___ in difficult times.", o: ["bravery", "brave"], a: 0 },
+        { q: "My friend is so ___ — she always shares everything.", o: ["generous", "generosity"], a: 0 },
+        { q: "In my opinion, the most important quality is ___.", o: ["loyalty", "loyal"], a: 0 }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Образуйте существительное", rule: 1,
+      instruction: "Образуйте от слова в скобках существительное.",
+      tip: "Суффиксы: -ness, -ence, -ity, -y, -ism. Посмотрите «Подсказку».",
+      items: [
+        "In my opinion, {kindness} (KIND) is more important than looks.",
+        "Thank you for your {patience} (PATIENT)!",
+        "Children are full of {curiosity} (CURIOUS) — they ask a hundred questions a day.",
+        "Her {generosity} (GENEROUS) surprised everyone: she gave all her prize money to an animal shelter.",
+        "{Honesty} (HONEST) is the basis of any friendship.",
+        "Fashion designers need a lot of {creativity} (CREATIVE).",
+        "The firefighter got a medal for his {bravery} (BRAVE).",
+        "She talked about her new project with great {enthusiasm} (ENTHUSIASTIC).",
+        "I trust my friend because of her {reliability} (RELIABLE): she never lets me down.",
+        "Good marks can boost your {confidence|self-confidence} (CONFIDENT)."
+      ] },
+
+    { part: "practice", type: "spot", title: "Найдите ошибки: my self-esteem story", rule: [0, 2, 3],
+      instruction: "В тексте 12 ошибок: в качествах (прилагательное или существительное), временах и предлогах. Найдите и исправьте их.",
+      tip: "Проверьте: после her / about / with нужно существительное; last month, two years ago → Past Simple; since then → Present Perfect.",
+      text: "Two years ago my self-esteem [is=>was] really low. I wasn't [confidence=>confident] at all, and I was afraid [from=>of] meeting new people. Then I [have met=>met] Alina, my best friend. Her [kind=>kindness] and [patient=>patience] helped me a lot. She taught me that [confident=>confidence] is not about being perfect. Since then I [became=>have become] much more confident. I'm interested [on=>in] fashion, and last month I [have taken=>took] part in a school fashion show. Before that day I [have never walked=>had never walked] on a runway, but I wasn't scared at all! Now I know that high self-esteem is about [honest=>honesty] with yourself." },
+
+    { part: "speak", type: "speak", max: 120, title: "Говорение: задание 3 ЕГЭ (интервью)",
+      tip: "Представьте, что у вас берут интервью о дружбе и характере. На каждый вопрос 2–3 полных предложения (на экзамене 40 секунд). На «What qualities…?» отвечайте существительными (kindness, patience, honesty), на «What is … like?» — прилагательными (kind, patient, honest). Запишите голосовое и отправьте учителю в Telegram.",
+      items: [
+        "What qualities do you value most in your friends? Why?",
+        "What is your best friend like?",
+        "Which of your own qualities do you like most?",
+        "Why do some young people have low self-esteem?",
+        "What can help teenagers boost their self-esteem?"
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу · Грамматика 19–24", time: 60,
+      title: "Формат экзамена: грамматика (задания 19–24)",
+      instruction: "Преобразуйте слово в скобках так, чтобы оно грамматически соответствовало тексту. На каждый пропуск одна минута. Задания из «Решу ЕГЭ».",
+      tip: "Помните: Past Simple для законченных событий, Past Perfect — что было раньше.",
+      items: [
+        { q: "Mark Twain is one of the most well-known American writers. He was the ___ great literary voice in America.", word: "ONE", a: ["first"] },
+        { q: "Born in 1835 as Samuel Clemens, Twain lived through the Civil War. His various careers ___ riverboat pilot, prospector, and newspaper agent.", word: "INCLUDE", a: ["included"] },
+        { q: "Mark Twain achieved fame by writing humorous fiction, and his work is still enjoyed by ___ and grownups today.", word: "CHILD", a: ["children"] },
+        { q: "He also wrote The Prince and the Pauper where the way people treat the poor and disadvantaged ___.", word: "CRITICIZE", a: ["is criticized", "was criticized", "is criticised", "was criticised"] },
+        { q: "Why did a ten-week-old piglet wander the streets of New York City? New York City animal control officers ___ understand that either.", word: "NOT CAN", a: ["could not", "couldn't"] },
+        { q: "(Piglet in New York) They thought she ___ from a market.", word: "ESCAPE", a: ["had escaped"] },
+        { q: "Our school used to have a ritual day of torture for the less athletic pupils at the school. It ___ Sports Day.", word: "CALL", a: ["was called"] },
+        { q: "For useless athletes like me, these were the worst days of our school lives. However, I eventually developed a strategy that made it a little ___.", word: "GOOD", a: ["better"] }
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу · Словообразование 25–29", time: 60,
+      title: "Формат экзамена: словообразование (задания 25–29)",
+      instruction: "Образуйте от слова в скобках однокоренное слово. На каждый пропуск одна минута. Задания из «Решу ЕГЭ».",
+      tip: "Сначала решите, какая часть речи нужна: существительное, прилагательное или наречие.",
+      items: [
+        { q: "Mikhail Vrubel was born in Omsk to an ordinary family. In his early ___ Vrubel was very weak because of the harsh Siberian climate.", word: "CHILD", a: ["childhood"] },
+        { q: "___, his family moved to warmer regions, where Vrubel quickly got better.", word: "FORTUNATE", a: ["fortunately"] },
+        { q: "Mikhail Vrubel showed his ___ talent at the age of 10.", word: "ARTIST", a: ["artistic"] },
+        { q: "That is why his father hired a private ___ so that he could learn the advanced painting techniques.", word: "TEACH", a: ["teacher"] },
+        { q: "(The Dust Bowl) With no rain, little soil, and ___ air, farmers started losing their crops and money.", word: "DUST", a: ["dusty"] },
+        { q: "This is why they felt absolutely ___. To escape the dust storms, many of them moved to farms in California.", word: "HELP", a: ["helpless"] },
+        { q: "It was obvious that the federal ___ had to step in and assist the millions of people.", word: "GOVERN", a: ["government"] },
+        { q: "(New Tourism in France) To most people perhaps, the ___ of France lies in her art and culture.", word: "GREAT", a: ["greatness"] }
+      ] },
+
+    { part: "final", type: "feed", title: "Финал: блог Дарьи",
+      account: "@daria.aesthetic", followers: 1500,
+      posts: [
+        { avatar: "🎀", pic: "🎬", bg: "linear-gradient(135deg,#fdf2f4,#f6d5dc)",
+          caption: "Movie night again 💗 The main character's ___ is my favourite thing about her — she's never afraid.", o: ["bravery", "brave"], a: 0,
+          fb: "@grammar_police: после her нужно существительное: bravery (смелость)." },
+        { avatar: "🎀", pic: "👗", bg: "linear-gradient(135deg,#f6d5dc,#e58fa8)",
+          caption: "My first fashion show was last spring. I ___ so nervous!", o: ["was", "have been"], a: 0,
+          fb: "@grammar_police: last spring — законченное время → Past Simple." },
+        { avatar: "🎀", pic: "🌸", bg: "linear-gradient(135deg,#fdf2f4,#fbe3ea)",
+          caption: "Shoutout to my bestie — thank you for your ___ when I'm late again 😅", o: ["patience", "patient"], a: 0,
+          fb: "@grammar_police: your + существительное: patience." },
+        { avatar: "🎀", pic: "✨", bg: "linear-gradient(135deg,#fbe3ea,#f6d5dc)",
+          caption: "Low self-esteem? Remember: ___ starts with being kind to yourself.", o: ["confidence", "confident"], a: 0,
+          fb: "@grammar_police: подлежащее — существительное: confidence." },
+        { avatar: "🎀", pic: "🪞", bg: "linear-gradient(135deg,#fdf2f4,#e58fa8)",
+          caption: "___ you ever tried a 'no-mirror day'? Best thing for self-esteem!", o: ["Have", "Did"], a: 0,
+          fb: "@grammar_police: ever + опыт → Present Perfect: Have you ever tried…?" },
+        { avatar: "🎀", pic: "💌", bg: "linear-gradient(135deg,#f6d5dc,#fdf2f4)",
+          caption: "I'm so interested ___ vintage clothes lately 🧺", o: ["in", "on"], a: 0,
+          fb: "@grammar_police: interested in — только in." },
+        { avatar: "🎀", pic: "💗", bg: "linear-gradient(135deg,#fbe3ea,#e58fa8)",
+          caption: "What do I value in people? ___ and kindness. Always.", o: ["Honesty", "Honest"], a: 0,
+          fb: "@grammar_police: what do you value → существительные: honesty and kindness." }
+      ] }
+  ]
+});
+</script>
+</body></html>
