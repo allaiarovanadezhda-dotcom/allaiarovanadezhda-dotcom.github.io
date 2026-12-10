@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1"><title>Survive</title></head>
+<body>
+<script src="survive-engine-v1.js"></script>
+<script>
+SURVIVE({
+  student: "Maksim", gender: "m", theme: "gamer",
+  title: "Survive", subtitle: "till New Year 🎄",
+  goal: "дожить до Нового года",
+  heroLabel: "me, trying to survive the holidays",
+  task: "Describe what happened:",
+  stats: [
+    { id:"money",   name:"Money",    icon:"💵", start:6, note:"карманные деньги" },
+    { id:"robux",   name:"Robux",    icon:"💰", start:5 },
+    { id:"energy",  name:"Energy",   icon:"⚡", start:7 },
+    { id:"friends", name:"Friends",  icon:"👥", start:5 },
+    { id:"thomas",  name:"Thomas",   icon:"🐱", start:5, note:"настроение кота" },
+    { id:"problems",name:"Problems", icon:"⚠️", start:3, bad:true }
+  ],
+  wrongPenalty: { problems:1 },
+  days: ["Dec 29","Dec 30","Dec 31"],
+  scenes: [
+    { day:0, time:"December 29 · morning", emoji:"🍊",
+      text:"Mum says: «Buy tangerines for the New Year feast!» But your favourite Roblox skin is on sale…",
+      choices:[
+        { t:"Buy tangerines 🍊", fx:{money:-2, problems:-1},
+          result:"Mum is happy! But the shop was full of people.",
+          task:{ text:"I {have just bought} tangerines. I {went} to the shop at 9 am.",
+                 bank:["have just bought","have just buyed","went","have went"],
+                 explain:"just → Present Perfect: have + V3 (buy – bought – bought). at 9 am → Past Simple: went." } },
+        { t:"Buy the skin 😎", fx:{money:-3, robux:2, friends:1, problems:2},
+          result:"Cool skin! But no tangerines… Mum is not happy.",
+          task:{ text:"I {bought} a new skin an hour ago. Mum {has never been} so angry!",
+                 bank:["bought","have bought","has never been","has never was"],
+                 explain:"an hour ago → Past Simple: bought. never → Present Perfect: has + V3 (be – was – been)." } }
+      ] },
+    { day:0, time:"December 29 · evening", emoji:"🎄🐱",
+      text:"CRASH! Thomas the cat has knocked down the Christmas tree!",
+      choices:[
+        { t:"Decorate it again 🎄", fx:{energy:-2, thomas:1, problems:-1},
+          result:"The tree looks great again. Thomas is purring.",
+          task:{ text:"We {have already put} the tree back. Thomas {broke} two decorations ten minutes ago.",
+                 bank:["have already put","already have put","broke","has broken"],
+                 explain:"already стоит между have и V3. ten minutes ago → Past Simple: broke." } },
+        { t:"Buy new decorations 🛒", fx:{money:-3, thomas:-1, problems:1},
+          result:"New shiny balls! But Thomas wants to play with them too…",
+          task:{ text:"I {haven't hung} the new balls {yet}.",
+                 bank:["haven't hung","didn't hung","yet","already"],
+                 explain:"Отрицание + yet (ещё не) → haven't + V3 (hang – hung – hung). yet стоит в конце." } }
+      ] },
+    { day:1, time:"December 30 · morning", emoji:"🏀",
+      text:"Your basketball coach writes: «Extra training today! We play a friendly match.»",
+      choices:[
+        { t:"Go to training 🏀", fx:{energy:-2, friends:2},
+          result:"Your team won! Everyone is shouting your name.",
+          task:{ text:"Our team {has just won} the match! I {scored} 10 points in the second half.",
+                 bank:["has just won","has just winned","scored","have scored"],
+                 explain:"just → has + V3 (win – won – won). in the second half (уже закончился) → Past Simple." } },
+        { t:"Help Grandpa for money 🧰", fx:{money:3, energy:-1, friends:-1},
+          result:"You helped Grandpa clean the garage. He gave you some pocket money!",
+          task:{ text:"{Have} you ever {earned} money? — Yes! Grandpa {gave} me 500 roubles this morning.",
+                 bank:["Have","Did","earned","earn","gave","has given"],
+                 explain:"ever → Have you ever + V3? this morning (утро уже прошло) → Past Simple: gave." } }
+      ] },
+    { day:1, time:"December 30 · evening", emoji:"🍽️",
+      text:"Your sister Diana asks: «Help me set the table for the party, please!»",
+      choices:[
+        { t:"Help Diana 🍽️", fx:{energy:-1, problems:-2, friends:1},
+          result:"The table looks amazing. Diana says thank you!",
+          task:{ text:"I {have never set} the table so fast! Diana {said} «Thank you!»",
+                 bank:["have never set","never have set","said","has said"],
+                 explain:"never стоит между have и V3. Diana уже сказала (момент в прошлом) → said." } },
+        { t:"Play Roblox 🎮", fx:{robux:2, energy:1, problems:2},
+          result:"You finished a hard level, but Diana did everything alone. She is angry!",
+          task:{ text:"I {have already finished} this level three times. I {played} it first in 2024.",
+                 bank:["have already finished","already have finished","played","have played"],
+                 explain:"already → have + V3. in 2024 → Past Simple: played." } }
+      ] },
+    { day:2, time:"December 31 · afternoon", emoji:"🎁",
+      text:"Oh no! You haven't bought a present for Mum yet!",
+      choices:[
+        { t:"Buy flowers 💐", fx:{money:-2, problems:-2},
+          result:"Beautiful flowers! Mum will love them.",
+          task:{ text:"I {have just bought} flowers for Mum. Last year I {gave} her a cake.",
+                 bank:["have just bought","just have bought","gave","have given"],
+                 explain:"just → have + V3. Last year → Past Simple: gave (give – gave – given)." } },
+        { t:"Make a card yourself ✂️", fx:{energy:-2, thomas:1, problems:-1},
+          result:"A cool homemade card! Thomas helped… a little.",
+          task:{ text:"I {have made} a card myself! I {drew} a cat on it two hours ago.",
+                 bank:["have made","have maked","drew","have drawn"],
+                 explain:"Результат сейчас → have + V3 (make – made – made). two hours ago → Past Simple: drew." } }
+      ] },
+    { day:2, time:"December 31 · 11:55 pm", emoji:"🎆",
+      text:"Five minutes to midnight! What will you do?",
+      choices:[
+        { t:"Make a wish ✨", fx:{problems:-2, thomas:1},
+          result:"You wrote your wish on paper. Thomas is sitting next to you.",
+          task:{ text:"I {have just made} a wish! Last year my wish {came} true.",
+                 bank:["have just made","have just maked","came","has come"],
+                 explain:"just → have + V3 (make – made – made). Last year → Past Simple: came." } },
+        { t:"Film the fireworks 📱", fx:{friends:2, energy:-1},
+          result:"Your video got 100 likes!",
+          task:{ text:"{Have} you ever {seen} such fireworks? I {filmed} them at midnight!",
+                 bank:["Have","Did","seen","saw","filmed","have filmed"],
+                 explain:"ever → Have you ever + V3 (see – saw – seen)? at midnight → Past Simple: filmed." } }
+      ] }
+  ],
+  gameOver: {
+    money:   "You have no money left. Your wallet is empty! 💸",
+    robux:   "You have zero Robux. Your avatar is wearing a paper bag. 🛍️",
+    energy:  "Zero energy. You fell asleep before midnight… 😴",
+    friends: "All your friends have left the server. 👋",
+    thomas:  "Thomas has run away to the neighbours! 🐱💨",
+    problems:"Too many problems! Mum has taken your phone. 📵"
+  },
+  win: "Happy New Year, Maksim! 🎆 You survived till 2027!",
+  hints: [
+    "<b>Present Perfect</b> = have/has + V3 — время <u>не названо</u>: just (только что), already (уже), ever (когда-нибудь), never (никогда), yet (ещё не / уже?).",
+    "<b>Past Simple</b> = V2 / did — время <u>названо</u>: yesterday, ago, last year, in 2024, at 9 am, this morning…",
+    "just / already / ever / never — <b>между have и V3</b>. yet — <b>в конце</b>.",
+    "3-я форма: go – gone, see – seen, buy – bought, win – won, make – made, put – put, be – been, set – set, give – given, hang – hung, draw – drawn."
+  ]
+});
+</script>
+</body></html>
