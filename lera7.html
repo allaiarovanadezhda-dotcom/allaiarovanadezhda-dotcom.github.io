@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Лера", gender: "f",
+  theme: "pink",
+  teacher: "",
+  teacherSign: "Happy New Year! ❄️",
+  title: "HW 2B ❄️ Winter review · Clothes · the + adjective · Adjective order · Air travel",
+  intro: "Привет, Лера! ❄️🎄 Перед Новым годом у всех загруз, поэтому ДЗ **короткое**: повторяем 2B (одежда, *the + adjective*, порядок прилагательных), разбираем прошлые ошибки и заглядываем в следующую тему — **Air travel** ✈️. Ошибки — это нормально, *you've got this!* ✨",
+  celebrate: {
+    text: "Happy New Year, Lera! Everything is snow-perfect! ❄️✨",
+    emoji: "🎄",
+    rain: ["❄️", "✨", "🎆", "🎄", "⛄", "🎁"],
+    btn: "Ура! ❄️",
+    fx: "both"
+  },
+
+  rules: [
+    {
+      title: "the + adjective = группа людей",
+      text: "**the + прилагательное** обозначает всех людей с этим признаком: *the rich, the poor, the young, the elderly, the homeless, the disabled, the unemployed*. Глагол — во множественном числе, у прилагательного нет -s. То же с национальностями на -sh, -ch, -ese, -ss: *the British, the French, the Japanese, the Swiss*. Про **одного** человека так нельзя — нужен существительное: *a rich man, a young Swiss woman, a kind Japanese man*.",
+      examples: ["The young usually love winter holidays.", "This charity helps the homeless in cold weather.", "I sat next to a friendly French girl on the train."],
+      mistake: "the riches ❌ → the rich ✅ · She is the young Swiss ❌ → She is a young Swiss woman ✅"
+    },
+    {
+      title: "Порядок прилагательных",
+      text: "Мнение → размер → возраст → форма → **цвет** → **происхождение** → **материал** → назначение → СУЩЕСТВИТЕЛЬНОЕ. Обычно ставим 2–3 прилагательных, не больше.",
+      examples: ["a gorgeous long red dress", "a lovely old Scottish wool scarf", "a huge brown leather travel bag"],
+      mistake: "a black old dog ❌ → an old black dog ✅ (возраст раньше цвета) · a straw French hat ❌ → a French straw hat ✅ (происхождение раньше материала)"
+    },
+    {
+      title: "fit · suit · go with · match",
+      text: "**fit** — подходит по размеру. **suit** — идёт человеку (цвет, стиль). **go with / match** — сочетается с другой вещью. После *match* предлог **with** не нужен!",
+      examples: ["These boots don't fit me — they're too big.", "Red really suits you!", "This bag goes with my coat. = This bag matches my coat."],
+      mistake: "This dress is too tight — it doesn't suit me ❌ → it doesn't fit me ✅ · match with it ❌ → match it / go with it ✅"
+    }
+  ],
+
+  words: [
+    ["arrivals", "зона прилёта", "/əˈraɪvəlz/", ""],
+    ["departures", "зона вылета", "/dɪˈpɑːtʃəz/", ""],
+    ["check-in desk", "стойка регистрации", "/ˈtʃek ɪn desk/", ""],
+    ["security", "досмотр", "/sɪˈkjʊərəti/", ""],
+    ["gate", "выход на посадку", "/ɡeɪt/", ""],
+    ["boarding pass", "посадочный талон", "/ˈbɔːdɪŋ pɑːs/", ""],
+    ["baggage reclaim", "выдача багажа", "/ˈbæɡɪdʒ rɪˈkleɪm/", ""],
+    ["hand luggage", "ручная кладь", "/ˈhænd ˌlʌɡɪdʒ/", ""],
+    ["aisle seat", "место у прохода", "/ˈaɪl siːt/", "s не читается"],
+    ["window seat", "место у окна", "/ˈwɪndəʊ siːt/", ""],
+    ["take off", "взлетать", "/ˌteɪk ˈɒf/", ""],
+    ["land", "приземляться", "/lænd/", ""],
+    ["delayed", "задержан (рейс)", "/dɪˈleɪd/", ""],
+    ["turbulence", "турбулентность", "/ˈtɜːbjələns/", ""],
+    ["jet lag", "смена часовых поясов, джетлаг", "/ˈdʒet læɡ/", ""],
+    ["flight attendant", "бортпроводник", "/ˈflaɪt əˌtendənt/", ""]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    {
+      part: "warmup", type: "memory", title: "❄️ Мемори: вспомни слова 2B",
+      count: 6, time: 120,
+      pairs: [
+        ["loose", "свободный"], ["tight", "обтягивающий"], ["velvet", "бархат"],
+        ["sleeveless", "без рукавов"], ["glamorous", "эффектный"], ["impulsive", "импульсивный"],
+        ["scruffy", "неопрятный"], ["fur", "мех"]
+      ]
+    },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    {
+      part: "review", type: "mistakes", count: 4, title: "🎁 Работа над ошибками",
+      items: [
+        { q: "I ___ this velvet jacket since I was fourteen — and it still fits! (have)", a: ["have had", "'ve had"] },
+        { q: "By New Year's Eve I ___ all my presents. (wrap)", a: ["will have wrapped", "'ll have wrapped"] },
+        { q: "These boots are too small — they don't ___ me at all.", o: ["fit", "suit", "match"], a: 0 },
+        { q: "Does this silver scarf ___ my grey coat?", o: ["go with", "match with", "suit with"], a: 0 },
+        { q: "Every winter our school collects warm clothes for ___. (POOR)", a: ["the poor"] },
+        { q: "My cat ran around ___ all evening and never got tired. (ENERGY)", a: ["energetically"] },
+        { q: "We ___ for a taxi for an hour when it finally arrived. (wait)", a: ["had been waiting", "'d been waiting"] }
+      ]
+    },
+
+    // 3. ПОВТОРЯЕМ СЛОВА
+    { part: "words", type: "vocab", count: 6, title: "⛄ Повторяем слова" },
+
+    // 4. ОТРАБОТКА
+    {
+      part: "practice", type: "gaps", rule: 0,
+      title: "the + adjective: зимний благотворительный концерт 🎄",
+      instruction: "Впиши **the + прилагательное** или нужное словосочетание (слово в скобках).",
+      items: [
+        "Our New Year concert raises money for {the homeless} (homeless).",
+        "The theatre always keeps special seats for {the disabled} (disabled).",
+        "{The elderly} (elderly) in our town get free tickets to the show.",
+        "{The British} (British) usually open their presents on 25th December.",
+        "After the show I talked to a {young Swiss woman|young Swiss girl} (young / Swiss) who does aerial hoop too!"
+      ],
+      tip: "the + adjective — про всю группу людей; про одного человека — a + adjective + noun"
+    },
+    {
+      part: "practice", type: "order", rule: 1,
+      title: "Собери образ для новогодней вечеринки 👗",
+      instruction: "Собери предложение — следи за порядком прилагательных.",
+      items: [
+        "Lera bought a pretty short silver dress for the party.",
+        "My gran gave me a lovely old Scottish wool scarf.",
+        "He was wearing an elegant black Italian leather jacket.",
+        "I packed everything into a huge old brown leather suitcase."
+      ],
+      tip: "мнение → размер → возраст → цвет → происхождение → материал → существительное"
+    },
+    {
+      part: "practice", type: "match",
+      title: "✈️ Новая тема: Air travel (с. 154)",
+      instruction: "Заглянем в следующий урок! Соедини слово и перевод. Все слова есть во вкладке «Слова» с озвучкой.",
+      pairs: [
+        ["boarding pass", "посадочный талон"],
+        ["baggage reclaim", "выдача багажа"],
+        ["hand luggage", "ручная кладь"],
+        ["aisle seat", "место у прохода"],
+        ["gate", "выход на посадку"],
+        ["take off", "взлетать"],
+        ["delayed", "задержан"],
+        ["jet lag", "джетлаг"]
+      ]
+    },
+
+    // 5. ГОВОРЕНИЕ
+    {
+      part: "speak", type: "speak", max: 90,
+      tip: "Используй 2–3 прилагательных перед существительным и хотя бы одно the + adjective.",
+      items: [
+        "What are you going to wear on New Year's Eve? Describe your outfit in detail.",
+        "Have you ever been on a long flight? What do you always take in your hand luggage?"
+      ]
+    },
+
+    // 6. ФОРМАТ ЭКЗАМЕНА
+    {
+      part: "exam", type: "exam", show: "ЕГЭ Шоу ❄️", time: 60,
+      title: "ЕГЭ: грамматика и словообразование",
+      instruction: "Преобразуй слово в скобках так, чтобы оно подходило по смыслу и грамматике. История: Лера летит на Новый год в Казань.",
+      items: [
+        { q: "Lera ___ to Kazan before that winter, so she was really excited.", word: "NOT FLY", a: ["had not flown", "hadn't flown"] },
+        { q: "Unfortunately, the flight was delayed, which was rather ___.", word: "ANNOY", a: ["annoying"] },
+        { q: "Everyone at the New Year party looked so ___ in their best clothes.", word: "ELEGANCE", a: ["elegant"] },
+        { q: "The hotel had a free winter festival for ___ and the old.", word: "YOUNG", a: ["the young"] },
+        { q: "By midnight, the guests ___ for almost three hours!", word: "DANCE", a: ["had been dancing", "'d been dancing"] }
+      ]
+    },
+
+    // 7. ПИШЕМ САМИ
+    {
+      part: "write", type: "write", title: "✍️ Пишем сами",
+      items: [
+        { q: "Write a short post (50–70 words) about your dream New Year outfit OR a winter trip. Use at least two phrases with 2–3 adjectives before a noun (e.g. a lovely long white coat).", min: 50 }
+      ]
+    },
+
+    // 8. ФИНАЛ
+    {
+      part: "final", type: "quest", place: "Airport ✈️",
+      title: "Квест: Лера летит на новогодние каникулы",
+      intro: "31 декабря. Лера летит к подруге Полине в Санкт-Петербург встречать Новый год. Помоги ей пройти аэропорт и не перепутать слова! ❄️",
+      scenes: [
+        {
+          place: "Check-in", scene: "🧳 Стойка регистрации", who: "Check-in agent",
+          say: "Good morning! Are you checking in any bags today?",
+          choices: [
+            { t: "Yes, just this suitcase. This small bag is my hand luggage.", ok: true, reply: "Perfect. Here's your boarding pass. Gate 12." },
+            { t: "Yes, just this suitcase. This small bag is my baggage reclaim.", fb: "💡 baggage reclaim — это место, где получают багаж после полёта. Сумка с собой в салон — hand luggage." }
+          ]
+        },
+        {
+          place: "Security", scene: "🛂 Досмотр", who: "Security officer",
+          say: "There's something metal in your bag. What is it?",
+          choices: [
+            { t: "It's my new gold belt — it goes with my party dress.", ok: true, reply: "Lovely! You can go." },
+            { t: "It's my new gold belt — it matches with my party dress.", fb: "💡 match без предлога: it matches my dress / it goes with my dress." }
+          ]
+        },
+        {
+          place: "Gate", scene: "🪟 На посадке", who: "Flight attendant",
+          say: "Would you like a window seat or an aisle seat?",
+          choices: [
+            { t: "A window seat, please. I love watching the plane take off!", ok: true, reply: "Seat 7A — enjoy the view!" },
+            { t: "A window seat, please. I love watching the plane take up!", fb: "💡 Самолёт взлетает — take off. Take up — начать заниматься чем-то новым." }
+          ]
+        },
+        {
+          place: "Baggage reclaim", scene: "😱 Чемодан пропал!", who: "Airport staff",
+          say: "Don't worry, we'll find it. Can you describe your suitcase?",
+          choices: [
+            { t: "It's a big new pink plastic suitcase with a cat sticker.", ok: true, reply: "Here it is! A cat sticker — easy to find 😺" },
+            { t: "It's a pink big plastic new suitcase with a cat sticker.", fb: "💡 Порядок: размер → возраст → цвет → материал: a big new pink plastic suitcase." }
+          ]
+        },
+        {
+          place: "St Petersburg", scene: "🎄 Встреча с Полиной", who: "Polina",
+          say: "Lera! Your new coat looks amazing! That colour is perfect on you!",
+          choices: [
+            { t: "Thanks! I think pink really suits me.", ok: true, reply: "It does! Now let's go — the fireworks start at midnight! 🎆" },
+            { t: "Thanks! I think pink really fits me.", fb: "💡 Цвет «идёт» человеку — suit. Fit — подходит по размеру." }
+          ]
+        }
+      ],
+      endings: [
+        { max: 0, emoji: "🎆", text: "Perfect trip, Lera! Ни одной ошибки — Happy New Year! ✨" },
+        { max: 2, emoji: "❄️", text: "Great job! Пара ошибок — не страшно, you're almost there!" },
+        { emoji: "⛄", text: "Don't worry — mistakes help you learn! Загляни в «Подсказку» и попробуй ещё раз 💪" }
+      ]
+    }
+  ]
+});
+</script>
+
+<!-- ❄️ Зимнее оформление и мотивирующие фразы (поверх движка, движок не меняется) -->
+<style>
+  .xm-garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:9999;pointer-events:none;
+    display:flex;justify-content:space-around;align-items:flex-start;
+    background:linear-gradient(#2e7d4f,#2e7d4f) 0 6px/100% 2px no-repeat;}
+  .xm-garland i{width:10px;height:14px;border-radius:50% 50% 45% 45%;margin-top:7px;display:block;
+    animation:xmBlink 1.6s infinite ease-in-out;box-shadow:0 0 8px currentColor;background:currentColor}
+  .xm-garland i:nth-child(4n+1){color:#ff4f8b}
+  .xm-garland i:nth-child(4n+2){color:#ffd54f;animation-delay:.4s}
+  .xm-garland i:nth-child(4n+3){color:#6fd3ff;animation-delay:.8s}
+  .xm-garland i:nth-child(4n+4){color:#c58bff;animation-delay:1.2s}
+  @keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}
+  body{padding-top:24px}
+  .xm-snow{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+  .xm-snow span{position:absolute;top:-30px;color:#fff;text-shadow:0 0 4px #b9d9ff;opacity:.85;
+    animation:xmFall linear infinite}
+  @keyframes xmFall{to{transform:translateY(110vh) rotate(360deg)}}
+  .xm-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;z-index:10000;
+    background:linear-gradient(135deg,#ff7eb3,#a67bff);color:#fff;font:600 15px/1.35 system-ui,sans-serif;
+    padding:12px 18px;border-radius:18px;box-shadow:0 8px 24px rgba(160,60,140,.35);
+    max-width:88vw;text-align:center;transition:all .35s ease;pointer-events:none}
+  .xm-toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.xm-snow{display:none}.xm-garland i{animation:none}}
+</style>
+<script>
+(function(){
+  // гирлянда
+  var g = document.createElement("div"); g.className = "xm-garland";
+  var n = Math.max(10, Math.round(window.innerWidth / 34));
+  for (var i = 0; i < n; i++) g.appendChild(document.createElement("i"));
+  document.body.appendChild(g);
+
+  // снежинки
+  var s = document.createElement("div"); s.className = "xm-snow";
+  var flakes = ["❄", "❅", "❆", "✻"];
+  for (var j = 0; j < 16; j++) {
+    var f = document.createElement("span");
+    f.textContent = flakes[j % flakes.length];
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.fontSize = (10 + Math.random() * 12) + "px";
+    f.style.animationDuration = (9 + Math.random() * 10) + "s";
+    f.style.animationDelay = (-Math.random() * 15) + "s";
+    s.appendChild(f);
+  }
+  document.body.appendChild(s);
+
+  // мотивирующие фразы
+  var cheer = [
+    "Don't worry — you've got this! ❄️",
+    "Mistakes mean you're learning! 💪",
+    "Almost there — keep going! ✨",
+    "Every mistake is a step forward 🎄",
+    "No stress, Lera — just fix a little bit ⛄",
+    "Take a breath and try again — you can do it! 🌟",
+    "Even Santa makes mistakes sometimes 🎅"
+  ];
+  var praise = [
+    "Brilliant, Lera! ✨",
+    "Snow-perfect! ❄️",
+    "You're a star! ⭐",
+    "Amazing work! 🎆",
+    "Wow, flawless! 🎄"
+  ];
+  var t = document.createElement("div"); t.className = "xm-toast"; document.body.appendChild(t);
+  var timer;
+  function toast(list){
+    t.textContent = list[Math.floor(Math.random() * list.length)];
+    t.classList.add("show"); clearTimeout(timer);
+    timer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".btn");
+    if (!b || !/Проверить/.test(b.textContent)) return;
+    var card = b.closest(".card"); if (!card) return;
+    setTimeout(function(){
+      var bad = card.querySelectorAll(".gw.bad, li.bad, .wrong, .bad").length;
+      if (bad > 0) toast(cheer);
+      else if (card.querySelector(".msg.ok")) toast(praise);
+    }, 300);
+  }, true);
+})();
+</script>
+</body></html>

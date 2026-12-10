@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+ student: "Дарья", nameEn: "Daria", gender: "f",
+ theme: "pink",
+ teacher: "",
+ title: "Winter HW ❄️ Grammar & Word Formation",
+ intro: "Дарья, это зимнее ДЗ ❄️ Главное в нём — **грамматика и словообразование ЕГЭ** (задания 19–29): в прошлый раз здесь было больше всего ошибок. Ещё будут все виды *conditionals*, Present Perfect и прошедшие времена, слова про новогодние традиции и ошибки из вашего эссе. Если застряли — открывайте «Подсказку» 🎄",
+ celebrate: { text: "Вы справились! Снежный салют для вас ❄️", emoji: "❄️", rain: ["❄️","❅","❆","✨","🤍"], btn: "Ура! ✨", fx: "confetti" },
+
+ rules: [
+  { title: "19–24 или 25–29: в чём разница",
+    text: "**Задания 19–24 (грамматика):** часть речи НЕ меняется — меняется только форма слова: множественное число (child → children), время и залог глагола (criticize → is criticized), степень сравнения (good → better), местоимение (I → me/my), числительное (one → first).\n**Задания 25–29 (словообразование):** слово превращается в ДРУГУЮ часть речи с помощью суффикса или приставки (great → greatness, possible → impossible).\nСначала посмотрите, какое слово нужно в пропуске: глагол? существительное? прилагательное?",
+    examples: ["19–24: Children love it. (CHILD → children)", "19–24: The film was criticized. (CRITICIZE → was criticized)", "19–24: It got better. (GOOD → better)", "25–29: the greatness of France (GREAT → greatness)"],
+    mistake: "❌ childhood вместо children, goodness вместо better — в 19–24 новое слово не создаём!" },
+  { title: "Conditionals: 0, 1, 2, 3 и смешанные",
+    text: "**Zero** — всегда правда: If + Present, Present.\n**First** — реально в будущем: If + Present, will + V.\n**Second** — нереально сейчас: If + Past, would + V (If I were…).\n**Third** — нереально в прошлом, уже не изменить: If + had V3, would have V3.\n**Mixed** — прошлое влияет на сейчас: If + had V3, would + V (now).\nПосле if НИКОГДА не ставим will / would.",
+    examples: ["0: If you heat ice, it melts.", "1: If it snows, we will go skating.", "2: If I had more time, I would make a garland.", "3: If we had left earlier, we wouldn't have missed the countdown.", "Mixed: If I had gone to bed earlier, I wouldn't be tired now."],
+    mistake: "❌ If it will snow… → ✅ If it snows…" },
+  { title: "Present Perfect или Past Simple",
+    text: "**Present Perfect** (have/has + V3): важен результат сейчас, время не названо. Слова-маркеры: just, already, yet, ever, never, since, for, this year.\n**Past Simple** (V2): конкретное время или событие в прошлом: yesterday, last year, in 2020, ago, when…\nЕсли вопрос про то, что уже произошло в конкретной поездке или в конкретный день — Past Simple.",
+    examples: ["I have already bought all the gifts.", "I bought them last week.", "— I went to Paris. — Did you see the Eiffel Tower?"],
+    mistake: "❌ I have seen it yesterday → ✅ I saw it yesterday" },
+  { title: "Past Continuous и Past Simple",
+    text: "**Past Continuous** (was/were + V-ing): длительное действие в процессе в момент прошлого.\n**Past Simple**: короткое действие, которое его прервало, или цепочка действий.\nwhile + Past Continuous, when + Past Simple.",
+    examples: ["While Mum was cooking, Dad was hanging the garland.", "I was choosing my outfit when the doorbell rang."],
+    mistake: "❌ When the doorbell rang, I choosed… → ✅ I was choosing" },
+  { title: "Past Perfect (и косвенная речь)",
+    text: "**Past Perfect** (had + V3) — «предпрошедшее»: действие случилось РАНЬШЕ другого действия в прошлом. Маркеры: by the time, before, after, already.\nВ косвенной речи после said / thought / told прошлое сдвигается назад: escaped → had escaped.\nПрошедшее от can — **could**: can not → could not.",
+    examples: ["By the time we arrived, the film had started.", "They thought she had escaped from a market.", "Yesterday I couldn't find my keys."],
+    mistake: "❌ They thought she is escaped → ✅ had escaped; ❌ are not could → ✅ could not" },
+  { title: "Словообразование: суффиксы и приставки",
+    text: "**Существительные:** -ness (kind → kindness), -ity (popular → popularity), -osity (curious → curiosity: буква u исчезает!), -ability (reliable → reliability), -ion/-tion (celebrate → celebration), -ment (move → movement), -ance (appear → appearance), -ship (friend → friendship), -ism (enthusiastic → enthusiasm).\n**Люди:** -er/-or (create → creator), -ist (science → scientist).\n**Прилагательные:** -ful, -less, -ous, -al, -ive, -able, -y.\n**Наречия:** -ly (serious → seriously).\n**Отрицание:** un-, im-, in-, dis- (possible → impossible, comfortable → uncomfortable).",
+    examples: ["generous → generosity", "reliable → reliability", "enthusiastic → enthusiasm", "great → greatness"],
+    mistake: "❌ curiousity, generousity → ✅ curiosity, generosity" },
+  { title: "Ошибки из эссе (задание 38)",
+    text: "Вопрос с Present Simple — нужен вспомогательный **do/does**: What do people use…?\nПосле one of — множественное число: one of the problems.\nИсчисляемое в единственном числе — с артиклем: without a smartphone.\nКальки: abstraction from reality → **losing touch with reality**; in live → **in real life / face to face**.\nКто ответил в опросе — **the respondents / those surveyed**.\nРешение проблемы должно быть конкретным: что именно делать?",
+    examples: ["What do people use their smartphones for?", "One of the problems is…", "…to set a daily screen-time limit."],
+    mistake: "❌ communicate with friends in live → ✅ in real life" }
+ ],
+
+ words: [
+  ["to celebrate", "праздновать", "/ˈselɪbreɪt/", ""],
+  ["festive", "праздничный", "/ˈfestɪv/", ""],
+  ["to ring in the New Year", "встречать Новый год", "", ""],
+  ["superstitious", "суеверный", "/ˌsuːpəˈstɪʃəs/", "ударение на STI"],
+  ["to make a wish", "загадать желание", "", "make, не do!"],
+  ["to decorate the tree", "наряжать ёлку", "/ˈdekəreɪt/", ""],
+  ["a family gathering", "семейное застолье", "/ˈɡæðərɪŋ/", ""],
+  ["to raise a toast", "поднять тост", "/təʊst/", ""],
+  ["a ritual", "ритуал", "/ˈrɪtʃuəl/", ""],
+  ["to keep a tradition alive", "сохранять традицию", "", ""],
+  ["to be passed down", "передаваться из поколения в поколение", "", ""],
+  ["customs", "обычаи", "/ˈkʌstəmz/", ""],
+  ["a time-honoured tradition", "давняя традиция", "/ˈɒnəd/", "h не читается"],
+  ["to bring good luck", "приносить удачу", "", ""],
+  ["the chimes", "бой курантов", "/tʃaɪmz/", ""],
+  ["fireworks", "фейерверк", "/ˈfaɪəwɜːks/", ""],
+  ["to exchange gifts", "обмениваться подарками", "/ɪksˈtʃeɪndʒ/", ""],
+  ["a countdown", "обратный отсчёт", "", ""],
+  ["to stay up late", "не ложиться допоздна", "", ""],
+  ["to break with tradition", "отказаться от традиции", "", ""],
+  ["a garland", "гирлянда", "/ˈɡɑːlənd/", ""],
+  ["tinsel", "мишура", "/ˈtɪnsl/", ""],
+  ["a New Year's resolution", "новогоднее обещание себе", "/ˌrezəˈluːʃn/", ""]
+ ],
+
+ tasks: [
+  // 1. РАЗМИНКА
+  { part: "warmup", type: "wordfall", title: "Словопад: новогодние традиции ❄️", count: 10, speed: 7, dir: "en-ru" },
+
+  // 2. РАБОТА НАД ОШИБКАМИ
+  { part: "review", type: "mistakes", count: 6, rule: [0,4,5], items: [
+    { q: "My sister is really interested ___ fashion design.", o: ["in","on","at"], a: 0 },
+    { q: "— I went to the Bolshoi Theatre last week. — Wow! ___ the ballet? (you / like)", a: ["Did you like"] },
+    { q: "By the time we arrived, the film ___ . (already / start)", a: ["had already started"] },
+    { q: "Our neighbours thought their dog ___ from the yard. (ESCAPE)", a: ["had escaped"] },
+    { q: "Yesterday I ___ find my keys anywhere. (NOT CAN)", a: ["could not","couldn't"] },
+    { q: "The show is loved by ___ and grown-ups. (CHILD)", a: ["children"] },
+    { q: "My second attempt was much ___ than the first one. (GOOD)", a: ["better"] },
+    { q: "The new rules ___ by many students last year. (CRITICIZE)", a: ["were criticized","were criticised"] },
+    { q: "Her ___ surprised us: she bought gifts for the whole class. (GENEROUS)", a: ["generosity"] },
+    { q: "Cats are famous for their ___ . (CURIOUS)", a: ["curiosity"] },
+    { q: "He told me about the trip with great ___ . (ENTHUSIASTIC)", a: ["enthusiasm"] },
+    { q: "Everyone values his ___ : he always keeps his promises. (RELIABLE)", a: ["reliability"] },
+    { q: "Tourists admire the ___ of ancient Rome. (GREAT)", a: ["greatness"] },
+    { q: "loyal — это…", o: ["верный, преданный","честный","спокойный"], a: 0 }
+  ]},
+  { part: "review", type: "spot", title: "Ваше эссе: найдите ошибки ✍️", rule: 6,
+    instruction: "Это ваше эссе про смартфоны (задание 38). Найдите и исправьте ошибки.",
+    text: "According to the diagram, answering the question “What [people use=>do people use] their smartphones for?”, 78% of [the surveyed=>the respondents|those surveyed] chose the option “Making phone calls”. Analysing the topic, I have outlined one of the [problem=>problems] that one can face when using a smartphone. It is [abstraction from reality=>losing touch with reality]. A possible way to deal with this problem is to spend more time without [smartphone=>a smartphone] and communicate with friends [in live=>in real life|face to face]. In conclusion, I am convinced that spending more time without [phone=>a phone] is useful for our brain." },
+
+  // 3. ПОВТОРЯЕМ СЛОВА
+  { part: "words", type: "vocab", count: 8 },
+
+  // 4. ОТРАБОТКА
+  { part: "practice", type: "race", skin: "runway", title: "Модный показ: какой conditional? 👗", rule: 1, items: [
+    { q: "If I ___ the lottery, I would travel to Lapland.", o: ["won","win","had won"], a: 0 },
+    { q: "If you ___ the chimes, make a wish!", o: ["hear","heard","will hear"], a: 0 },
+    { q: "If I had known about the party, I ___ .", o: ["would have come","would come","will come"], a: 0 },
+    { q: "If water reaches 0°C, it ___ .", o: ["freezes","would freeze","froze"], a: 0 },
+    { q: "If she ___ up so late yesterday, she wouldn't be sleepy now.", o: ["hadn't stayed","didn't stay","doesn't stay"], a: 0 },
+    { q: "When it ___ dark, we'll light the sparklers.", o: ["gets","will get","got"], a: 0 },
+    { q: "If I ___ you, I'd wear the pink dress.", o: ["were","am","will be"], a: 0 },
+    { q: "We ___ the fireworks unless we stay up late.", o: ["won't see","don't see","wouldn't have seen"], a: 0 }
+  ]},
+  { part: "practice", type: "gaps", title: "Conditionals: все виды", rule: 1,
+    instruction: "Поставьте глагол в нужную форму. Сначала решите: это 0, 1, 2, 3 или смешанный тип?",
+    items: [
+     "If you mix red and white paint, you {get} pink. (get)",
+     "If it snows on New Year's Eve, we {will go} sledging. (go)",
+     "I will make a wish if I {hear} the chimes. (hear)",
+     "We won't see the fireworks unless we {stay} up late. (stay)",
+     "If I {had} more money, I would buy presents for all my friends. (have)",
+     "If I were you, I {would wear} the pink dress to the party. (wear)",
+     "If Santa {were|was} real, what would you ask him for? (be)",
+     "If we had left earlier, we {would not have missed} the countdown. (not miss)",
+     "If she {had decorated} the tree earlier, she would have had more time to get ready. (decorate)",
+     "If I {had gone} to bed earlier last night, I wouldn't be so tired now. (go)",
+     "If I were more organised, I {would have bought} the gifts last week. (buy)",
+     "I wish it {were|was} New Year every day! (be)"
+    ], tip: "Повторите таблицу conditionals во вкладке «Подсказка»." },
+  { part: "practice", type: "rewrite", title: "Если бы… (3-й и смешанный тип)", rule: 1,
+    instruction: "Перепишите предложение с if, начиная с подсказки.",
+    items: [
+     { q: "I didn't set an alarm, so I overslept.", hint: "If I had…", a: ["If I had set an alarm, I would not have overslept","If I had set an alarm, I would have not overslept"] },
+     { q: "She didn't check the weather, so she got cold at the fireworks.", hint: "If she had…", a: ["If she had checked the weather, she would not have got cold at the fireworks","If she had checked the weather, she would not have gotten cold at the fireworks"] },
+     { q: "We don't have a big flat, so we can't invite all our relatives.", hint: "If we had…", a: ["If we had a big flat, we could invite all our relatives","If we had a big flat, we would be able to invite all our relatives","If we had a bigger flat, we could invite all our relatives"] },
+     { q: "Daria didn't buy tickets in advance, so now she can't go to the concert.", hint: "If Daria had…", a: ["If Daria had bought tickets in advance, she could go to the concert now","If Daria had bought tickets in advance, she would be able to go to the concert now","If Daria had bought tickets in advance, now she could go to the concert"] }
+    ]},
+  { part: "practice", type: "gaps", title: "New Year's Eve: какое время? 🎄", rule: [2,3,4],
+    instruction: "Present Perfect, Past Simple, Past Continuous или Past Perfect? Поставьте глагол в нужную форму.",
+    items: [
+     "Last year we {celebrated} New Year at my grandma's house. (celebrate)",
+     "When we arrived, she {had already decorated} the tree. (already / decorate)",
+     "While Mum {was cooking}, Dad was hanging the garland. (cook)",
+     "I {was choosing} my outfit when the doorbell rang. (choose)",
+     "At midnight we {raised} a toast and made wishes. (raise)",
+     "“I {have never seen} such beautiful fireworks!” my little cousin said. (never / see)",
+     "By the time the chimes started, my brother {had fallen} asleep. (fall)",
+     "Grandma told us she {had baked} the cake the day before. (bake)",
+     "The lights suddenly went out while we {were watching} a film. (watch)",
+     "My great-grandmother {started} this tradition in 1975. (start)",
+     "We {have kept} this tradition alive for fifty years. (keep)",
+     "This year I {have already bought} all the gifts. (already / buy)",
+     "— {Have you ever made} a wish during the chimes? (you / ever / make)",
+     "— Yes, I {made} one last year, and it came true! (make)"
+    ], tip: "Маркеры: last year, in 1975 → Past Simple; for, since, already, ever → Present Perfect; while → Past Continuous; by the time, before → Past Perfect." },
+  { part: "practice", type: "choice", title: "Ловушка: 19–24 или 25–29? 🪤", rule: 0,
+    instruction: "Выберите правильную форму. Подумайте: нужна просто форма слова (19–24) или новое слово (25–29)?",
+    items: [
+     { q: "The museum is popular with ___ and adults. (CHILD)", o: ["children","childhood","childish"], a: 0 },
+     { q: "I spent my ___ in a small town. (CHILD)", o: ["childhood","children","childs"], a: 0 },
+     { q: "This year's party was ___ than last year's. (GOOD)", o: ["better","goodness","well"], a: 0 },
+     { q: "The film ___ by critics when it came out. (CRITICIZE)", o: ["was criticized","criticism","criticizence"], a: 0 },
+     { q: "The director didn't expect so much ___ . (CRITICIZE)", o: ["criticism","criticized","critic"], a: 0 },
+     { q: "The ___ of the city lies in its history. (GREAT)", o: ["greatness","greatest","best"], a: 0 },
+     { q: "It is one of the ___ cities in Europe. (GREAT)", o: ["greatest","greatness","most great"], a: 0 },
+     { q: "He ___ swim when he was five. (CAN NOT)", o: ["could not","are not could","cannot"], a: 0 },
+     { q: "She said the cat ___ from the flat. (ESCAPE)", o: ["had escaped","is escaped","escaping"], a: 0 },
+     { q: "These are ___ new decorations. (WE)", o: ["our","us","ours"], a: 0 }
+    ]},
+  { part: "practice", type: "gaps", title: "Словообразование: праздничные слова ✨", rule: 5,
+    instruction: "Образуйте от слова в скобках новое слово, чтобы оно подходило по смыслу.",
+    items: [
+     "The {celebration} lasted until three in the morning. (CELEBRATE)",
+     "All the {decorations} on our tree are handmade. (DECORATE)",
+     "My grandma is very {superstitious}: she never sweeps the floor on New Year's Day. (SUPERSTITION)",
+     "The party was a real {success}. (SUCCEED)",
+     "It was a truly {unforgettable} night. (FORGET)",
+     "Thank you for your {kindness}! (KIND)",
+     "The {preparations} for the party took a whole week. (PREPARE)",
+     "Waiting for the chimes, we felt pure {happiness}. (HAPPY)",
+     "This tradition is of great {importance} to our family. (IMPORTANT)",
+     "It's {impossible} to sleep with all these fireworks outside! (POSSIBLE)",
+     "Our {friendship} started at a New Year party. (FRIEND)",
+     "The {enthusiasm} of the children was infectious. (ENTHUSIASTIC)",
+     "She danced {beautifully} at the winter ball. (BEAUTY)",
+     "Children are full of {curiosity} on Christmas morning. (CURIOUS)"
+    ], tip: "Помните: curious → curiosity, generous → generosity (u исчезает); reliable → reliability." },
+
+  // 5. ГОВОРЕНИЕ
+  { part: "speak", type: "speak", max: 120,
+    tip: "Как задание 3 ЕГЭ: на каждый вопрос — 2–3 полных предложения. Используйте слова урока и хотя бы одно предложение с if.",
+    items: [
+     "How do you usually celebrate New Year in your family?",
+     "Which New Year tradition do you love most and why?",
+     "What did you do last New Year's Eve?",
+     "What is the best present you have ever received?",
+     "Where would you celebrate New Year if you could choose any place in the world?",
+     "What makes a tradition worth keeping?"
+    ]},
+
+  // 6. ФОРМАТ ЭКЗАМЕНА — грамматика (Решу ЕГЭ)
+  { part: "exam", type: "exam", show: "ЕГЭ Шоу ❄️ Грамматика 19–24 (часть 1)", time: 60, rule: [0,2,4], items: [
+    { q: "Frank ___ his drink outside on the porch overnight with the stir stick in it.", word: "LEAVE", a: ["left"] },
+    { q: "18 years ___ Frank started his business.", word: "LATE", a: ["later"] },
+    { q: "Just over 1 billion popsicles ___ in the US each year.", word: "EAT", a: ["are eaten"] },
+    { q: "Ben, my ___ brother, asked him: “Why are you making Mommy breakfast?”", word: "YOUNG", a: ["younger"] },
+    { q: "Dad said: “Because today is Mother's Day.” “Oh,” Ben said, “then ___ every other day Father's Day?”", word: "BE", a: ["is"] },
+    { q: "In 1896 a war between Britain and Zanzibar ___ .", word: "BEGIN", a: ["began"] },
+    { q: "The British opened fire and the palace ___ very quickly.", word: "DESTROY", a: ["was destroyed"] },
+    { q: "This “war” was the ___ in history. It lasted a total of 38 minutes!", word: "SHORT", a: ["shortest"] },
+    { q: "In 1927 Bennie's design ___ in a flag-designing contest.", word: "CHOOSE", a: ["was chosen"] },
+    { q: "For a prize Bennie ___ a $1000 scholarship and a watch.", word: "WIN", a: ["won"] },
+    { q: "I ___ you were leaving! I'm so glad I got to see you before you moved!", word: "NOT KNOW", a: ["did not know","didn't know"] },
+    { q: "It ___ dark gradually, and she couldn't see her notebook very well.", word: "GET", a: ["was getting"] },
+    { q: "“Grandma, I wish you ___ newer,” said the little girl.", word: "BE", a: ["were"] }
+  ]},
+  { part: "exam", type: "exam", show: "ЕГЭ Шоу ❄️ Грамматика 19–24 (часть 2)", time: 60, rule: [0,2,4], items: [
+    { q: "Until 1924, when the last emperor of China had to leave the palace, twenty-four emperors ___ here.", word: "RULE", a: ["had ruled","had been ruling"] },
+    { q: "Since then Teotihuacan ___ the Aztecs, the Spanish invasion and many other people and events.", word: "SEE", a: ["has seen"] },
+    { q: "Archeologists are sure that it ___ popular in the future.", word: "REMAIN", a: ["will remain"] },
+    { q: "Chinese people ___ a lot of time and money in the Forbidden City lately.", word: "INVEST", a: ["have invested"] },
+    { q: "It ___ that from 2 to 3 million Chinese people died during its construction.", word: "KNOW", a: ["is known"] },
+    { q: "The Great Wall ___ by several Chinese dynasties in order to protect the Empire.", word: "BUILD", a: ["was built"] },
+    { q: "Since then, the Great Wall of China ___ a symbol of wisdom and bravery.", word: "BECOME", a: ["has become"] },
+    { q: "Protected by UNESCO, the Palace Museum ___ by millions of tourists every year.", word: "VISIT", a: ["is visited"] },
+    { q: "We walked for hours, but they ___ find the right spot for a picnic.", word: "CAN NOT", a: ["could not","couldn't"] },
+    { q: "“Surely we can find a ___ spot than this one,” said Mum.", word: "GOOD", a: ["better"] },
+    { q: "At last the ___ cried: “Look, wild flowers!”", word: "CHILD", a: ["children"] },
+    { q: "In 1905 the ___ in the New Zealand team wore black shorts.", word: "MAN", a: ["men"] },
+    { q: "One morning my dad started ___ breakfast for Mom.", word: "COOK", a: ["cooking","to cook"] }
+  ]},
+
+  // ФОРМАТ ЭКЗАМЕНА — словообразование (Решу ЕГЭ)
+  { part: "exam", type: "exam", show: "ЕГЭ Шоу ❄️ Словообразование 25–29 (часть 1)", time: 60, rule: [0,5], items: [
+    { q: "Cyberspace relationships have become the norm for many people, even the most ___ ones.", word: "CONSERVE", a: ["conservative"] },
+    { q: "The convenience and ___ of the Web is amazing.", word: "EFFECTIVE", a: ["effectiveness"] },
+    { q: "Most Web ___ don't understand that real talk is different.", word: "USE", a: ["users"] },
+    { q: "A tender ___ and eye contact cannot be experienced over the Internet.", word: "EXPRESS", a: ["expression"] },
+    { q: "Without regular practice, talking face to face can become unfamiliar and ___ .", word: "COMFORT", a: ["uncomfortable"] },
+    { q: "Walt Disney, the ___ of Mickey Mouse, is a legend of the 20th century.", word: "CREATE", a: ["creator"] },
+    { q: "Through his work he brought joy, ___ , and a universal means of communication.", word: "HAPPY", a: ["happiness"] },
+    { q: "Walt Disney's worldwide ___ is based upon the ideas his name represents.", word: "POPULAR", a: ["popularity"] },
+    { q: "The cartoon “Toy Story” was very ___ .", word: "SUCCESS", a: ["successful"] },
+    { q: "Leonardo had over 100 ___ that illustrated his theories on flight.", word: "DRAW", a: ["drawings"] },
+    { q: "Another ___ , Faust Vrancic, jumped using a similar design in 1617.", word: "INVENT", a: ["inventor"] },
+    { q: "After the failure, a review was launched into the swimmers' ___ .", word: "TRAIN", a: ["training"] }
+  ]},
+  { part: "exam", type: "exam", show: "ЕГЭ Шоу ❄️ Словообразование 25–29 (часть 2)", time: 60, rule: [0,5], items: [
+    { q: "Nobody can ___ suggest second place for the UK at the next Olympics.", word: "SERIOUS", a: ["seriously"] },
+    { q: "The professor of chemistry was a famous ___ .", word: "SCIENCE", a: ["scientist"] },
+    { q: "He offered a prize to the student who answered ___ .", word: "CORRECT", a: ["correctly"] },
+    { q: "“My ___ with my last boyfriend — that wasn't chemistry,” she joked.", word: "RELATION", a: ["relationship"] },
+    { q: "Zuse's programming language shows an amazing ___ to today's computer languages.", word: "SIMILAR", a: ["similarity"] },
+    { q: "After World War II an important ___ was made: the first computer was made in Germany.", word: "DISCOVER", a: ["discovery"] },
+    { q: "Unfortunately, the role of this man is still ___ to many people.", word: "KNOW", a: ["unknown"] },
+    { q: "The ___ of the first published crossword puzzle took place in 1913.", word: "APPEAR", a: ["appearance"] },
+    { q: "The author of the puzzle was Arthur Wynne, a ___ born in Liverpool.", word: "JOURNAL", a: ["journalist"] },
+    { q: "The new gum was less ___ than regular chewing gum.", word: "STICK", a: ["sticky"] },
+    { q: "Migration is the periodic seasonal ___ of birds.", word: "MOVE", a: ["movement"] },
+    { q: "The least successful explorer was ___ brought back to his camp in a boat.", word: "SAFE", a: ["safely"] }
+  ]},
+
+  // 7. ФИНАЛ
+  { part: "final", type: "feed", title: "Финал: зимний блог Дарьи 🎀", account: "@daria.winter.diary", followers: 1240, posts: [
+    { avatar: "👩🏼", pic: "🎄", bg: "linear-gradient(135deg,#fdf2f4,#f6d5dc)", caption: "Just ___ the tree — three hours of glitter and pink baubles 🎀", o: ["have decorated","decorated yesterday","had decorated"], a: 0, fb: "@grammar_police: just → Present Perfect, результат сейчас ✨" },
+    { avatar: "👩🏼", pic: "🏡", bg: "linear-gradient(135deg,#eef4fb,#fdf2f4)", caption: "Last year we ___ in the New Year at my grandma's ❄️", o: ["rang","have rung","had rung"], a: 0, fb: "@grammar_police: last year → Past Simple (ring – rang – rung)" },
+    { avatar: "👩🏼", pic: "✨", bg: "linear-gradient(135deg,#f6d5dc,#fff7e6)", caption: "If I ___ a little more time, I would make my own garland 🌟", o: ["had","have","would have"], a: 0, fb: "@grammar_police: Second Conditional — If + Past, would + V" },
+    { avatar: "👩🏼", pic: "🎬", bg: "linear-gradient(135deg,#fdf2f4,#e8e0f5)", caption: "Movie night! I ___ the same Christmas film every December since I was six 🍿", o: ["have watched","watched","am watching"], a: 0, fb: "@grammar_police: since → Present Perfect" },
+    { avatar: "👩🏼", pic: "💗", bg: "linear-gradient(135deg,#f6d5dc,#fdf2f4)", caption: "Party outfit: a pink satin dress. Its ___ is in the details 💅 (SIMPLE)", o: ["simplicity","simpleness","simply"], a: 0, fb: "@grammar_police: simple → simplicity (-ity)" },
+    { avatar: "👩🏼", pic: "😭", bg: "linear-gradient(135deg,#eef4fb,#f6d5dc)", caption: "If I hadn't overslept, I ___ the winter market sale…", o: ["wouldn't have missed","wouldn't miss","didn't miss"], a: 0, fb: "@grammar_police: Third Conditional — would have + V3" },
+    { avatar: "👩🏼", pic: "🍰", bg: "linear-gradient(135deg,#fff7e6,#fdf2f4)", caption: "When I came home, Mum ___ already ___ the cake — it smelled amazing!", o: ["had … baked","has … baked","was … baking"], a: 0, fb: "@grammar_police: сначала испекла, потом я пришла → Past Perfect" },
+    { avatar: "👩🏼", pic: "📵", bg: "linear-gradient(135deg,#fdf2f4,#eef4fb)", caption: "My New Year's resolution: more ___ , less scrolling 🤍 (CREATIVE)", o: ["creativity","creative","creatively"], a: 0, fb: "@grammar_police: после more нужно существительное → creativity" }
+  ]}
+ ]
+});
+</script>
+
+<!-- Зимнее оформление: гирлянда и снег (только украшение, клики не перехватывает) -->
+<style>
+.xmas-garland{position:fixed;top:0;left:0;right:0;height:26px;pointer-events:none;z-index:9998;display:flex;justify-content:space-around;align-items:flex-start;
+ background:radial-gradient(ellipse at 50% -8px,transparent 14px,rgba(150,120,130,.35) 15px,transparent 16px) 0 0/44px 26px repeat-x;}
+.xmas-garland i{display:block;width:9px;height:13px;margin-top:9px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:xmasBlink 2.4s infinite ease-in-out;}
+.xmas-garland i:nth-child(4n+1){background:#e58fa8;box-shadow:0 0 8px #e58fa8;}
+.xmas-garland i:nth-child(4n+2){background:#f3d27a;box-shadow:0 0 8px #f3d27a;animation-delay:.6s;}
+.xmas-garland i:nth-child(4n+3){background:#bfe3f5;box-shadow:0 0 8px #bfe3f5;animation-delay:1.2s;}
+.xmas-garland i:nth-child(4n){background:#ffffff;box-shadow:0 0 8px #f6d5dc;animation-delay:1.8s;}
+@keyframes xmasBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.xmas-snow{position:fixed;inset:0;pointer-events:none;z-index:9997;overflow:hidden;}
+.xmas-snow span{position:absolute;top:-30px;color:#e9b6c4;opacity:.55;animation:xmasFall linear infinite;}
+@keyframes xmasFall{to{transform:translateY(110vh) rotate(180deg)}}
+@media (prefers-reduced-motion:reduce){.xmas-snow{display:none}.xmas-garland i{animation:none}}
+</style>
+<script>
+(function(){
+ function decorate(){
+  if(document.querySelector('.xmas-garland'))return;
+  var root=document.documentElement;
+  var g=document.createElement('div');g.className='xmas-garland';
+  var n=Math.max(8,Math.round(window.innerWidth/44));
+  for(var i=0;i<n;i++)g.appendChild(document.createElement('i'));
+  root.appendChild(g);
+  var s=document.createElement('div');s.className='xmas-snow';
+  var flakes=['❄','❅','❆'];
+  for(var j=0;j<16;j++){
+   var f=document.createElement('span');
+   f.textContent=flakes[j%3];
+   f.style.left=(Math.random()*100)+'%';
+   f.style.fontSize=(10+Math.random()*10)+'px';
+   f.style.animationDuration=(9+Math.random()*9)+'s';
+   f.style.animationDelay=(-Math.random()*15)+'s';
+   s.appendChild(f);
+  }
+  root.appendChild(s);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(decorate,300)});
+ else setTimeout(decorate,300);
+})();
+</script>
+</body></html>
