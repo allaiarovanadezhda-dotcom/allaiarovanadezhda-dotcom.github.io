@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Арина", nameEn: "Arina", gender: "f",
+  theme: "pinkblue",
+  teacher: "",
+  title: "Passive · Word formation · ЕГЭ задание 38",
+  intro: "Привет, Арина! 🏃‍♀️ В этом ДЗ добиваем ошибки прошлого раза: **Passive** и **словообразование** — в формате ЕГЭ Шоу на скорость. А потом главное: **задание 38**. Выбираешь одно из четырёх заданий и пишешь эссе по плану. Образец, который мы разобрали на уроке, — внутри задания.",
+  celebrate: { text: "Финиш! Золото твоё, Арина! 🥇", emoji: "🏃‍♀️", rain: ["🥇","🏅","💗","💙","🐱"], btn: "Ещё круг!", fx: "both" },
+  teacherSign: "Твой тренер по английскому 💗",
+
+  rules: [
+    { title: "Passive Voice — формы",
+      text: "**be** в нужном времени + **3-я форма глагола (V3)**.\n**Present Simple:** am/is/are + V3 — *The Games* ***are watched*** *by billions.*\n**Present Continuous:** am/is/are **being** + V3 — *The track* ***is being repaired.***\n**Past Simple:** was/were + V3 — *The medals* ***were given*** *yesterday.*\n**Past Continuous:** was/were **being** + V3 — процесс в момент в прошлом.\n**Past Perfect:** **had been** + V3 — сделано ДО другого момента в прошлом (*By the time…, before…, when we arrived…*).\n**Present Perfect:** has/have **been** + V3 — *The film* ***has been seen*** *by millions.*\n**Future:** will **be** + V3 — *The results* ***will be announced*** *tomorrow.*",
+      examples: ["Every year tonnes of plastic are thrown into the ocean.", "By the time the scientists arrived, the bay had been polluted.", "The door hadn't been locked — it was simply open."],
+      mistake: "❌ are throwed → ✅ are **thrown** (throw – threw – **thrown**). ❌ was being polluted (процесс) там, где нужно «уже было загрязнено к моменту» → ✅ **had been polluted**." },
+    { title: "Словообразование — суффиксы",
+      text: "**Прилагательные:** -ful (полный чего-то): meaning → **meaningful**, use → **useful**; -less (без): end → **endless**, hope → **hopeless**; -able: value → **valuable**; -al: essence → **essential**, office → **official**.\n**Существительные:** -ance/-ence: appear → **appearance**, perform → **performance**, differ → **difference**; -tion: inform → **information**; -ment: develop → **development**.\n**Наречия:** прилагательное + -ly: official → **officially**, success → successful → **successfully**.\n**Приставки «не»:** un-, dis-, in-: expected → **unexpected**, appear → **disappear**.",
+      examples: ["The work seemed endless.", "He realised how meaningful his work was.", "His regular appearance at the shelter was noticed.", "It was the most valuable experience of his life."],
+      mistake: "❌ valuement → ✅ **valuable** (после *the most … experience* нужно прилагательное). ❌ ending → ✅ **endless**. Сначала спроси себя: какая часть речи нужна в пропуске?" },
+    { title: "Задание 38 — план эссе (200–250 слов)",
+      text: "**1. Вступление:** I am doing a project on… I have found… In this essay I will analyse the data and express my opinion…\n**2. Факты (2–3):** According to the table/chart, … (29%), followed by … By contrast, the least popular…\n**3. Сравнение + комментарий:** It is worth mentioning that … is higher/lower than … (22% and 18% respectively). I think it is because…\n**4. Проблема и решение:** Analysing the topic, I have outlined one problem… The best way of solving this problem is to…\n**5. Вывод + своё мнение:** In conclusion, I believe that … because…\nЦифры бери **точно** из таблицы, не меньше 200 слов, каждый пункт плана — отдельный абзац.",
+      examples: ["According to the table, 33% of teenagers use Instagram, followed by Snapchat (32%).", "By contrast, only 3% of the respondents use Twitter."],
+      mistake: "Не пересказывай ВСЕ цифры — выбери 2–3 факта и 1–2 сравнения. Не пропускай пункты плана — за каждый снимают баллы." }
+  ],
+
+  words: [
+    ["essential", "необходимый, самый важный", "/ɪˈsenʃl/"],
+    ["survey", "опрос", "/ˈsɜːveɪ/", "ударение на 1-й слог"],
+    ["respondent", "участник опроса", "/rɪˈspɒndənt/"],
+    ["percentage", "процент, доля", "/pəˈsentɪdʒ/"],
+    ["respectively", "соответственно", "/rɪˈspektɪvli/"],
+    ["by contrast", "напротив, в отличие от этого", "/baɪ ˈkɒntrɑːst/"],
+    ["household chores", "домашние дела", "/ˈhaʊshəʊld tʃɔːz/"],
+    ["addicted to", "зависимый от", "/əˈdɪktɪd tə/"],
+    ["keep in touch with", "поддерживать связь с", "/kiːp ɪn tʌtʃ wɪð/"],
+    ["outline", "обозначить, кратко описать", "/ˈaʊtlaɪn/"],
+    ["take after", "быть похожим на родственника", "/teɪk ˈɑːftə/"],
+    ["meaningful", "значимый, полный смысла", "/ˈmiːnɪŋfl/"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "race", skin: "run", title: "Гонка-разминка",
+      instruction: "Беги к финишу: выбирай правильный перевод!",
+      items: [
+        { q: "быть похожим на родственника", o: ["take after", "take to", "take up", "take over"], a: 0 },
+        { q: "опрос", o: ["survey", "service", "surface", "survive"], a: 0 },
+        { q: "соответственно", o: ["respectively", "respectfully", "responsibly", "respectably"], a: 0 },
+        { q: "домашние дела", o: ["household chores", "home works", "house cares", "domestic jobs"], a: 0 },
+        { q: "зависимый от", o: ["addicted to", "addicted on", "depended of", "attached at"], a: 0 },
+        { q: "напротив, в отличие от этого", o: ["by contrast", "in contrary", "on contrast", "by contrary"], a: 0 },
+        { q: "поддерживать связь с", o: ["keep in touch with", "keep on touch to", "stay in contact on", "hold in touch with"], a: 0 },
+        { q: "необходимый, самый важный", o: ["essential", "essay", "eventual", "exceptional"], a: 0 }
+      ] },
+
+    { part: "review", type: "mistakes", count: 6, title: "Работа над ошибками",
+      instruction: "Новые примеры на ошибки прошлого ДЗ. Глагол в скобках поставь в нужную форму.",
+      rule: [0, 1],
+      items: [
+        { q: "Arina ___ her dad — she is tall and fast, just like him.", o: ["takes after", "takes to", "takes up", "takes off"], a: 0 },
+        { q: "Every year the London Marathon ___ by millions of people on TV. (WATCH)", a: ["is watched"] },
+        { q: "The gym was open in the morning because it ___ the night before. (NOT LOCK)", a: ["hadn't been locked", "had not been locked"] },
+        { q: "The results of the race were ___ announced only on Monday. (OFFICIAL)", a: ["officially"] },
+        { q: "Tonnes of food ___ away in supermarkets every day. (THROW)", a: ["are thrown"] },
+        { q: "By 2020 the river ___ so badly that the fish had disappeared. (POLLUTE)", a: ["had been polluted"] },
+        { q: "The queue at the stadium seemed ___ — we waited for two hours. (END)", a: ["endless"] },
+        { q: "It was a short but ___ conversation that changed my life. (MEANING)", a: ["meaningful"] },
+        { q: "Her first ___ at the national championship was in 2024. (APPEAR)", a: ["appearance"] },
+        { q: "Thank you! Your advice is really ___ to me. (VALUE)", a: ["valuable"] }
+      ] },
+
+    { part: "words", type: "vocab", count: 8, title: "Повторяем слова" },
+
+    { part: "practice", type: "rewrite", title: "Active → Passive", rule: 0,
+      instruction: "Перепиши предложение в Passive. Начни с подсказки. «by …» добавляй, только если важно, КТО сделал.",
+      tip: "be в нужном времени + V3. Повтори таблицу форм в «Подсказке».",
+      items: [
+        { q: "People watch the Olympics all over the world.", hint: "The Olympics…", a: ["The Olympics are watched all over the world", "The Olympics are watched by people all over the world"] },
+        { q: "Someone has stolen my running shoes!", hint: "My running shoes…", a: ["My running shoes have been stolen"] },
+        { q: "They were cleaning the track when we arrived.", hint: "The track…", a: ["The track was being cleaned when we arrived"] },
+        { q: "The organisers had cancelled the race before we came.", hint: "The race…", a: ["The race had been cancelled before we came", "The race had been cancelled by the organisers before we came"] },
+        { q: "They will announce the results tomorrow.", hint: "The results…", a: ["The results will be announced tomorrow"] },
+        { q: "My cat broke my new camera.", hint: "My new camera…", a: ["My new camera was broken by my cat"] }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Собери слово", rule: 1,
+      instruction: "Образуй слово с подсказкой в скобках. Сначала реши, какая часть речи нужна!",
+      tip: "-ful / -less / -able / -al — прилагательные; -ance / -ence / -tion — существительные; -ly — наречия.",
+      items: [
+        "Smartphones are {essential} for modern teenagers. (ESSENCE)",
+        "The {difference} between 22% and 18% is 4%. (DIFFER)",
+        "Some teenagers become {addicted} to their phones. (ADDICT)",
+        "Running every morning is very {useful} for your health. (USE)",
+        "The coach was {careless} and forgot the stopwatch at home. (CARE)",
+        "Her {performance} at the championship was amazing. (PERFORM)",
+        "She finished the race {successfully} and got a medal. (SUCCESS)",
+        "The result was {unexpected}: nobody thought she would win. (EXPECT)"
+      ] },
+
+    { part: "speak", type: "speak", max: 120, title: "Говорение",
+      tip: "Говори полными предложениями, используй слова из ДЗ: essential, addicted to, keep in touch with, by contrast.",
+      items: [
+        "Which electronic device is the most essential for you and why? (Phone? Camera for your videos? Running watch?)",
+        "Do you think teenagers are addicted to their smartphones? What is the best way of solving this problem?",
+        "Which social network do you use most and why?"
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу · Грамматика", time: 40, title: "ЕГЭ Шоу: грамматика", rule: 0,
+      instruction: "Формат заданий 19–24. Поставь слово в нужную форму. 40 секунд на вопрос — чем быстрее, тем больше очков!",
+      items: [
+        { q: "Every day thousands of photos ___ to social networks.", word: "UPLOAD", a: ["are uploaded"] },
+        { q: "The new stadium in our city ___ next year.", word: "BUILD", a: ["will be built"] },
+        { q: "When we arrived, we learnt that the race ___ because of the storm.", word: "CANCEL", a: ["had been cancelled", "had been canceled"] },
+        { q: "Look! The running track ___ right now.", word: "REPAIR", a: ["is being repaired"] },
+        { q: "The medals ___ to the winners yesterday evening.", word: "GIVE", a: ["were given"] },
+        { q: "This video ___ by over a million people since Monday.", word: "SEE", a: ["has been seen"] },
+        { q: "Plastic bottles ___ away after one use, which is a big problem.", word: "THROW", a: ["are thrown"] },
+        { q: "The rubbish ___ for two weeks, and the street looks awful.", word: "NOT COLLECT", a: ["hasn't been collected", "has not been collected"] },
+        { q: "By the time the coach came, we ___ our warm-up.", word: "FINISH", a: ["had finished"] },
+        { q: "If I ___ more free time, I would train twice a day.", word: "HAVE", a: ["had"] },
+        { q: "The ___ lap was the hardest part of the race.", word: "TWO", a: ["second"] },
+        { q: "She is ___ runner in our school.", word: "FAST", a: ["the fastest"] }
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу · Словообразование", time: 40, title: "ЕГЭ Шоу: словообразование", rule: 1,
+      instruction: "Формат заданий 25–29. Образуй однокоренное слово. 40 секунд на вопрос!",
+      items: [
+        { q: "It looked like a ___ situation, but the team still won.", word: "HOPE", a: ["hopeless"] },
+        { q: "The sudden ___ of her cat worried the whole family.", word: "APPEAR", a: ["disappearance"] },
+        { q: "Be careful with this old camera — it's very ___.", word: "VALUE", a: ["valuable"] },
+        { q: "The new sports centre was ___ opened by the mayor.", word: "OFFICIAL", a: ["officially"] },
+        { q: "It was the most ___ race of the season.", word: "EXCITE", a: ["exciting"] },
+        { q: "Volunteering at the animal shelter is a ___ experience.", word: "MEANING", a: ["meaningful"] },
+        { q: "We need more ___ about the competition rules.", word: "INFORM", a: ["information"] },
+        { q: "The training seemed ___: run, stretch, run again.", word: "END", a: ["endless"] },
+        { q: "Her ___ at the final was the best in her career.", word: "PERFORM", a: ["performance"] },
+        { q: "According to the survey, smartphones are ___ for most teenagers.", word: "ESSENCE", a: ["essential"] },
+        { q: "The ___ between the two results is only 1%.", word: "DIFFER", a: ["difference"] },
+        { q: "Nobody expected it — the victory was absolutely ___.", word: "EXPECT", a: ["unexpected"] }
+      ] },
+
+    { part: "final", type: "feed", title: "Финал: лента @arina.runs", account: "@arina.runs", followers: 1520,
+      instruction: "Арина ведёт блог о беге и котах. Помоги ей без ошибок подписать посты!",
+      posts: [
+        { avatar: "🏃‍♀️", pic: "🏟️🥇", bg: "linear-gradient(135deg,#ffd3e5,#cfe6ff)", caption: "Today's 400 m race ___ by 300 people in the stadium! 😱", o: ["was watched", "watched", "was watching", "is watch"], a: 0, fb: "@grammar_police: Passive, Past Simple: was + V3 ✅" },
+        { avatar: "🐱", pic: "🐱📷", bg: "linear-gradient(135deg,#fff0f6,#e3f1ff)", caption: "My cat ___ my camera off the table again. It's OK, nothing ___.", o: ["knocked / was broken", "was knocked / broke", "knocked / broken", "has knocked / was break"], a: 0, fb: "@grammar_police: кот сам сделал — Active; камера пострадала (или нет) — Passive ✅" },
+        { avatar: "🏃‍♀️", pic: "🎥✨", bg: "linear-gradient(135deg,#ffe3ef,#dcedff)", caption: "My new running video ___ 10,000 times since yesterday! 💗", o: ["has been viewed", "has viewed", "was being viewed", "had viewed"], a: 0, fb: "@grammar_police: since yesterday → Present Perfect Passive ✅" },
+        { avatar: "💪", pic: "💪🔥", bg: "linear-gradient(135deg,#ffd3e5,#fff5d6)", caption: "100 push-ups and 20 pull-ups every day. Hard but so ___!", o: ["useful", "useless", "usage", "usefully"], a: 0, fb: "@grammar_police: после so нужно прилагательное: useful ✅" },
+        { avatar: "🏅", pic: "🏅📣", bg: "linear-gradient(135deg,#cfe6ff,#ffd3e5)", caption: "The results were ___ announced: I'm in the national team!!! 🎉", o: ["officially", "official", "office", "officialy"], a: 0, fb: "@grammar_police: наречие от official — officially (две l) ✅" }
+      ] }
+  ]
+});
+</script>
+<script>window.EGE38 = { pick: ["social", "music", "books", "phones"], sample: "electronics" };</script>
+<script src="hw-ege38.js"></script>
+</body></html>
