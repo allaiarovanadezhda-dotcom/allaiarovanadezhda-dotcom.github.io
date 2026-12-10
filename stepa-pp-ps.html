@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Стёпа", nameEn: "Stepa", gender: "m",
+  theme: "sunny",
+  teacher: "",
+  title: "Present Perfect vs Past Simple + since / for 🦫",
+  intro: "Привет, Стёпа! Сегодня разбираемся, **когда Present Perfect, а когда Past Simple**. Главный секрет — в **маркерах** (словах-подсказках): *ever, never, just, already, yet* или *yesterday, last week, ago*. И ещё научимся не путать **since** и **for**. Если сомневаешься — жми «💡 Подсказка»!",
+  celebrate: { text: "Stepa, you've done it! Present Perfect и Past Simple больше не путаются! 🏆", emoji: "🦫☀️", rain: ["🐀","🦫","☀️","🐷","🏝️","🐢"], btn: "Ура!", fx: "both" },
+
+  rules: [
+    { title: "Present Perfect или Past Simple?",
+      text: "**Present Perfect** (have / has + V3) — опыт в жизни или результат сейчас. *Когда именно — не важно и не сказано.*\n**Past Simple** (V2 или -ed) — действие закончилось в прошлом, *и понятно или сказано, когда*.\nВ разговоре: вопрос и ответ про опыт — Present Perfect, а подробности (когда? где? как?) — уже Past Simple.\nКраткие ответы: **Yes, I have. / No, I haven't.** (без глагола!) He/she/it → **has / hasn't**.",
+      examples: ["I have been to the zoo. (опыт — когда, не важно)", "I went to the zoo last Sunday. (сказано когда)", "— Have you ever seen a capybara? — Yes, I have. I saw one last summer.", "Our group has won a prize! (he/she/it/группа → has)"],
+      mistake: "❌ I have seen a capybara yesterday. → ✅ I saw a capybara yesterday. Есть слово «когда» — Present Perfect нельзя!\n❌ No, I haven't drive. → ✅ No, I haven't." },
+
+    { title: "Маркеры: какое время?",
+      text: "**Present Perfect:** ever, never, just, already, yet, since, for, recently, so far.\n**Past Simple:** yesterday, last (week / summer / Monday), … ago, in 2023, when I was six, вопрос When…? / What time…?\nГде стоят: *ever, never, just, already* — между have/has и V3. *yet* — в конце, в вопросах и отрицаниях.",
+      examples: ["I have **just** fed my rats.", "Have you fed them **yet**? — No, I haven't fed them **yet**.", "I fed them two hours **ago**.", "When did you feed them? (When → Past Simple)"],
+      mistake: "❌ She hasn't never been there. → ✅ She has never been there. never уже значит «не», второе not не нужно!" },
+
+    { title: "since или for?",
+      text: "**for** + *сколько длится* (отрезок времени): for two years, for a week, for three hours, for ages.\n**since** + *с какого момента* (точка): since 2022, since Monday, since September, since I was seven.\nПроверка: можно сказать «в течение …» → **for**. Говоришь «с …» → **since**.",
+      examples: ["I have had my rats for two years. (в течение 2 лет)", "I have had my rats since 2024. (с 2024 года)", "How long have you had your turtle?"],
+      mistake: "❌ I have had my cat since three years. → ✅ for three years (это сколько, а не с какого момента)" },
+
+    { title: "⏰ Шпаргалка по временам",
+      text: "**Present Simple** — обычно, всегда: I feed my rats every day. He feed**s**…\n**Past Simple** — было и закончилось (когда — сказано): I fed them yesterday.\n**Past Continuous** (was/were + -ing) — что *происходило* в какой-то момент, когда случилось другое: I **was taking** photos when Mum called me.\n**Present Perfect** (have/has + V3) — опыт или результат сейчас: I **have taken** 100 photos of my rats!",
+      examples: ["I was dancing when my phone rang. (длилось → was dancing, случилось → rang)", "Lera has finished her homework. (he/she → has)"],
+      mistake: "❌ I have taken photos when Mum called me. → ✅ I was taking photos when Mum called me." },
+
+    { title: "have / have to / must / mustn't",
+      text: "**have (got)** — иметь: I have four rats.\n**have to / must** — надо, нужно.\n**don't have to** — НЕ нужно, можно не делать (необязательно).\n**mustn't** — НЕЛЬЗЯ, запрещено!\n**had to** — пришлось (в прошлом). У must прошедшего нет!",
+      examples: ["It's Sunday! I don't have to go to school. 😴", "You mustn't feed the dog chocolate!", "Yesterday I had to clean the cage."],
+      mistake: "❌ Yesterday I must clean… → ✅ Yesterday I had to clean…\n❌ It's Sunday, I mustn't go to school. (= мне запрещено!) → ✅ I don't have to go." },
+
+    { title: "take или make?",
+      text: "**take**: a photo, a selfie, part in, place (проходить, происходить), care of.\n**make**: a cake, a mistake, a noise, friends, a cage (смастерить).",
+      examples: ["I took a selfie with a capybara.", "The concert takes place in the park."],
+      mistake: "❌ make a selfie / make a photo → ✅ take a selfie / take a photo" }
+  ],
+
+  words: [
+    ["ever", "когда-нибудь", "/ˈevə/", "Have you ever…?"],
+    ["never", "никогда", "/ˈnevə/", "без not!"],
+    ["already", "уже", "/ɔːlˈredi/", "I have already…"],
+    ["yet", "ещё (не) / уже? (в вопросе)", "/jet/", "в конце: not … yet"],
+    ["just", "только что", "/dʒʌst/", "I have just…"],
+    ["since", "с (какого-то момента)", "/sɪns/", "since 2024"],
+    ["for", "в течение", "/fɔː/", "for two years"],
+    ["ago", "назад", "/əˈɡəʊ/", "two days ago → Past Simple"],
+    ["recently", "недавно", "/ˈriːsntli/", "ударение на 1-й слог"],
+    ["last week", "на прошлой неделе", "/lɑːst wiːk/", "→ Past Simple"],
+    ["How long…?", "Как долго…? Сколько времени…?", "/haʊ lɒŋ/", ""],
+    ["take place", "проходить, происходить", "/teɪk pleɪs/", "The festival takes place in May"],
+    ["take a selfie", "сделать селфи", "/teɪk ə ˈselfi/", "не make!"],
+    ["win a competition", "выиграть соревнование", "/wɪn ə ˌkɒmpəˈtɪʃn/", "win – won – won"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: слова-маркеры ☀️", count: 10, speed: 7, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", title: "Работа над ошибками 🔎", count: 6, rule: [0,3,4,5],
+      items: [
+        { q: "Our folk dance festival will ___ in the big hall on Saturday. (пройдёт)", o: ["take place", "take part", "take care"], a: 0 },
+        { q: "It's a holiday today! We ___ wear school uniform. 🎉", o: ["don't have to", "mustn't", "must"], a: 0 },
+        { q: "Last week my dog was ill, so I ___ take him to the vet. 🐕", o: ["had to", "must", "have to"], a: 0 },
+        { q: "You ___ give chocolate to rats! It's bad for them. 🐀", o: ["mustn't", "don't have to", "haven't"], a: 0 },
+        { q: "— Have you ever eaten sushi? — No, I ___ . (краткий ответ)", a: ["haven't", "have not"] },
+        { q: "Исправь ошибку: My cat hasn't never seen snow.", a: ["My cat has never seen snow"] },
+        { q: "Lera ___ already finished her homework. (have)", a: ["has"] },
+        { q: "I ___ a funny photo of my mini-pig yesterday. 🐷", o: ["took", "made", "have taken"], a: 0 },
+        { q: "I ___ TV when my rat jumped on the sofa.", o: ["was watching", "have watched", "watch"], a: 0 }
+      ] },
+
+    { part: "words", type: "vocab", title: "Повторяем слова 🐢", count: 8 },
+
+    { part: "practice", type: "race", title: "Гонка маркеров: какое время? 🏁", rule: 1,
+      instruction: "Смотри на слово-маркер и выбирай время.",
+      tip: "Сказано, КОГДА (yesterday, last, ago, in 2023, When…?) → Past Simple. ever, never, just, already, yet, since, for → Present Perfect.",
+      items: [
+        { q: "⏱️ yesterday", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "⏱️ ever", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ last summer", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "⏱️ never", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ two days ago", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "⏱️ already", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ in 2023", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "⏱️ yet", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ since Monday", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ when I was six", o: ["Past Simple", "Present Perfect"], a: 0 },
+        { q: "⏱️ just", o: ["Present Perfect", "Past Simple"], a: 0 },
+        { q: "⏱️ When did…?", o: ["Past Simple", "Present Perfect"], a: 0 }
+      ] },
+
+    { part: "practice", type: "bank", title: "Вставь маркер 🐀", rule: 1,
+      instruction: "Выбери слово из банка. Посмотри на время глагола — оно подскажет!",
+      extra: ["since", "for", "when"],
+      tip: "have/has + V3 → ever, never, just, already, yet. Глагол в V2 → ago, last, yesterday.",
+      items: [
+        "Have you {ever} seen a real capybara? 🦫",
+        "I have {never} been to the Maldives, but I really want to go! 🏝️",
+        "My turtle has {just} eaten a strawberry. Look, its mouth is still red! 🐢🍓",
+        "Mum has {already} fed the dogs. They aren't hungry now. 🐕",
+        "I haven't cleaned the rats' cage {yet}. I'll do it after dinner.",
+        "We went to the zoo two weeks {ago}.",
+        "I danced at a big folk festival {last} summer. 💃",
+        "My mini-pig ran into the neighbours' garden {yesterday}! 🐷"
+      ] },
+
+    { part: "practice", type: "choice", title: "since или for? ⏳", rule: 2,
+      instruction: "Сколько длится → for. С какого момента → since.",
+      tip: "for + отрезок (two years, a week, ages). since + точка (2021, Monday, September, I was seven).",
+      items: [
+        { q: "I've had my rats ___ two years. 🐀", o: ["since", "for"], a: 1 },
+        { q: "I've had my cat ___ 2021. 🐱", o: ["since", "for"], a: 0 },
+        { q: "I have done folk dances ___ I was seven. 💃", o: ["since", "for"], a: 0 },
+        { q: "My turtle has lived with us ___ a long time. 🐢", o: ["since", "for"], a: 1 },
+        { q: "We haven't seen Grandma ___ September.", o: ["since", "for"], a: 0 },
+        { q: "The mini-pig has been in the garden ___ three hours! 🐷", o: ["since", "for"], a: 1 },
+        { q: "I haven't eaten pizza ___ last Friday. 🍕", o: ["since", "for"], a: 0 },
+        { q: "My two dogs have been best friends ___ ages. 🐕🐕", o: ["since", "for"], a: 1 },
+        { q: "It has snowed ___ Monday! ❄️", o: ["since", "for"], a: 0 },
+        { q: "Lera has known her best friend ___ five years.", o: ["since", "for"], a: 1 }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Дневник Стёпы: Present Perfect или Past Simple? 📔", rule: [0,3],
+      instruction: "Поставь глагол в скобках в правильное время. Ищи маркеры!",
+      tip: "Есть «когда» (ago, last, yesterday, in…) → Past Simple. Опыт, результат, since/for, just/never → have/has + V3. Длилось в момент другого действия → was/were + -ing.",
+      items: [
+        "I {have had|'ve had} my rats for two years. (have)",
+        "I {got} my first rat two years ago. (get)",
+        "{Have} you ever {seen} a mini-pig in a bath? 🛁 (see)",
+        "Last summer we {went} to a capybara farm. 🦫 (go)",
+        "I {took} a lot of selfies with the capybaras there! (take)",
+        "Our folk dance group {has won|'s won} three competitions since September! 🥇 (win)",
+        "We {won} our first competition two years ago. (win)",
+        "Look! My cat {has just caught|'s just caught} a toy mouse! (just / catch)",
+        "My mini-pig {has never been|'s never been} to the sea. (never / be)",
+        "Yesterday the dogs {were playing} in the garden when it started to rain. (play)",
+        "I {haven't finished|have not finished} my homework yet. (not / finish)"
+      ] },
+
+    { part: "final", type: "detective", title: "Детектив: кто съел сыр? 🧀🔍", rule: [0,1,2,3],
+      case: "Дело о пропавшем сыре",
+      story: "Утром Stepa купил кусочек сыра для своих четырёх крыс 🐀 и положил его на стол на кухне. Через час сыра нет! Отвечай верно — за каждый ответ получишь улику. Кто же виноват?",
+      steps: [
+        { q: "Mum: “Stepa, ___ you seen the cheese?”", o: ["Have", "Did", "Has"], a: 0, clue: "🔎 Сыр лежал на столе в 9 утра. Сейчас его нет!" },
+        { q: "Stepa: “I ___ it on the table at 9 o'clock.”", o: ["put", "have put", "was put"], a: 0, clue: "🐾 На полу следы… но не кошачьи и не крысиные — круглые, как маленькие копытца!" },
+        { q: "Lera: “I haven't been in the kitchen ___ 8 o'clock!”", o: ["since", "for", "ago"], a: 0, clue: "👧 Лера с 8 утра сидела в своей комнате — у неё алиби." },
+        { q: "Stepa: “The cat ___ on the sofa all morning. I saw her!”", o: ["was sleeping", "has slept yesterday", "sleep"], a: 0, clue: "🐱 Кошка всё утро спала на диване — алиби есть." },
+        { q: "Stepa: “The rats ___ out of their cage for two days.”", o: ["haven't been", "didn't be", "weren't been"], a: 0, clue: "🐀 Крысы сидят в клетке — до стола им не добраться." },
+        { q: "Stepa: “Look! The mini-pig ___ just come out of the kitchen!”", o: ["has", "have", "did"], a: 0, clue: "🐷 На пятачке у мини-пига — крошки сыра!" }
+      ],
+      suspects: [
+        { name: "Кошка", emoji: "🐱", desc: "любит спать и молоко" },
+        { name: "Лера", emoji: "👧", desc: "сестра, любит бутерброды с сыром" },
+        { name: "Мини-пиг", emoji: "🐷", desc: "любит всё вкусное" },
+        { name: "Крысы", emoji: "🐀", desc: "сыр же был для них…" }
+      ],
+      culprit: 2,
+      solution: "Сыр съел мини-пиг! 🐷🧀 The mini-pig has eaten the cheese! (Present Perfect — результат виден сейчас: сыра нет.) А съел он его, конечно, this morning — это уже Past Simple: He ate it this morning. 😄" }
+  ]
+});
+</script>
+</body></html>
