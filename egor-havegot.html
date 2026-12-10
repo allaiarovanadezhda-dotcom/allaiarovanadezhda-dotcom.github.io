@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Егор", nameEn: "Egor", gender: "m",
+  theme: "football",
+  whatsapp: true,
+  teacher: "",
+  id: "egor-havegot",
+  title: "Have got / Has got ⚽",
+  intro: "Привет, Егор! ⚽ Сегодня тренируем **have got / has got** — «у меня есть». Бей пенальти, собирай пазлы и открой раздевалку! 🔓",
+  celebrate: { text: "Ты молодец, ты красавчик! 🥇 Ты на 1 месте!", emoji: "🏆", rain: ["⚽","🏆","🥇","⭐"], btn: "Ура! ⚽", fx: "both" },
+
+  rules: [
+    { title: "have got или has got?",
+      text: "I, you, we, they → **have got**\nhe, she, it, Egor, the teacher → **has got**",
+      examples: ["I have got a ball. ⚽ — У меня есть мяч.", "He has got a pencil. ✏️ — У него есть карандаш."],
+      mistake: "He have got ❌ → He has got ✅" },
+    { title: "Как задать вопрос",
+      text: "**Have / Has** прыгает на 1 место! 🦘\nYou have got a pen. → **Have** you got a pen?\nОтвет: Yes, I **have**. / No, I **haven't**.",
+      examples: ["Has she got a ruler? — Yes, she has. 📏", "Have they got a gym? — No, they haven't. 🏀"],
+      mistake: "You have got a pen? ❌ → Have you got a pen? ✅" },
+    { title: "Как сказать «нет»",
+      text: "have → **haven't** got\nhas → **hasn't** got",
+      examples: ["I haven't got a crayon. 🖍️", "He hasn't got chalk."],
+      mistake: "He haven't got ❌ → He hasn't got ✅" }
+  ],
+
+  words: [
+    ["desk", "парта", "/desk/"],
+    ["chair", "стул", "/tʃeə/"],
+    ["board", "доска", "/bɔːd/"],
+    ["chalk", "мел", "/tʃɔːk/", "буква l не читается"],
+    ["teacher", "учитель", "/ˈtiːtʃə/"],
+    ["classmate", "одноклассник", "/ˈklɑːsmeɪt/"],
+    ["nurse", "медсестра", "/nɜːs/"],
+    ["gym", "спортзал", "/dʒɪm/", "читается «джим»"],
+    ["classroom", "класс (кабинет)", "/ˈklɑːsruːm/"]
+  ],
+
+  tasks: [
+    // 1. Разминка — пенальти
+    { part: "warmup", type: "race", skin: "football", title: "⚽ Пенальти!",
+      instruction: "Выбери правильное слово — и забей гол!",
+      items: [
+        { q: "🧑‍🏫 Who is it?", o: ["teacher", "nurse", "classmate"], a: 0 },
+        { q: "👩‍⚕️ Who is it? (лечит в школе)", o: ["nurse", "teacher", "desk"], a: 0 },
+        { q: "🏀🤸 Where is it? (тут физкультура)", o: ["gym", "classroom", "board"], a: 0 },
+        { q: "🖍️ What is it?", o: ["crayon", "ruler", "pen"], a: 0 },
+        { q: "🪑 What is it?", o: ["chair", "desk", "chalk"], a: 0 },
+        { q: "🐊 See you later, ___!", o: ["alligator", "butterfly", "teacher"], a: 0 }
+      ] },
+
+    // 2. Работа над ошибками
+    { part: "review", type: "mistakes", count: 3, title: "🔁 Работа над ошибками",
+      items: [
+        { q: "🖍️ Это… ", o: ["a crayon", "a ruler"], a: 0 },
+        { q: "📏 Это… ", o: ["a ruler", "a crayon"], a: 0 }
+      ] },
+
+    // 3. Повторяем слова — мемори
+    { part: "words", type: "memory", title: "🧠 Мемори: школа", count: 6, time: 90,
+      pairs: [
+        ["desk", "парта"], ["chalk", "мел"], ["gym", "🏀 спортзал"], ["nurse", "👩‍⚕️ медсестра"],
+        ["teacher", "🧑‍🏫 учитель"], ["classmate", "👦 одноклассник"], ["crayon", "🖍️ мелок"],
+        ["ruler", "📏 линейка"], ["sharpener", "точилка"]
+      ] },
+
+    // 4. have или has
+    { part: "practice", type: "choice", rule: 0, title: "🤔 have или has?",
+      instruction: "Выбери: have или has?",
+      tip: "he, she, Egor → has; I, we, they → have",
+      items: [
+        { q: "I ___ got a ball. ⚽", o: ["have", "has"], a: 0 },
+        { q: "Egor ___ got a football. ⚽", o: ["have", "has"], a: 1 },
+        { q: "The teacher ___ got chalk. 🧑‍🏫", o: ["have", "has"], a: 1 },
+        { q: "We ___ got a big gym. 🏀", o: ["have", "has"], a: 0 },
+        { q: "She ___ got a crayon. 🖍️", o: ["have", "has"], a: 1 }
+      ] },
+
+    // 5. Пазлы — утверждения
+    { part: "practice", type: "order", rule: 0, title: "🧩 Пазл: у меня есть…",
+      instruction: "Перетащи слова и собери предложение. Одно слово лишнее!",
+      tip: "I / we → have got; he / Egor → has got",
+      items: [
+        { q: "У меня есть парта.", a: "I have got a desk.", extra: ["has"] },
+        { q: "У него есть мел.", a: "He has got chalk.", extra: ["have"] },
+        { q: "У нас есть спортзал.", a: "We have got a gym.", extra: ["has"] },
+        { q: "У Егора есть мяч.", a: "Egor has got a ball.", extra: ["have"] }
+      ] },
+
+    // 6. Пазлы — вопросы
+    { part: "practice", type: "order", rule: 1, title: "🧩 Пазл-вопрос",
+      instruction: "Собери вопрос. Have / Has — на 1 место! 🦘",
+      tip: "Вопрос начинается с Have или Has: Have you got…? Has she got…?",
+      items: [
+        { q: "У тебя есть линейка?", a: "Have you got a ruler?", extra: ["has"] },
+        { q: "У неё есть карандаш?", a: "Has she got a pencil?", extra: ["have"] },
+        { q: "У учителя есть мел?", a: "Has the teacher got chalk?", extra: ["have"] },
+        { q: "У вас есть спортзал?", a: "Have you got a gym?", extra: ["has"] }
+      ] },
+
+    // 7. Банк слов — да / нет
+    { part: "practice", type: "bank", rule: [0, 2], title: "✅❌ Есть или нет?",
+      instruction: "Нажми на слово и вставь в пропуск.",
+      tip: "haven't — для I, we, they; hasn't — для he, she",
+      items: [
+        "I {have} got a pencil. ✅✏️",
+        "He {has} got a ball. ✅⚽",
+        "I {haven't} got a crayon. ❌🖍️",
+        "She {hasn't} got a ruler. ❌📏"
+      ] },
+
+    // 8. Финал — Escape Room
+    { part: "final", type: "escape", title: "🔐 Открой раздевалку!",
+      story: "Ой! 😱 Тренер закрыл раздевалку, а через 5 минут матч! Егор, ответь на вопросы — и дверь откроется. 🔓⚽",
+      rooms: [
+        { q: "The coach ___ got the key. 🔑", o: ["has", "have"], a: 0 },
+        { q: "___ you got your boots? 👟", o: ["Have", "Has"], a: 0 },
+        { q: "Has Egor got a ball? ⚽ — Yes, he ___.", o: ["has", "have", "hasn't"], a: 0 },
+        { q: "I ___ got chalk. ❌", o: ["haven't", "hasn't"], a: 0 },
+        { q: "Какой вопрос правильный? 🤔", o: ["Have you got a ball?", "You have got a ball?", "Has you got a ball?"], a: 0 },
+        { q: "Матч окончен! 🏆 Bye! See you ___!", o: ["soon", "morning", "night"], a: 0 }
+      ] }
+  ]
+});
+</script>
+</body></html>
