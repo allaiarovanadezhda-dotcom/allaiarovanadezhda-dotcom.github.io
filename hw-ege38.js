@@ -3,7 +3,8 @@
    В ДЗ достаточно: <script>window.EGE38 = {}</script> — покажет все задания банка и образец.
    Выбрать задания: { pick:["social","books"] }; без образца: { sample:false };
    блок встаёт перед заданием, в названии которого есть before (по умолчанию «Финал»).
-   Задания в банке: social, music, books, phones. Образцы: electronics. */
+   Задания в банке: social, music, books, phones. Образцы: electronics.
+   Обращение на «вы»: { formal:true } — все служебные фразы блока станут на «вы». */
 (function () {
   "use strict";
   /* ===== БАНК ЗАДАНИЙ 38 (добавлять новые сюда) ===== */
@@ -58,11 +59,19 @@
   };
   var U = window.EGE38;
   if (!U) return;
+  if (U.formal) {
+    DEF.title = "ЕГЭ 38: выберите задание и напишите эссе";
+    DEF.instruction = "1) Откройте **образец** с урока и посмотрите, как устроен каждый абзац.\n2) Нажмите на одно из заданий ниже — появятся текст, таблица/диаграмма и план.\n3) Пишите эссе **от руки на листе**, не в телефоне: Т9 исправляет слова, а на экзамене спеллинг ваш собственный.";
+    DEF.send = "📝 **Как сдать:** вверху листа напишите **номер задания**. 200–250 слов строго по плану, каждый пункт — новый абзац, цифры берите точно из таблицы/диаграммы. Потом **сфотографируйте лист** и отправьте фото мне в Telegram — проверю и пришлю разбор 💗";
+    DEF.pickText = "👇 Выберите одно задание:";
+    DEF.sampleNote = "Задание с урока: проект **what electronic and electrical goods people consider the most essential in Zetland** (диаграмма: Smartphone 29%, Computer 28%, Washing machine 22%, Dishwasher 18%, Television 3%). Посмотрите, как каждый абзац закрывает один пункт плана.";
+  }
   var C = {};
   for (var k in DEF) C[k] = DEF[k];
   for (var k2 in U) C[k2] = U[k2];
   if (!U.variants) C.variants = C.pick.map(function (id) { return BANK[id]; }).filter(Boolean);
   C.sample = C.sample === false ? null : (typeof C.sample === "string" ? SAMPLES[C.sample] : C.sample);
+  if (C.sample && C.sampleNote) { var sc = {}; for (var k3 in C.sample) sc[k3] = C.sample[k3]; sc.note = C.sampleNote; C.sample = sc; }
   var PAL = ["#ff6fa8", "#6fb6ff", "#ffb3d1", "#9fd0ff", "#c58bff", "#ffd27a"];
 
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
@@ -167,7 +176,7 @@
     box.className = "e38";
     card.appendChild(box);
     var h = (C.sample ? sampleHTML(C.sample) : "") +
-      "<div><b>👇 Выбери одно задание из четырёх:</b></div><div class='e38-pick'>";
+      "<div><b>" + esc(C.pickText || ("👇 Выбери одно задание" + (C.variants.length === 4 ? " из четырёх" : "") + ":")) + "</b></div><div class='e38-pick'>";
     C.variants.forEach(function (v, i) { h += "<button type='button' data-i='" + i + "'><b>" + (i + 1) + "</b>" + esc(v.short) + "</button>"; });
     h += "</div><div class='e38-box e38-cur' style='display:none'></div>";
     if (C.send) h += "<div class='e38-hint'>" + md(C.send) + "</div>" +
