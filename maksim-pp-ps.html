@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<style>
+/* мемори: слова не разрываются посередине */
+.memgrid .mcard .mf{word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;
+  font-size:clamp(11px,3.1vw,16px)!important;line-height:1.15!important;padding:0 3px!important;}
+</style>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "gamer",
+  teacher: "",
+  title: "Present Perfect vs Past Simple 🎄",
+  intro: "Привет, **Максим**! 🎮 Новогодний уровень: Present Perfect против Past Simple, маркеры **just, already, ever, never, yet** и третья форма глаголов. Проходи уровень за уровнем, собирай очки — в конце тебя ждёт большой салют! 🎆",
+  teacherSign: "Твой учитель английского ⭐",
+  celebrate: {
+    text: "LEVEL COMPLETE! 🏆 Ты прошёл новогодний уровень! Молодец, Максим, так держать!",
+    emoji: "🎆",
+    rain: ["🎆","🎄","⭐","🎁","🎮","❄️","🥁","🐱"],
+    btn: "Ура! 🎉",
+    fx: "both"
+  },
+
+  rules: [
+    {
+      title: "Маркеры Present Perfect и их перевод",
+      text: "**already** — уже (в утверждениях)\n**just** — только что\n**ever** — когда-нибудь (в вопросах)\n**never** — никогда\n**yet** — ещё (в отрицаниях: ещё не) / уже (в вопросах), стоит **в конце**\n**recently** — недавно",
+      examples: ["I have already eaten. — Я уже поел.", "She has just come home. — Она только что пришла домой.", "Have you ever been to Paris? — Ты когда-нибудь был в Париже?", "I have never seen snow. — Я никогда не видел снег.", "I haven't finished yet. — Я ещё не закончил.", "Have you finished yet? — Ты уже закончил?"],
+      mistake: "yet ≠ «ещё» в утверждении! В утверждении «уже» = already, а yet — только в вопросах и отрицаниях."
+    },
+    {
+      title: "Куда ставить маркер",
+      text: "**just, already, ever, never** стоят **между have/has и третьей формой** глагола.\n**yet** стоит **в конце** предложения.",
+      examples: ["I **have just** finished. ✅", "He **has never** been to London. ✅", "**Have** you **ever** ridden a camel? ✅", "I haven't done my homework **yet**. ✅"],
+      mistake: "I just have finished ❌ → I have just finished ✅"
+    },
+    {
+      title: "Present Perfect или Past Simple?",
+      text: "**Present Perfect** (have/has + V3) — опыт в жизни или результат сейчас, **время не названо**: just, already, ever, never, yet.\n**Past Simple** (V2) — **время названо**: yesterday, last week, in 2020, two days ago, when…",
+      examples: ["I have been to Moscow. (когда — неважно)", "I went to Moscow last summer. (время названо)", "Have you ever played Minecraft? — Yes, I have. I played it yesterday."],
+      mistake: "I have seen this film yesterday ❌ → I saw this film yesterday ✅"
+    },
+    {
+      title: "Вопросы и короткие ответы",
+      text: "Present Perfect: **Have/Has** + кто + V3? → Yes, I have. / No, I haven't.\nPast Simple: **Did** + кто + V1? → Yes, I did. / No, I didn't.",
+      examples: ["Have you ever won a competition? — Yes, I have.", "When did you win it? — I won it last year."],
+      mistake: "Did you ever been…? ❌ → Have you ever been…? ✅"
+    },
+    {
+      title: "Неправильные глаголы: 3-я форма",
+      text: "Для Present Perfect нужна **третья форма** (V3).\ngo – went – **gone** / be – was/were – **been** / see – saw – **seen** / do – did – **done** / eat – ate – **eaten** / ride – rode – **ridden** / win – won – **won** / meet – met – **met** / have – had – **had** / make – made – **made** / buy – bought – **bought** / write – wrote – **written** / take – took – **taken** / give – gave – **given** / swim – swam – **swum** / fly – flew – **flown**",
+      examples: ["I have **seen** it. (не saw)", "She has **eaten** all the tangerines! (не ate)"],
+      mistake: "I have went ❌ → I have gone / been ✅"
+    }
+  ],
+
+  words: [
+    ["do a parachute jump", "прыгнуть с парашютом"],
+    ["go scuba diving", "заниматься дайвингом"],
+    ["ride a camel", "покататься на верблюде"],
+    ["ride in a hot-air balloon", "полетать на воздушном шаре"],
+    ["stay in a castle", "пожить в замке"],
+    ["meet a famous person", "встретить знаменитость"],
+    ["win a competition", "выиграть соревнование"],
+    ["learn to ski", "научиться кататься на лыжах"],
+    ["ride a roller coaster", "прокатиться на американских горках"],
+    ["go bungee jumping", "прыгнуть с тарзанки"],
+    ["a feast", "пир, застолье"],
+    ["a recipe", "рецепт"],
+    ["homemade", "домашний"],
+    ["tangerines", "мандарины"],
+    ["to set the table", "накрывать на стол"],
+    ["leftovers", "остатки еды"],
+    ["a sweet tooth", "сладкоежка"],
+    ["to have seconds", "взять добавки"],
+    ["fireworks", "фейерверк, салют"],
+    ["decorations", "украшения"],
+    ["a snowman", "снеговик"],
+    ["midnight", "полночь"],
+    ["to make a wish", "загадать желание"]
+  ],
+
+  tasks: [
+    /* ===== 1. РАЗМИНКА ===== */
+    { part: "warmup", type: "wordfall", title: "❄️ Словопад", count: 10, speed: 7, dir: "en-ru" },
+
+    /* ===== 2. РАБОТА НАД ОШИБКАМИ ===== */
+    { part: "review", type: "mistakes", count: 6, title: "🔧 Чиним баги", items: [
+      { q: "I ___ (play) Roblox when my cat Thomas jumped on the keyboard.", a: ["was playing"] },
+      { q: "Yesterday Maksim ___ (put on) his warm hat and scarf.", a: ["put on"] },
+      { q: "While Diana ___ the table, I was decorating the tree.", o: ["was setting", "set", "has set"], a: 0 }
+    ]},
+
+    /* ===== 3. ПОВТОРЯЕМ СЛОВА ===== */
+    { part: "words", type: "memory", title: "🃏 Мемори: новогодние слова", count: 8, time: 120, pairs: [
+      ["fireworks","салют"], ["tangerines","мандарины"], ["a snowman","снеговик"], ["midnight","полночь"],
+      ["a feast","пир"], ["to make a wish","загадать желание"], ["decorations","украшения"], ["leftovers","остатки еды"]
+    ]},
+    { part: "words", type: "vocab", count: 8, title: "🔁 Повторяем слова" },
+
+    /* ===== 4. ОТРАБОТКА ===== */
+    // 4.1 Маркеры с переводом
+    { part: "practice", type: "match", rule: 0, title: "🗝️ Маркер → перевод",
+      instruction: "Соедини маркер с его переводом на русский.",
+      pairs: [ ["already","уже"], ["just","только что"], ["ever","когда-нибудь"], ["never","никогда"], ["yet (в отрицании)","ещё не"], ["recently","недавно"], ["ago","назад"], ["last week","на прошлой неделе"] ],
+      tip: "Открой подсказку «Маркеры и перевод»."
+    },
+    { part: "practice", type: "choice", rule: 0, title: "🇷🇺→🇬🇧 Какой маркер?",
+      instruction: "Прочитай русское предложение и выбери маркер для английского.",
+      items: [
+        { q: "Я **уже** украсил ёлку. → I have ___ decorated the tree.", o: ["already","yet","ever"], a: 0 },
+        { q: "Кот Томас **только что** съел мою сосиску! → Thomas has ___ eaten my sausage!", o: ["just","never","yet"], a: 0 },
+        { q: "Ты **когда-нибудь** летал на воздушном шаре? → Have you ___ ridden in a hot-air balloon?", o: ["ever","already","just"], a: 0 },
+        { q: "Я **никогда** не прыгал с парашютом. → I have ___ done a parachute jump.", o: ["never","ever","yet"], a: 0 },
+        { q: "Я **ещё не** купил подарки. → I haven't bought the presents ___.", o: ["yet","already","just"], a: 0 },
+        { q: "Ты **уже** сделал домашку? → Have you done your homework ___?", o: ["yet","already","never"], a: 0 },
+        { q: "Я видел салют **два дня назад**. → I saw fireworks two days ___.", o: ["ago","yet","just"], a: 0 }
+      ],
+      tip: "yet — в конце; в вопросе = «уже», в отрицании = «ещё не»."
+    },
+
+    // 4.2 Пазл: куда поставить маркер
+    { part: "practice", type: "order", rule: 1, title: "🧩 Пазл: поставь маркер на место",
+      instruction: "Перетащи слова и собери предложение. Подумай, куда встаёт маркер!",
+      items: [
+        "I have just finished the game.",
+        "Maksim has already decorated the tree.",
+        "Have you ever played the drums?",
+        "My sister has never ridden a camel.",
+        "I haven't bought tangerines yet.",
+        "Thomas has just eaten the leftovers.",
+        "Has he won the competition yet?"
+      ],
+      tip: "just / already / ever / never — между have и V3. yet — в конце."
+    },
+    { part: "practice", type: "choice", rule: 1, title: "📍 Где маркер?",
+      instruction: "Выбери предложение, где маркер стоит правильно.",
+      items: [
+        { q: "just", o: ["I have just seen a snowman.", "I just have seen a snowman.", "I have seen just a snowman."], a: 0 },
+        { q: "already", o: ["We have already set the table.", "We already have set the table.", "We have set already the table."], a: 0 },
+        { q: "yet", o: ["She hasn't opened her presents yet.", "She hasn't yet opened her presents.", "She yet hasn't opened her presents."], a: 0 },
+        { q: "ever", o: ["Have you ever met a famous person?", "Have ever you met a famous person?", "Ever have you met a famous person?"], a: 0 }
+      ]
+    },
+
+    // 4.3 Сравнение Present Perfect vs Past Simple
+    { part: "practice", type: "race", rule: 2, title: "🏎️ Гонка: Perfect или Past?",
+      instruction: "Смотри на маркер и выбирай быстро!",
+      items: [
+        { q: "I ___ a snowman yesterday.", o: ["made","have made"], a: 0 },
+        { q: "I ___ already ___ a snowman.", o: ["have / made","— / made"], a: 0 },
+        { q: "___ you ever ___ to a castle?", o: ["Have / been","Did / be"], a: 0 },
+        { q: "We ___ fireworks last New Year.", o: ["watched","have watched"], a: 0 },
+        { q: "Diana has just ___ the recipe.", o: ["found","find"], a: 0 },
+        { q: "Maksim ___ a basketball competition two weeks ago.", o: ["won","has won"], a: 0 },
+        { q: "I ___ never ___ scuba diving.", o: ["have / gone","did / go"], a: 0 },
+        { q: "When ___ you start playing the drums?", o: ["did","have"], a: 0 }
+      ],
+      tip: "Есть yesterday / ago / last / when → Past Simple. Есть just / already / ever / never / yet → Present Perfect."
+    },
+    { part: "practice", type: "gaps", rule: [2,3], title: "⚔️ Perfect vs Past: раскрой скобки",
+      instruction: "Найди маркер и поставь глагол в Present Perfect или Past Simple.",
+      items: [
+        "I {have already watched|'ve already watched} the New Year film. (already / watch)",
+        "I {watched} it last Sunday. (watch)",
+        "Maksim {has just won|'s just won} a basketball match! (just / win)",
+        "His team {won} the last match too. (win)",
+        "{Have} you ever {been} to a New Year feast in a castle? (ever / be)",
+        "We {made} a snowman two days ago. (make)",
+        "Thomas {has never seen|'s never seen} fireworks. (never / see)",
+        "{Did} you {eat} tangerines yesterday? (eat)",
+        "Mum {hasn't set|has not set} the table yet. (not set / yet)",
+        "When {did} you {start} playing the drums? (start)"
+      ],
+      tip: "Маркер just / already / ever / never / yet → have/has + V3. Маркер yesterday / ago / last / when → V2 или did."
+    },
+
+    // 4.4 Неправильные глаголы
+    { part: "practice", type: "gaps", rule: 4, title: "⚙️ Третья форма",
+      instruction: "Впиши третью форму глагола.",
+      items: [
+        "go – went – {gone}", "see – saw – {seen}", "eat – ate – {eaten}", "be – was/were – {been}",
+        "ride – rode – {ridden}", "win – won – {won}", "do – did – {done}", "buy – bought – {bought}",
+        "write – wrote – {written}", "take – took – {taken}", "give – gave – {given}", "fly – flew – {flown}"
+      ],
+      tip: "Повтори таблицу в подсказке «Неправильные глаголы»."
+    },
+    { part: "practice", type: "memory", rule: 4, title: "🃏 Мемори: V1 ↔ V3", count: 8, time: 120, pairs: [
+      ["swim","swum"], ["meet","met"], ["make","made"], ["have","had"], ["see","seen"], ["eat","eaten"], ["write","written"], ["take","taken"]
+    ]},
+    { part: "practice", type: "millionaire", rule: 4, title: "💰 Кто хочет стать миллионером?",
+      items: [
+        { q: "I have ___ this film three times!", o: ["seen","saw","see","seed"], a: 0 },
+        { q: "Have you ever ___ a camel?", o: ["ridden","rode","rided","ride"], a: 0 },
+        { q: "Thomas has ___ all the leftovers!", o: ["eaten","ate","eated","eat"], a: 0 },
+        { q: "We have already ___ the presents.", o: ["bought","buyed","buy","boughten"], a: 0 },
+        { q: "Maksim has never ___ in a castle.", o: ["stayed","stood","stay","staied"], a: 0 },
+        { q: "Have you ever ___ a competition?", o: ["won","winned","wan","win"], a: 0 },
+        { q: "Dad has just ___ a toast.", o: ["made","maked","make","maden"], a: 0 },
+        { q: "I have never ___ in a hot-air balloon.", o: ["flown","flew","flyed","fly"], a: 0 },
+        { q: "Have you ___ your New Year wish yet?", o: ["written","wrote","writed","writ"], a: 0 },
+        { q: "She has ___ to the shop for tangerines.", o: ["gone","went","goed","go"], a: 0 }
+      ]
+    },
+
+    /* ===== 5. ФИНАЛ ===== */
+    { part: "final", type: "escape", title: "🎄 Escape Room: Новогодний Roblox",
+      story: "31 декабря, 23:50. Максим зашёл в новую игру в Roblox — и застрял в зимнем замке! 🏰❄️ Кот Thomas прыгнул на клавиатуру и запер все двери. Чтобы выйти до полуночи и увидеть салют, пройди 6 комнат!",
+      rooms: [
+        { q: "🚪 Комната 1. На двери надпись: «I have ___ seen this castle!» (только что)", o: ["just","yet","ago"], a: 0 },
+        { q: "🎁 Комната 2. В сундуке подарок: «Santa ___ the presents last night.»", o: ["brought","has brought"], a: 0 },
+        { q: "🐱 Комната 3. Thomas мяукает: «I have ___ all the tangerines!» Впиши 3-ю форму глагола eat.", a: ["eaten"], hint: "eat – ate – …" },
+        { q: "🥁 Комната 4. Барабан с кодом: «___ you ever played the drums at midnight?»", o: ["Have","Did","Do"], a: 0 },
+        { q: "⛄ Комната 5. Снеговик спрашивает: «I haven't made a wish ___.»", o: ["yet","already","just"], a: 0 },
+        { q: "🎆 Комната 6. Последняя дверь! Впиши 3-ю форму глагола win: «Maksim has ___ the game!»", a: ["won"], hint: "win – won – …" }
+      ]
+    }
+  ]
+});
+</script>
+</body></html>
