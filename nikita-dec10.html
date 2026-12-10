@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Никита", nameEn: "Nikita", gender: "m",
+  theme: "football",
+  teacher: "",
+  title: "Holidays: Present & Past + at / in / on",
+  intro: "Короткое ДЗ перед Новым годом ⚽🎄 Всего **6 небольших заданий**, минут на 10–15. Повторяем **Present Simple, Present Continuous и Past Simple**, предлоги **at / in / on** и слова **Holidays**.",
+  celebrate: { text: "GOAL! Всё верно! С наступающим! 🎄", emoji: "❄️", rain: ["❄️", "❅", "❆", "⛄", "⚽"], btn: "Ура!", fx: "confetti", colors: ["#ffffff", "#dff1ff", "#a9d8ff", "#7fc4ff"] },
+  teacherSign: "Надежда",
+
+  rules: [
+    { title: "Present Simple — обычно",
+      text: "Что бывает регулярно: **usually, always, often, every day**. С he / she / it добавляем **-s**. Вопрос и отрицание — с **do / does**.",
+      examples: ["He plays football every Saturday.", "Does he play tennis? — No, he doesn't."],
+      mistake: "He play ❌ → He plays ✅ · He don't ❌ → He doesn't ✅" },
+    { title: "Present Continuous — сейчас",
+      text: "Что происходит прямо сейчас: **now, at the moment, Look!, Listen!** Формула: **am / is / are + глагол-ing**.",
+      examples: ["Look! They are swimming.", "I'm not sleeping, I'm watching a match."],
+      mistake: "I looking ❌ → I am looking ✅" },
+    { title: "Past Simple — в прошлом",
+      text: "**yesterday, last summer, two years ago, in 2025**. Правильные глаголы + **-ed**, неправильные — 2-я форма (go → went, take → took). Вопрос и отрицание — с **did** + начальная форма.",
+      examples: ["We went to Turkey last summer.", "Did you go? — No, I didn't go."],
+      mistake: "Did you went ❌ → Did you go ✅" },
+    { title: "at / in / on",
+      text: "**on** + день недели или дата: on Monday, on 31st December.\n**in** + месяц, год, время года, часть дня, страна или город: in July, in winter, in the morning, in Turkey.\n**at** + время и праздники: at 6 o'clock, at New Year, at night, at the weekend; место-точка: at the airport, at the stadium, at home.",
+      examples: ["on Saturday", "in the evening", "at the hotel"],
+      mistake: "in Monday ❌ → on Monday ✅ · in night ❌ → at night ✅" }
+  ],
+
+  words: [
+    ["go abroad", "поехать за границу", "/ɡəʊ əˈbrɔːd/"],
+    ["book a flight", "забронировать рейс", "/bʊk ə flaɪt/"],
+    ["rent an apartment", "снять квартиру", "/rent ən əˈpɑːtmənt/"],
+    ["hire a bike", "взять велосипед напрокат", "/ˈhaɪər ə baɪk/"],
+    ["go sightseeing", "осматривать достопримечательности", "/ɡəʊ ˈsaɪtsiːɪŋ/"],
+    ["sunbathe", "загорать", "/ˈsʌnbeɪð/"],
+    ["spend money", "тратить деньги", "/spend ˈmʌni/"],
+    ["have a good time", "хорошо проводить время", "/hæv ə ɡʊd taɪm/"],
+    ["take photos", "фотографировать", "/teɪk ˈfəʊtəʊz/"],
+    ["foggy", "туманный", "/ˈfɒɡi/"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "race", skin: "football", title: "Гонка: Holidays",
+      instruction: "Выбери правильный перевод — быстрее соперника!",
+      items: [
+        { q: "hire a bike", o: ["взять велосипед напрокат", "купить велосипед", "починить велосипед"], a: 0 },
+        { q: "go sightseeing", o: ["осматривать достопримечательности", "ходить в поход", "кататься на лыжах"], a: 0 },
+        { q: "foggy", o: ["туманный", "облачный", "ветреный"], a: 0 },
+        { q: "book a flight", o: ["забронировать рейс", "пропустить рейс", "читать книгу в самолёте"], a: 0 },
+        { q: "rent an apartment", o: ["снять квартиру", "продать квартиру", "убрать квартиру"], a: 0 },
+        { q: "spend money", o: ["тратить деньги", "копить деньги", "занимать деньги"], a: 0 }
+      ] },
+
+    { part: "review", type: "mistakes", count: 4, title: "Работа над ошибками",
+      tip: "do/does — когда глагол обычный (like, go, play); am/is/are — когда есть -ing.",
+      items: [
+        { q: "My brother ___ like camping.", o: ["doesn't", "don't", "isn't"], a: 0 },
+        { q: "Look! The players ___ to the coach.", o: ["are listening", "listen", "do listening"], a: 0 },
+        { q: "Do you like sunbathing? — No, I ___.", o: ["don't", "am not", "doesn't"], a: 0 },
+        { q: "Where ___ your sister usually go in summer?", o: ["does", "is", "do"], a: 0 }
+      ] },
+
+    { part: "words", type: "vocab", count: 6, title: "Повторяем слова" },
+
+    { part: "practice", type: "choice", title: "Обычно, сейчас или в прошлом?", rule: [0, 1, 2],
+      instruction: "Посмотри на подсказки: usually / now / last year — и выбери форму.",
+      tip: "usually → Present Simple · now, Look! → am/is/are + -ing · last, ago, yesterday → Past Simple",
+      items: [
+        { q: "Every summer my family ___ to the sea.", o: ["goes", "is going", "went"], a: 0 },
+        { q: "Shh! Dad ___ — he's very tired.", o: ["is sleeping", "sleeps", "slept"], a: 0 },
+        { q: "Last year we ___ an apartment in Sochi.", o: ["rented", "rent", "are renting"], a: 0 },
+        { q: "Look! It ___. Take your hat!", o: ["is snowing", "snows", "snowed"], a: 0 },
+        { q: "___ you have a good time in Turkey last summer?", o: ["Did", "Do", "Are"], a: 0 },
+        { q: "Our coach ___ noisy hotels.", o: ["doesn't like", "isn't liking", "don't like"], a: 0 }
+      ] },
+
+    { part: "practice", type: "choice", title: "at / in / on", rule: 3,
+      instruction: "Выбери предлог.",
+      tip: "on + день/дата · in + месяц, сезон, страна · at + время, праздник, место-точка",
+      items: [
+        { q: "Our match is ___ Saturday.", o: ["on", "in", "at"], a: 0 },
+        { q: "We always go skiing ___ winter.", o: ["in", "on", "at"], a: 0 },
+        { q: "The bus leaves ___ 7 o'clock.", o: ["at", "in", "on"], a: 0 },
+        { q: "My birthday is ___ March.", o: ["in", "on", "at"], a: 0 },
+        { q: "We met our coach ___ the airport.", o: ["at", "on", "in"], a: 0 },
+        { q: "What do you usually do ___ New Year?", o: ["at", "in", "on"], a: 0 }
+      ] },
+
+    { part: "exam", type: "exam", show: "ОГЭ Шоу", time: 60, title: "ОГЭ: грамматика и словообразование",
+      instruction: "Как на ОГЭ: измени слово в скобках так, чтобы оно подходило по смыслу.",
+      tip: "История в прошлом → Past Simple (go → went, take → took). Now → am/is/are + -ing.",
+      items: [
+        { q: "Last winter Nikita ___ to Sochi with his football team.", word: "GO", a: ["went"] },
+        { q: "The boys ___ in a small hotel near the mountains.", word: "STAY", a: ["stayed"] },
+        { q: "Nikita ___ a lot of photos of the snowy mountains.", word: "TAKE", a: ["took"] },
+        { q: "The view from his room was ___.", word: "WONDER", a: ["wonderful"] },
+        { q: "It was the ___ holiday of his life!", word: "GOOD", a: ["best"] },
+        { q: "Now Nikita ___ these photos to his friends.", word: "SHOW", a: ["is showing"] }
+      ] }
+  ]
+});
+</script>
+</body></html>
