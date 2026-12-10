@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Юлия", nameEn: "Yulia", gender: "f", formal: true,
+  theme: "barbie",
+  teacher: "",
+  title: "New Year resolutions & Festive food · времена · conditionals · passive · ЕГЭ 38",
+  intro: "Юлия, Новый год уже близко! 🎄 В этом ДЗ две темы: **New Year resolutions** (обещания себе) и **Festive food** (праздничная еда). На этих словах добиваем ошибки прошлого раза: **Past Perfect / Present Perfect / Past Simple**, **conditionals**, **Passive** и **косвенную речь**. Потом говорение, два **ЕГЭ-шоу** (задания с «Решу ЕГЭ») и **задание 38**: выберите один из четырёх вариантов и напишите эссе. 🎾✨",
+  celebrate: { text: "Game, set and match, Yulia! Happy New Year! 🎄", emoji: "🎾", rain: ["🎾","💖","✨","🎄","🍊","🥂"], btn: "Ещё раз!", fx: "both" },
+  teacherSign: "Your teacher 💖",
+
+  rules: [
+    { title: "Past Simple или Present Perfect",
+      text: "**Past Simple** — когда есть **конкретное прошлое время**: *ago, yesterday, last January, in 2019, when I was ten*. Вопросы **How long ago…?** и **When…?** — всегда Past Simple.\n**Present Perfect** — время не названо или период ещё идёт: *since, since then, so far, ever, never, yet, already, this year*.",
+      examples: ["How long ago did you make your first resolution?", "I made it seven years ago.", "So far I have stuck to my plan.", "I started Pilates in January and I haven't stopped since."],
+      mistake: "❌ How long ago have you made…? → ✅ How long ago **did** you **make**…?\n❌ haven't stoped → ✅ hasn't **stopped** (stop → sto**pp**ed; she → **has**)" },
+    { title: "Past Perfect и Past Continuous",
+      text: "**Past Perfect** (had + V3) — действие **раньше** другого прошлого действия или к моменту в прошлом: *by February, by the time, before, the day before*.\nЗапомните: **It was the first time + Past Perfect**; **It's the first time + Present Perfect**.\n**Past Continuous** — процесс в момент в прошлом: *I was / you, we, they* ***were*** *+ -ing*.",
+      examples: ["By February I had already fallen off the wagon.", "It was the first time I had ever cooked from scratch.", "It's the first time I've ever kept a habit tracker!", "While we were setting the table, the guests arrived."],
+      mistake: "❌ It was the first time I have ever cooked → ✅ It was the first time I **had ever cooked**\n❌ While they was setting → ✅ While they **were** setting" },
+    { title: "Passive или Active? (ловушка ЕГЭ)",
+      text: "Спросите себя: **подлежащее делает действие само** или **действие делают с ним**?\n*The salad* ***was created*** *in the 1860s* — салат создали → **Passive**.\n*It* ***became*** *a symbol of New Year* — стал сам → **Active**.\nPassive = **be** в нужном времени + **V3**:\nis eaten · was made · **is being** set · **has been** changed · **will be** eaten.\nУчите 3-ю форму: choose – chose – **chosen**, begin – began – **begun**, eat – ate – **eaten**, keep – kept – **kept**, build – built – **built**.\n**Since then** → Present Perfect.",
+      examples: ["Olivier salad was created in Moscow in the 1860s.", "Since then the recipe has been changed many times.", "The leftovers will be eaten on 1 January."],
+      mistake: "❌ was chose → ✅ was **chosen**. ❌ couldn't (в ЕГЭ) → ✅ лучше полностью: **could not**." },
+    { title: "Косвенная речь: сдвиг времён и слов-времени",
+      text: "После **said / told me / asked** время «отъезжает» в прошлое:\nPast Simple → **Past Perfect**, Present Perfect → **Past Perfect**, will → **would**, am going to → **was going to**.\nСлова-времени тоже меняются:\n**yesterday → the day before / the previous day**\n**last week / year → the week / year before**\n**tomorrow → the next day / the following day**\n**this → that**, **my → her/his**.\nВопрос: *asked* ***if / whether*** *+ прямой порядок слов*.",
+      examples: ["Mum: «I made this salad yesterday.» → Mum said that she had made that salad the day before.", "Dad: «I'll set the table tomorrow.» → Dad said that he would set the table the next day."],
+      mistake: "❌ she had made it yesterday → ✅ she had made it **the day before**" },
+    { title: "Unless и фразовые глаголы с TAKE",
+      text: "**Unless = if … not.** После unless — **Present Simple**, как после if. Во второй части — will / won't.\n**take in** — понять, усвоить информацию\n**take down** — записать\n**take sb up on sth** — принять чьё-то предложение",
+      examples: ["Unless you keep track of your habits, you won't make progress.", "The recipe was so long that I couldn't take it all in.", "Gran offered to teach me her signature dish, and I took her up on it."],
+      mistake: "❌ Unless you will keep / Unless you kept → ✅ Unless you **keep**. ❌ take it all down (записать) → ✅ take it all **in** (понять)" },
+    { title: "Задание 38: частые ошибки",
+      text: "**the respondents / the surveyed / the people surveyed** — опрошенные (с артиклем the!).\n**According to** the table / diagram — всегда с **to**.\n**answering the question** «…», 79% of the respondents **have chosen** …\n**followed by** … (78%).\n**the least popular** — наименее популярный (не *less*).\nСпеллинг: **question, analyse, survey, percentage, respectively**.",
+      examples: ["According to the diagram, answering the question \"What do you use your smartphones for?\", 79% of the respondents have chosen \"Email\", followed by \"Making phone calls\" (78%)."],
+      mistake: "❌ 79% of surveyed → ✅ 79% of **the** surveyed / of **the respondents**. ❌ tha questoin → ✅ **the question**" },
+    { title: "Conditionals 0–3 и mixed",
+      text: "**0:** If + Present, Present — всегда так: *If you overeat, you feel stuffed.*\n**1:** If / Unless + Present, **will** — реальное будущее: *If you keep a habit tracker, you'll make progress.*\n**2:** If + Past Simple, **would** + V — нереально **сейчас** («бы»): *If I had more willpower, I wouldn't procrastinate.*\n**3:** If + **Past Perfect**, **would have** + V3 — нереально **в прошлом**: *If I had set a realistic goal, I wouldn't have given up.*\n**Mixed:** If + Past Perfect, would + V **now**: *If I hadn't overeaten last night, I wouldn't feel terrible now.*",
+      examples: ["If I didn't keep track of my progress, I would give up.", "If I had set a more realistic goal, I wouldn't have fallen off the wagon."],
+      mistake: "❌ If I would have set… → ✅ If I **had set**… (в части с if никогда нет would). ❌ If I set a goal (про прошлый год) → ✅ If I **had set**" }
+  ],
+
+  words: [
+    /* New Year resolutions */
+    ["to make a resolution", "дать себе обещание", "/meɪk ə ˌrezəˈluːʃn/", ""],
+    ["to stick to something", "придерживаться", "/stɪk tə/", "stick – stuck – stuck"],
+    ["to give up on", "бросить, сдаться", "/ɡɪv ˈʌp ɒn/", ""],
+    ["a fresh start", "новое начало", "/freʃ stɑːt/", ""],
+    ["willpower", "сила воли", "/ˈwɪlpaʊə/", ""],
+    ["to fall off the wagon", "сорваться", "/fɔːl ɒf ðə ˈwæɡən/", "fall – fell – fallen"],
+    ["a habit tracker", "трекер привычек", "/ˈhæbɪt ˌtrækə/", ""],
+    ["to set a realistic goal", "поставить реалистичную цель", "/set ə ˌrɪəˈlɪstɪk ɡəʊl/", ""],
+    ["to break a habit", "избавиться от привычки", "/breɪk ə ˈhæbɪt/", ""],
+    ["to pick up a habit", "завести привычку", "/pɪk ʌp ə ˈhæbɪt/", ""],
+    ["self-discipline", "самодисциплина", "/ˌself ˈdɪsəplɪn/", ""],
+    ["to keep track of", "отслеживать", "/kiːp ˈtræk əv/", ""],
+    ["motivation", "мотивация", "/ˌməʊtɪˈveɪʃn/", ""],
+    ["to procrastinate", "откладывать на потом", "/prəˈkræstɪneɪt/", ""],
+    ["step by step", "шаг за шагом", "/step baɪ step/", ""],
+    ["to hold oneself accountable", "отвечать перед собой", "/həʊld wʌnˈself əˈkaʊntəbl/", ""],
+    ["a long-term goal", "долгосрочная цель", "/ˌlɒŋ tɜːm ˈɡəʊl/", ""],
+    ["to make progress", "делать успехи", "/meɪk ˈprəʊɡres/", ""],
+    ["to keep a promise", "сдержать обещание", "/kiːp ə ˈprɒmɪs/", ""],
+    ["easier said than done", "легче сказать, чем сделать", "/ˈiːziə sed ðən dʌn/", ""],
+    /* Festive food */
+    ["a feast", "пир, застолье", "/fiːst/", ""],
+    ["leftovers", "остатки еды", "/ˈleftəʊvəz/", ""],
+    ["to indulge", "побаловать себя", "/ɪnˈdʌldʒ/", ""],
+    ["a signature dish", "фирменное блюдо", "/ˈsɪɡnətʃə dɪʃ/", ""],
+    ["to overeat", "переесть", "/ˌəʊvərˈiːt/", "overeat – overate – overeaten"],
+    ["mouth-watering", "аппетитный", "/ˈmaʊθ wɔːtərɪŋ/", ""],
+    ["a recipe", "рецепт", "/ˈresəpi/", "3 слога!"],
+    ["a sweet tooth", "сладкоежка", "/swiːt tuːθ/", "I have a sweet tooth"],
+    ["homemade", "домашний", "/ˌhəʊmˈmeɪd/", ""],
+    ["a starter", "закуска", "/ˈstɑːtə/", ""],
+    ["the main course", "основное блюдо", "/meɪn kɔːs/", ""],
+    ["to be stuffed", "объесться", "/stʌft/", ""],
+    ["to taste", "пробовать на вкус", "/teɪst/", ""],
+    ["tangerines", "мандарины", "/ˌtændʒəˈriːnz/", ""],
+    ["to set the table", "накрывать на стол", "/set ðə ˈteɪbl/", "set – set – set"],
+    ["a toast", "тост", "/təʊst/", "make a toast"],
+    ["savoury", "солёный, несладкий", "/ˈseɪvəri/", ""],
+    ["to have seconds", "взять добавки", "/hæv ˈsekəndz/", ""],
+    ["to cook from scratch", "готовить с нуля", "/kʊk frəm skrætʃ/", ""],
+    ["comfort food", "еда для души", "/ˈkʌmfət fuːd/", ""],
+    /* для задания 38 */
+    ["survey", "опрос", "/ˈsɜːveɪ/", "ударение на 1-й слог"],
+    ["respondent", "участник опроса", "/rɪˈspɒndənt/", ""],
+    ["respectively", "соответственно", "/rɪˈspektɪvli/", ""],
+    ["followed by", "за которым следует", "/ˈfɒləʊd baɪ/", ""],
+    ["take sb up on sth", "принять (чьё-то предложение)", "/teɪk ʌp ɒn/", "I'll take you up on that!"]
+  ],
+
+  tasks: [
+    /* 1. РАЗМИНКА */
+    { part: "warmup", type: "wordfall", title: "Словопад: resolutions & festive food", count: 10, speed: 7, dir: "en-ru" },
+
+    /* 2. РАБОТА НАД ОШИБКАМИ */
+    { part: "review", type: "mistakes", count: 6, title: "Работа над ошибками", rule: [0,1,3,4],
+      instruction: "Новые примеры на ваши ошибки из прошлого ДЗ — уже на новых словах. Глагол в скобках поставьте в нужную форму.",
+      items: [
+        { q: "How long ago ___ (you / make) your first New Year resolution?", a: ["did you make"] },
+        { q: "When ___ (your mum / first / cook) her signature dish?", a: ["did your mum first cook"] },
+        { q: "I started Pilates in January, and I ___ (not stop) since.", a: ["haven't stopped", "have not stopped"] },
+        { q: "She ___ (stop) eating sweets for a month, but then she fell off the wagon.", a: ["stopped"] },
+        { q: "Mum said: «I made this salad yesterday.» → Mum said that ___.", a: ["she had made that salad the day before", "she had made that salad the previous day", "she had made this salad the day before", "she had made this salad the previous day"] },
+        { q: "Dad said: «I'll set the table tomorrow.» → Dad said that ___.", a: ["he would set the table the next day", "he would set the table the following day"] },
+        { q: "The recipe was so long that I couldn't take it all ___.", o: ["in", "down", "up"], a: 0 },
+        { q: "Gran offered to teach me her signature dish, and I took her ___ on it.", o: ["up", "in", "over"], a: 0 },
+        { q: "By midnight everyone was stuffed because they ___ (have) seconds of everything.", a: ["had had"] },
+        { q: "It was the first time I ___ (ever / cook) a whole feast from scratch.", a: ["had ever cooked"] },
+        { q: "While we ___ (set) the table, the guests arrived.", a: ["were setting"] },
+        { q: "No sooner ___ (we / sit) down at the table than the clock struck twelve.", a: ["had we sat"] },
+        { q: "Unless you ___ (keep) track of your habits, you ___ (not make) progress. — две формы через пробел", a: ["keep won't make", "keep will not make"] },
+        { q: "Мой брат ест только макароны без ничего. → He is so ___ about food.", a: ["fussy"] },
+        { q: "She told me my cake was a bit dry, but in a very kind way. She's so ___.", o: ["tactful", "honest", "rude"], a: 0 },
+        { q: "He always brings tangerines and remembers who has a sweet tooth. He's very ___ (SYN thoughtful).", a: ["considerate"] }
+      ] },
+
+    /* 3. ПОВТОРЯЕМ СЛОВА */
+    { part: "words", type: "vocab", count: 8, title: "Повторяем слова" },
+
+    /* 4. ОТРАБОТКА */
+    { part: "practice", type: "chat", title: "Интервью: New Year resolutions 🎤", rule: [0,1,4,6],
+      instruction: "Журналистка спортивного канала спрашивает вас про обещания себе на Новый год. Выбирайте ответы без ошибок. Потом прочитайте весь диалог вслух — это тоже говорение!",
+      who: { name: "Kate · Sport TV", avatar: "🎙️" },
+      script: [
+        { say: "Hi Yulia! 🎄 It's almost New Year. How long ago did you make your first New Year resolution?" },
+        { q: "Kate: How long ago did you make your first New Year resolution?", me: [
+          { t: "I made my first one when I was ten — about seven years ago.", ok: true, reply: "Cute! Did you keep your promise?" },
+          { t: "I have made my first one seven years ago.", fb: "💡 ago → Past Simple: I **made** it seven years ago." } ] },
+        { q: "Kate: Did you keep your promise?", me: [
+          { t: "No! By February I had already fallen off the wagon.", ok: true, reply: "Ha-ha, like everyone! And this year — have you kept your promises so far?" },
+          { t: "No! By February I have already fallen off the wagon.", fb: "💡 By February (момент в прошлом) → **Past Perfect**: I had already fallen off the wagon." } ] },
+        { q: "Kate: Have you kept your promises so far?", me: [
+          { t: "Yes, so far I've stuck to my plan: Pilates three times a week.", ok: true, reply: "Impressive! What helps you?" },
+          { t: "Yes, so far I stuck to my plan: Pilates three times a week.", fb: "💡 so far → **Present Perfect**: I've stuck (stick – stuck – stuck)." } ] },
+        { q: "Kate: What helps you?", me: [
+          { t: "A habit tracker. If I didn't keep track of my progress, I would give up.", ok: true, reply: "Good tip! And during the holidays — will you indulge a little?" },
+          { t: "A habit tracker. If I don't kept track of my progress, I would give up.", fb: "💡 2nd conditional: If + **Past Simple** (didn't keep), would + V." } ] },
+        { q: "Kate: Will you indulge a little?", me: [
+          { t: "Unless my coach sees me, I'll have seconds of Olivier salad! 😄", ok: true, reply: "Ha-ha! And what's your biggest regret about last year?" },
+          { t: "Unless my coach will see me, I'll have seconds of Olivier salad!", fb: "💡 После unless — Present Simple: unless my coach **sees** me." } ] },
+        { q: "Kate: What's your biggest regret about last year?", me: [
+          { t: "If I had set a more realistic goal, I wouldn't have given up so fast.", ok: true, reply: "Great advice for everyone! Happy New Year, Yulia! 🎄✨" },
+          { t: "If I set a more realistic goal, I wouldn't have given up so fast.", fb: "💡 Про прошлое → 3rd conditional: If + **Past Perfect** (had set), would have + V3." } ] }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Past Perfect, Present Perfect или Past Simple?", rule: [0,1],
+      instruction: "История одного обещания. Поставьте глагол в правильную форму.",
+      tip: "ago / last January → Past Simple; so far / since / ever (до сейчас) → Present Perfect; by the time / by the end / It was the first time → Past Perfect.",
+      items: [
+        "Last January I {made} a resolution to stop eating sweets. (make)",
+        "But I have a real sweet tooth, and by the end of the month I {had fallen} off the wagon. (fall)",
+        "This year I {have set} a realistic goal: no sweets after 6 p.m. (set)",
+        "So far I {have stuck} to it — for three weeks already! (stick)",
+        "Before I started using a habit tracker, I {had never kept} track of my progress. (never / keep)",
+        "It's the first time I {have ever held} myself accountable like this. (ever / hold)",
+        "It was the first time my brother {had ever cooked} from scratch, so the salad tasted a bit strange. (ever / cook)",
+        "By the time the guests arrived, we {had already set} the table. (already / set)",
+        "Since then, Mum's Olivier {has become} our family's signature dish. (become)",
+        "— {Have you ever tried} homemade tangerine jam? (you / ever / try)"
+      ] },
+
+    { part: "practice", type: "gaps", title: "Passive: история салата Оливье 🥗", rule: 2,
+      instruction: "Поставьте глагол в нужную форму. Сначала решите: Active или Passive? Внимание: одно предложение — ловушка, там Active.",
+      tip: "Passive = be + V3. Если подлежащее само «становится» — Active (became).",
+      items: [
+        "Olivier salad {was created} in Moscow in the 1860s. (CREATE)",
+        "It {was named} after its chef, Lucien Olivier. (NAME)",
+        "The original recipe {was kept} secret, so nobody knows it exactly. (KEEP)",
+        "Since then the recipe {has been changed} many times. (CHANGE)",
+        "Over time the dish {became} a symbol of the New Year feast. (BECOME)",
+        "Today it {is eaten} in almost every Russian family on New Year's Eve. (EAT)",
+        "Last year our salad {was made} from scratch by my dad. (MAKE)",
+        "Look! The table {is being set} right now — the guests are coming! (SET)",
+        "The leftovers {will be eaten} on 1 January — that's a tradition too! (EAT)"
+      ] },
+
+    { part: "practice", type: "rewrite", title: "Conditionals: обещания себе", rule: [4,6],
+      instruction: "Перепишите предложение. Начните с подсказки. Подумайте: это про будущее, про «сейчас» или про прошлое?",
+      tip: "1st: If + Present, will. 2nd: If + Past, would + V. 3rd: If + Past Perfect, would have + V3. Mixed: If + Past Perfect, would + V now.",
+      items: [
+        { q: "I didn't set a realistic goal, so I gave up.", hint: "If I had…", a: ["If I had set a realistic goal, I wouldn't have given up", "If I had set a realistic goal, I would not have given up"] },
+        { q: "I don't have enough willpower, so I procrastinate.", hint: "If I had more willpower, …", a: ["If I had more willpower, I wouldn't procrastinate", "If I had more willpower, I would not procrastinate"] },
+        { q: "Keep a habit tracker, and you will make progress.", hint: "If you…", a: ["If you keep a habit tracker, you will make progress", "If you keep a habit tracker, you'll make progress"] },
+        { q: "If you don't hold yourself accountable, you will fall off the wagon.", hint: "Unless…", a: ["Unless you hold yourself accountable, you will fall off the wagon", "Unless you hold yourself accountable, you'll fall off the wagon"] },
+        { q: "I overate last night, so I feel terrible now.", hint: "If I hadn't…", a: ["If I hadn't overeaten last night, I wouldn't feel terrible now", "If I had not overeaten last night, I would not feel terrible now", "If I hadn't overeaten last night, I wouldn't feel so terrible now"] }
+      ] },
+
+    { part: "practice", type: "rewrite", title: "Косвенная речь и инверсия", rule: [1,3],
+      instruction: "Перепишите предложение. Начните с подсказки. Не забудьте сдвинуть время и слова-времени!",
+      tip: "yesterday → the day before, last week / year → the week / year before, tomorrow → the next day; No sooner had … than; Hardly had … when.",
+      items: [
+        { q: "Coach: «You stuck to your plan perfectly last week.»", hint: "My coach told me that…", a: ["My coach told me that I had stuck to my plan perfectly the week before", "My coach told me that I had stuck to my plan perfectly the previous week"] },
+        { q: "Mum: «I'm going to cook my signature dish tomorrow.»", hint: "Mum said that…", a: ["Mum said that she was going to cook her signature dish the next day", "Mum said that she was going to cook her signature dish the following day"] },
+        { q: "Kate: «I have never made a New Year resolution.»", hint: "Kate said that…", a: ["Kate said that she had never made a New Year resolution"] },
+        { q: "My friend: «Did you keep your promise last year?»", hint: "My friend asked if…", a: ["My friend asked if I had kept my promise the year before", "My friend asked if I had kept my promise the previous year", "My friend asked whether I had kept my promise the year before", "My friend asked whether I had kept my promise the previous year"] },
+        { q: "We sat down at the table. Immediately the fireworks started.", hint: "No sooner…", a: ["No sooner had we sat down at the table than the fireworks started"] },
+        { q: "I had just tasted the cake. Then Mum asked for my opinion.", hint: "Hardly…", a: ["Hardly had I tasted the cake when Mum asked for my opinion"] }
+      ] },
+
+    { part: "practice", type: "spot", title: "Исправляем начало эссе 38", rule: 5,
+      instruction: "Это начало эссе про смартфоны (почти как ваше 😉). В нём 7 ошибок — найдите и исправьте.",
+      text: "I am doing a project on what people use their smartphones for in Zetland. I have found a bar chart with some results of a survey. In this essay I will [analize=>analyse|analyze] the data and express my opinion on the subject of the project. [According=>According to] the diagram, answering [tha=>the] [questoin=>question] \"What do you use your smartphones for?\", 79% of [surveyed=>the surveyed|the respondents] have chosen \"Email\", [follow=>followed] by \"Making phone calls\" (78%). By contrast, the [less=>least] popular option is \"Paying for purchases\" with 15%." },
+
+    /* 5. ГОВОРЕНИЕ */
+    { part: "speak", type: "speak", max: 300, title: "Говорение: New Year & festive food",
+      tip: "Как на ЕГЭ (задание 3): на каждый вопрос — **около 40 секунд**, 2–3 полных предложения. Прочитайте вопрос вслух, потом отвечайте. Используйте слова урока и времена: ago → Past Simple, so far → Present Perfect, by February → Past Perfect, If I had… → 3rd conditional.",
+      items: [
+        "What did you promise yourself last January? Did you keep your promise? Why or why not?",
+        "Choose 3 phrases from the list (e.g. *stick to, fall off the wagon, set a realistic goal*) and make true sentences about yourself.",
+        "If you could change one thing about last year, what would it be?",
+        "How would you explain Olivier salad to a foreigner?",
+        "Describe your family's signature dish: ingredients, who cooks it and why everyone loves it. Use at least 4 phrases from the list."
+      ] },
+
+    /* 6. ЕГЭ — задания с «Решу ЕГЭ» */
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: грамматика 19–24", time: 60, title: "ЕГЭ Шоу: грамматика", rule: [0,1,2],
+      instruction: "Задания 19–24 с «Решу ЕГЭ» (тексты про Теотиуакан, Запретный город и Великую Китайскую стену). Преобразуйте слово так, чтобы оно грамматически подходило по смыслу. На каждый вопрос — **1 минута**. ⏱",
+      items: [
+        { q: "Long ago Teotihuacan was an important religious and economic centre. However, after there ___ a great fire, for some unknown reason all the population decided to leave the city.", word: "BE", a: ["was", "had been"] },
+        { q: "Since then Teotihuacan ___ the Aztecs, the Spanish invasion and many other people and events.", word: "SEE", a: ["has seen"] },
+        { q: "Nowadays Teotihuacan is visited by millions of people every year. Archeologists are sure that it ___ popular in the future being a must-see if you're in Mexico City.", word: "REMAIN", a: ["will remain"] },
+        { q: "Until 1924 when the last emperor of China had to leave the palace, twenty four emperors of the two dynasties ___ here.", word: "RULE", a: ["had ruled", "had been ruling"] },
+        { q: "Protected by UNESCO, the Palace Museum ___ by millions of tourists every year.", word: "VISIT", a: ["is visited"] },
+        { q: "Chinese people ___ a lot of time and money in the Forbidden City lately …", word: "INVEST", a: ["have invested"] },
+        { q: "The Great Wall ___ by several Chinese dynasties in order to protect the Chinese Empire from different aggressors.", word: "BUILD", a: ["was built"] },
+        { q: "The building of the Wall of stone and earth ___ in the 6th century BC and lasted until the 16th century AD.", word: "BEGIN", a: ["began", "was begun"] },
+        { q: "It ___ that from 2 to 3 million Chinese people died during its construction.", word: "KNOW", a: ["is known"] },
+        { q: "Since then, the Great Wall of China ___ a symbol of wisdom and bravery of the Chinese people.", word: "BECOME", a: ["has become"] },
+        { q: "This treasure is protected by UNESCO and future generations ___ the Great Wall with the same wonder.", word: "SEE", a: ["will see"] }
+      ], tip: "Ищите маркеры: since then / lately → Present Perfect, until 1924 (раньше другого прошлого) → Past Perfect, in the future → will, every year → Present. Кто делает действие? Если не подлежащее — Passive." },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: словообразование 25–29", time: 60, title: "ЕГЭ Шоу: словообразование",
+      instruction: "Задания 25–29 с «Решу ЕГЭ» (тексты про жвачку Bubble gum и изобретателя компьютера Конрада Цузе). Образуйте однокоренное слово, которое подходит по смыслу. На каждый вопрос — **1 минута**. ⏱",
+      items: [
+        { q: "Bubble gum is a type of chewing gum that is especially designed for blowing bubbles. It is ___ pink in colour and has a particular flavour.", word: "USUAL", a: ["usually"] },
+        { q: "In his spare time Diemer was trying new gum recipes and, by accident, invented a ___ gum.", word: "DIFFER", a: ["different"] },
+        { q: "It was less ___ than regular chewing gum and it stretched more easily.", word: "STICK", a: ["sticky"] },
+        { q: "When Walter Diemer, who was 23 years old at that time, saw the bubbles, produced by his new gum, he saw the ___ …", word: "POSSIBLE", a: ["possibility"] },
+        { q: "He took the gum, which he had given the name Bubble Bubble, to the nearby grocery store and made a ___ to the salesmen to show the extraordinary features of his gum.", word: "DEMONSTRATE", a: ["demonstration"] },
+        { q: "It was a large-scale, programme-controlled machine which could make a very complex ___.", word: "CALCULATE", a: ["calculation"] },
+        { q: "However, after World War II an important ___ was made that the first computer was, in fact, made in Germany in 1941.", word: "DISCOVER", a: ["discovery"] },
+        { q: "Later Konrad Zuce founded a company in order to build computers that could be used by an engineer or a ___.", word: "SCIENCE", a: ["scientist"] },
+        { q: "Konrad Zuce also developed the first real programming language, which shows an amazing ___ …", word: "SIMILAR", a: ["similarity"] },
+        { q: "Unfortunately, the role of this man, who was years ahead of his time, is still ___ to many people.", word: "KNOWN", a: ["unknown"] },
+        { q: "Maybe for the 'official' history of computers it is ___ to accept that Konrad Zuce was on the wrong side of World War II.", word: "POSSIBLE", a: ["impossible"] }
+      ], tip: "Какая часть речи нужна? После a / the / an amazing — существительное, перед существительным — прилагательное, с глаголом — наречие. Смысл «не…» → приставка un- / im-." },
+
+    /* 7. ЗАДАНИЕ 38 — блок вставляется сам перед «Финалом» (hw-ege38.js) */
+
+    /* 8. ФИНАЛ */
+    { part: "final", type: "detective", rule: [0,1,2], title: "Финал. Детектив: пропавшее фирменное блюдо",
+      case: "The Case of the Missing Signature Dish 🎂",
+      story: "New Year's Eve at Yulia's home. Mum's homemade Napoleon cake is the family's signature dish — and the star of the feast. At 23:30 Mum goes to the balcony to get it… but the cake has disappeared! Luckily, Yulia was filming the evening for her blog @yulia.court.pilates. Answer the questions correctly to get clues and find the thief.",
+      steps: [
+        { q: "Mum ___ the cake from scratch the day before.", o: ["had made", "has made", "was made"], a: 0, clue: "The cake was on the balcony. Only three people went near the balcony that evening." },
+        { q: "At 23:10, while everybody ___ the table, someone went out to the balcony.", o: ["was setting", "set", "has set"], a: 0, clue: "In Yulia's video at 23:10 you can see someone in a red Santa hat near the balcony door." },
+        { q: "Granny says: «I ___ in the kitchen since ten o'clock — I'm making Olivier!»", o: ["have been", "was", "had been"], a: 0, clue: "Dad confirms: Granny hasn't left the kitchen all evening." },
+        { q: "At 23:10 Uncle Oleg ___ a long toast — everybody was listening to him.", o: ["was making", "has made", "had been made"], a: 0, clue: "Uncle Oleg was standing at the table with a glass from 23:05 to 23:15." },
+        { q: "Later the cake ___ under the bed in cousin Misha's room — with a big piece missing!", o: ["was found", "found", "has found"], a: 0, clue: "Next to it there were a red Santa hat and a spoon. Misha has a famous sweet tooth." }
+      ],
+      suspects: [
+        { name: "Granny", emoji: "👵", desc: "has been cooking in the kitchen all evening" },
+        { name: "Uncle Oleg", emoji: "🥂", desc: "loves making long toasts" },
+        { name: "Misha", emoji: "🎅", desc: "Yulia's 8-year-old cousin with a big sweet tooth" }
+      ],
+      culprit: 2,
+      solution: "It was Misha! He couldn't wait until midnight: he had eaten a big piece and hidden the rest under his bed. Yulia's video showed everything 🎥 Luckily, there was enough cake for everyone — and Misha made his first New Year resolution: no more secret desserts! 🎄💖" }
+  ]
+});
+</script>
+<script>window.EGE38 = { formal: true, pick: ["phones", "books", "social", "music"], sample: "electronics" };</script>
+<script src="hw-ege38.js"></script>
+</body></html>
