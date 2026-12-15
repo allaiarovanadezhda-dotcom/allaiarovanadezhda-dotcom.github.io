@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Тимофей", nameEn: "Timofey", gender: "m",
+  theme: "gamer",
+  teacher: "",
+  whatsapp: true,
+  title: "Новогоднее ДЗ: do / does и много-много слов",
+  intro: "Привет, **Тимофей**! 🎄 Сегодня новогоднее ДЗ: **множественное число**, **do / does**, **don't / doesn't** и зимние глаголы. Собирай предложения как пазл и забивай шайбы! 🏒",
+  celebrate: { text: "Ура, Тимофей! Всё верно! С Новым годом! 🎄", emoji: "⛄", rain: ["❄️","❄️","❄️","🎄","⭐","🏒"], btn: "Ура! ❄️", fx: "fireworks" },
+
+  rules: [
+    { title: "Много: -s или -es",
+      text: "Если предметов много, добавляем **-s**: cat → cats. После **s, x, sh, ch, o** добавляем **-es**: box → boxes, tomato → tomatoes. Слова-хитрецы меняются целиком: mouse → mice, а fish → fish (не меняется!).",
+      examples: ["one fox → two foxes 🦊", "one potato → three potatoes 🥔", "one mouse → two mice 🐭", "one fish → five fish 🐟"],
+      mistake: "boxs ❌ → boxes ✅,  fishes ❌ → fish ✅" },
+    { title: "He / she / it + s",
+      text: "Когда говорим про **он, она, оно** (Тимофей, мама, кот), к глаголу добавляем **-s**: I play → he **plays**.",
+      examples: ["I play hockey. → Timofey plays hockey. 🏒", "I eat. → My cat eats. 🐱"],
+      mistake: "He play ❌ → He plays ✅" },
+    { title: "Вопрос: Do или Does?",
+      text: "**Do** — с I, you, we, they и когда много (cats, dogs). **Does** — с he, she, it и когда один (Timofey, my cat). Ответ: Yes, I **do**. / Yes, it **does**.",
+      examples: ["Do you like snow? — Yes, I do. ❄️", "Does your dog run? — Yes, it does. 🐶"],
+      mistake: "Does you…? ❌ → Do you…? ✅" },
+    { title: "Не делает: don't / doesn't",
+      text: "**don't** — с I, you, we, they. **doesn't** — с he, she, it. После doesn't глагол **без -s**!",
+      examples: ["I don't like rain. 🌧️", "My cat doesn't like snow. 🐱", "He doesn't play. (не plays!)"],
+      mistake: "He doesn't plays ❌ → He doesn't play ✅" },
+    { title: "Маленькое слово the",
+      text: "Перед местом часто нужно **the**: on **the** bed, in **the** park, on **the** sofa.",
+      examples: ["Cats sleep on the bed. 🛏️", "Dogs run in the park. 🌳"],
+      mistake: "in park ❌ → in the park ✅" }
+  ],
+
+  words: [
+    ["play snowballs", "играть в снежки ❄️"],
+    ["make a snowman", "лепить снеговика ⛄"],
+    ["decorate a Christmas tree", "наряжать ёлку 🎄"],
+    ["eat", "есть, кушать 🍎"],
+    ["sleep", "спать 😴"],
+    ["drink", "пить 🥤"],
+    ["run", "бегать 🏃"],
+    ["jump", "прыгать 🦘"],
+    ["swim", "плавать 🏊"],
+    ["like", "любить, нравиться ❤️"]
+  ],
+
+  tasks: [
+    /* 1. РАЗМИНКА */
+    { part: "warmup", type: "race", title: "Зимний хоккейный матч",
+      instruction: "Выбери верный ответ — и шайба летит в ворота! 🏒",
+      skinText: { me: "🏒", rival: "🧤", goal: "🥅", meName: "Тимофей", rivalName: "Вратарь", title: "Зимний хоккейный матч",
+        ok: ["ГОЛ! 🥅", "Шайба в воротах!", "Супер бросок!", "Вот это скорость! ⛸️"],
+        bad: "Вратарь поймал шайбу! 🧤", win: "ГОЛ! Ты победил! 🏆", lose: "Вратарь оказался быстрее — сыграй ещё раз!" },
+      items: [
+        { q: "⛄ make a …", o: ["snowman", "snowball", "tree"], a: 0 },
+        { q: "🎄 decorate a Christmas …", o: ["tree", "snowman", "box"], a: 0 },
+        { q: "❄️ play …", o: ["snowballs", "snowman", "tree"], a: 0 },
+        { q: "🦊 one fox → two …", o: ["foxes", "foxs"], a: 0 },
+        { q: "🍅 one tomato → three …", o: ["tomatoes", "tomatos"], a: 0 },
+        { q: "🐭 one mouse → two …", o: ["mice", "mouses"], a: 0 },
+        { q: "😴 sleep — это…", o: ["спать", "есть", "пить"], a: 0 },
+        { q: "🥤 drink — это…", o: ["пить", "прыгать", "спать"], a: 0 }
+      ] },
+
+    /* 2. РАБОТА НАД ОШИБКАМИ */
+    { part: "review", type: "mistakes", title: "Работа над ошибками", count: 6,
+      items: [
+        { q: "🦊 one fox → two …", o: ["foxes", "foxs"], a: 0 },
+        { q: "🥔 one potato → three …", o: ["potatoes", "potatos"], a: 0 },
+        { q: "🐟 one fish → five …", o: ["fish", "fishes"], a: 0 },
+        { q: "🧥 jacket — это…", o: ["куртка", "пальто"], a: 0 },
+        { q: "🧥 coat — это…", o: ["пальто", "куртка"], a: 0 },
+        { q: "🐶🌳 Dogs play in …", o: ["the garden", "garden"], a: 0 },
+        { q: "🐱🛋️ My cat sleeps on …", o: ["the sofa", "sofa"], a: 0 }
+      ] },
+
+    /* 3. ПОВТОРЯЕМ СЛОВА */
+    { part: "words", type: "vocab", title: "Повторяем слова", count: 8 },
+
+    { part: "words", type: "memory", title: "Мемори: зимние глаголы",
+      instruction: "Найди пары: слово и перевод. 🧠",
+      count: 8, time: 120,
+      pairs: [
+        ["play snowballs", "играть в снежки ❄️"],
+        ["make a snowman", "лепить снеговика ⛄"],
+        ["decorate a Christmas tree", "наряжать ёлку 🎄"],
+        ["eat", "есть 🍎"],
+        ["sleep", "спать 😴"],
+        ["drink", "пить 🥤"],
+        ["run", "бегать 🏃"],
+        ["jump", "прыгать 🦘"]
+      ] },
+
+    /* 4. ОТРАБОТКА */
+    { part: "practice", type: "bank", title: "Один или много?", rule: 0,
+      instruction: "Вставь слово из банка. Осторожно: есть слова-ловушки! 🪤",
+      items: [
+        "one fox 🦊 → three {foxes}",
+        "one dress 👗 → two {dresses}",
+        "one potato 🥔 → five {potatoes}",
+        "one bus 🚌 → two {buses}",
+        "one hamster 🐹 → four {hamsters}",
+        "one mouse 🐭 → two {mice}",
+        "one fish 🐟 → three {fish}"
+      ],
+      extra: ["foxs", "potatos", "mouses", "fishes"],
+      tip: "После s, x, sh, ch, o — пишем -es. Fish не меняется." },
+
+    { part: "practice", type: "choice", title: "Do или Does?", rule: 2,
+      instruction: "Выбери Do или Does. 🤔",
+      items: [
+        { q: "___ you like hockey? 🏒", o: ["Do", "Does"], a: 0 },
+        { q: "___ Timofey like cats? 🐱", o: ["Does", "Do"], a: 0 },
+        { q: "___ your dog run in the park? 🐶", o: ["Does", "Do"], a: 0 },
+        { q: "___ they make a snowman? ⛄", o: ["Do", "Does"], a: 0 },
+        { q: "___ Mum decorate the Christmas tree? 🎄", o: ["Does", "Do"], a: 0 },
+        { q: "Do you like snowballs? — Yes, I ___. ❄️", o: ["do", "does"], a: 0 },
+        { q: "Does your hamster sleep a lot? — Yes, it ___. 🐹", o: ["does", "do"], a: 0 }
+      ],
+      tip: "Do — I, you, we, they. Does — he, she, it." },
+
+    { part: "practice", type: "choice", title: "Don't или doesn't?", rule: 3,
+      instruction: "Выбери don't или doesn't. 🙅",
+      items: [
+        { q: "I ___ like rain. 🌧️", o: ["don't", "doesn't"], a: 0 },
+        { q: "My cat ___ like snow. 🐱❄️", o: ["doesn't", "don't"], a: 0 },
+        { q: "We ___ play snowballs in summer. ☀️", o: ["don't", "doesn't"], a: 0 },
+        { q: "Hamsters ___ swim. 🐹", o: ["don't", "doesn't"], a: 0 },
+        { q: "My dog ___ sleep on the sofa. 🐶", o: ["doesn't", "don't"], a: 0 },
+        { q: "Sonya doesn't ___ hockey. 🏒", o: ["play", "plays"], a: 0 }
+      ],
+      tip: "don't — I, you, we, they. doesn't — he, she, it. После doesn't глагол без -s." },
+
+    { part: "practice", type: "bank", title: "Что он делает?", rule: 1,
+      instruction: "Он, она, кот — добавляем -s. Вставь слово из банка. ✨",
+      items: [
+        "Timofey {plays} hockey. 🏒",
+        "My cat {sleeps} on the bed. 🐱",
+        "Mum {decorates} the Christmas tree. 🎄",
+        "My dog {runs} in the park. 🐶",
+        "My hamster {eats} carrots. 🐹🥕",
+        "Sonya {makes} a snowman. ⛄"
+      ],
+      extra: ["play", "sleep", "eat"],
+      tip: "He / she / it + s: he plays, she makes." },
+
+    { part: "practice", type: "order", title: "Пазл: собери предложение", rule: [2, 4],
+      instruction: "Перетащи слова по порядку. 🧩 Не забудь маленькое слово the!",
+      items: [
+        "Cats sleep on the sofa.",
+        "Do you like snowballs?",
+        "My dog doesn't eat tomatoes.",
+        "Does Timofey play hockey?",
+        { a: "We make a snowman in winter.", alt: ["In winter we make a snowman."] },
+        "I decorate the Christmas tree."
+      ],
+      tip: "Вопрос начинается с Do или Does. Перед местом — the." },
+
+    { part: "practice", type: "millionaire", title: "Кто хочет стать миллионером? 💰",
+      instruction: "Отвечай правильно и поднимайся всё выше! Подсказка 50:50 — один раз.",
+      items: [
+        { q: "___ you play hockey? 🏒", o: ["Do", "Does", "Is", "Are"], a: 0 },
+        { q: "My cat ___ like water. 🐱💧", o: ["doesn't", "don't", "isn't", "not"], a: 0 },
+        { q: "one box → two ___ 📦", o: ["boxes", "boxs", "box", "boxies"], a: 0 },
+        { q: "Does your dog run? — Yes, it ___. 🐶", o: ["does", "do", "is", "runs"], a: 0 },
+        { q: "Timofey ___ a snowman. ⛄", o: ["makes", "make", "making", "do make"], a: 0 },
+        { q: "We ___ a Christmas tree in December. 🎄", o: ["decorate", "decorates", "does decorate", "decorating"], a: 0 },
+        { q: "Do they play snowballs? — No, they ___. ❄️", o: ["don't", "doesn't", "not", "aren't"], a: 0 },
+        { q: "one mouse → three ___ 🐭", o: ["mice", "mouses", "mouse", "mices"], a: 0 }
+      ] },
+
+    /* 5. ГОВОРЕНИЕ */
+    { part: "speak", type: "speak", title: "Говорим!", max: 60,
+      tip: "Отвечай целым предложением: Yes, I do. I like… / No, I don't.",
+      items: ["Do you like winter? ❄️", "Do you make a snowman? ⛄", "Do you like cats or dogs? 🐱🐶"] },
+
+    /* 6. ПИШЕМ САМИ */
+    { part: "write", type: "write", title: "Пишем сами ✍️",
+      items: [
+        { q: "Что ты делаешь зимой? Напиши 2 предложения (I play… / I make…). ❄️", min: 6 },
+        { q: "Чего НЕ любит кот, собака или хомячок? Напиши 1 предложение с doesn't. 🐱", min: 4, must: ["doesn't"] }
+      ] },
+
+    /* 7. ФИНАЛ */
+    { part: "final", type: "quest", title: "Новый год у Тимофея 🎄",
+      place: "Новый год у Тимофея",
+      intro: "Скоро Новый год! Помоги Тимофею отвечать правильно — и праздник получится идеальным. 🎆",
+      scenes: [
+        { place: "Дома", scene: "🏠🎄 Соня наряжает ёлку.", who: "Sonya", say: "Do you like Christmas trees, Timofey?",
+          choices: [
+            { t: "Yes, I do! 🎄", ok: true, reply: "Great! Let's decorate it!" },
+            { t: "Yes, I does.", fb: "С I говорим do: Yes, I do." } ] },
+        { place: "У ёлки", scene: "🐱🔴 Кот трогает лапой шарик на ёлке.", who: "Sonya", say: "Does the cat like our Christmas tree?",
+          choices: [
+            { t: "Yes, it does! It plays with the balls.", ok: true, reply: "Ha-ha! Silly cat! 🐱" },
+            { t: "Yes, it do.", fb: "С it говорим does: Yes, it does." } ] },
+        { place: "Во дворе", scene: "❄️⛄ Друг зовёт гулять.", who: "Friend", say: "What do you do in winter?",
+          choices: [
+            { t: "I play hockey and make snowmen. 🏒⛄", ok: true, reply: "Cool! Let's make a snowman!" },
+            { t: "I plays hockey.", fb: "С I глагол без -s: I play." } ] },
+        { place: "На катке", scene: "🥅⛸️ Тренер раздаёт клюшки.", who: "Coach", say: "How many sticks have you got?",
+          choices: [
+            { t: "Two sticks! 🏒🏒", ok: true, reply: "Super! Let's play!" },
+            { t: "Two stick.", fb: "Если много — добавляем -s: two sticks." } ] },
+        { place: "Дома", scene: "🐶🍅 Собака смотрит на помидоры.", who: "Mum", say: "Does the dog eat tomatoes?",
+          choices: [
+            { t: "No, it doesn't. It eats meat. 🍖", ok: true, reply: "Right! Give it some meat." },
+            { t: "No, it don't.", fb: "С it говорим doesn't: No, it doesn't." } ] },
+        { place: "Полночь", scene: "🎆🕛 Бьют куранты! Салют!", who: "Mum", say: "Happy New Year, Timofey!",
+          choices: [
+            { t: "Happy New Year, Mum! 🎄", ok: true, reply: "Hooray! 🎆" },
+            { t: "Happy New Years!", fb: "Говорим Happy New Year — без -s." } ] }
+      ],
+      endings: [
+        { max: 0, emoji: "🏆", text: "Идеальный Новый год! Ты ни разу не ошибся!" },
+        { max: 2, emoji: "⛄", text: "Отличный праздник! Почти без ошибок." },
+        { emoji: "❄️", text: "Праздник удался! Повтори do / does и сыграй ещё раз." }
+      ] }
+  ]
+});
+</script>
+
+<!-- 🎄 Новогодняя гирлянда (украшение только этой страницы, движок не меняется) -->
+<style>
+  #xmas-garland{position:fixed;top:0;left:0;right:0;height:30px;z-index:9999;pointer-events:none;overflow:hidden}
+  #xmas-garland svg{position:absolute;top:0;left:0;width:100%;height:30px}
+  #xmas-garland .b{position:absolute;top:0;width:9px;height:13px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:xg 1.6s infinite ease-in-out}
+  #xmas-garland .b::before{content:"";position:absolute;top:-3px;left:2px;width:5px;height:4px;background:#556;border-radius:1px}
+  @keyframes xg{0%,100%{opacity:1;filter:brightness(1.25)}50%{opacity:.35;filter:brightness(.7)}}
+  body{padding-top:26px}
+</style>
+<script>
+(function(){
+  var g=document.createElement("div");g.id="xmas-garland";
+  var W=window.innerWidth||400,step=34,n=Math.ceil(W/step)+1,d="M0 6";
+  for(var i=0;i<n;i++){var x=i*step;d+=" Q"+(x+step/2)+" 20 "+(x+step)+" 6";}
+  g.innerHTML='<svg viewBox="0 0 '+(n*step)+' 30" preserveAspectRatio="none"><path d="'+d+'" stroke="#2b3a55" stroke-width="1.5" fill="none"/></svg>';
+  var cols=["#ff3b3b","#ffd21f","#2ee66b","#3aa0ff","#ff6bd6","#ff9f1c"];
+  for(var j=0;j<n;j++){
+    var b=document.createElement("span");b.className="b";
+    var c=cols[j%cols.length];
+    b.style.left=(j*step+step/2-4.5)/(n*step)*100+"%";
+    b.style.top="13px";b.style.background=c;b.style.boxShadow="0 0 8px "+c;
+    b.style.animationDelay=(j%3)*0.5+"s";g.appendChild(b);
+  }
+  document.body.appendChild(g);
+})();
+</script>
+</body></html>
