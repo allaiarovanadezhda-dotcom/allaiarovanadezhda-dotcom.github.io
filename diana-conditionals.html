@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+var TASKS = [
+  { part:"warmup", type:"memory", title:"Разминка: New Year words", count:8,
+    instruction:"Найди пары «слово — перевод». Это слова, которые сегодня встретятся в заданиях ❄️",
+    pairs:[
+      ["willpower","сила воли"], ["to procrastinate","откладывать на потом"],
+      ["to fall off the wagon","сорваться"], ["leftovers","остатки еды"],
+      ["a sweet tooth","сладкоежка"], ["the chimes","бой курантов"],
+      ["superstitious","суеверный"], ["to have seconds","взять добавки"]
+    ] },
+
+  { part:"review", type:"mistakes", count:4, title:"Работа над ошибками: make / let / allow",
+    instruction:"В прошлом ДЗ была ошибка *made them **to** wear*. После **make** и **let** глагол идёт без to, а после **allow** — с to.",
+    items:[
+      { q:"Our teacher made us ___ the whole poem by heart.", o:["learn","to learn","learning"], a:0 },
+      { q:"My parents let me ___ up late on New Year's Eve.", o:["stay","to stay","staying"], a:0 },
+      { q:"At my old school we weren't allowed ___ our phones in class.", o:["to use","use","using"], a:0 },
+      { q:"Перепиши правильно: *Mum made me to set the table.*", a:["Mum made me set the table"] }
+    ] },
+
+  { part:"words", type:"vocab", count:8, title:"Повторяем слова прошлых юнитов",
+    instruction:"Education, спорт, тело, характер, предлоги: вспоминаем, что уже проходили." },
+
+  { part:"practice", type:"choice", rule:[0,1,2,3], title:"Which conditional?",
+    instruction:"Выбери правильную форму. Подумай: это **всегда так** (zero), **реально в будущем** (first), **мечта / нереально сейчас** (second) или **прошлое, которое уже не изменить** (third)?",
+    items:[
+      { q:"Cats always ___ grumpy if you put a Santa hat on them. 🐱", o:["get","will get","would get"], a:0 },
+      { q:"If I ___ a habit tracker this year, I'll keep track of my progress more easily.", o:["use","will use","used"], a:0 },
+      { q:"I'll make a wish as soon as the chimes ___.", o:["start","will start","started"], a:0 },
+      { q:"I'm so lazy! If I ___ more willpower, I would stop procrastinating.", o:["had","have","would have"], a:0 },
+      { q:"What would you do if your family ___ to break with tradition and skip the New Year feast?", o:["decided","decides","would decide"], a:0 },
+      { q:"I overate at dinner. If I hadn't had seconds, I ___ room for some cake.", o:["would have had","would have","will have"], a:0 },
+      { q:"We ___ the fireworks if we had left home ten minutes earlier.", o:["wouldn't have missed","wouldn't miss","didn't miss"], a:0 },
+      { q:"You won't stick to your plan unless you ___ yourself accountable.", o:["hold","will hold","held"], a:0 }
+    ],
+    tip:"**if / when / as soon as / unless** + Present Simple (не will!). Second: **if + Past Simple, would + V**. Third: **if + had + V3, would have + V3**." },
+
+  { part:"practice", type:"gaps", rule:[0,1,2,3], title:"Open the brackets",
+    instruction:"Поставь глаголы в нужную форму. Контекст подскажет, какой это conditional.",
+    items:[
+      "Be realistic! If you {don't set|do not set} realistic goals, you {will fall|'ll fall|fall} off the wagon by February. (not set, fall)",
+      "I'm not a professional cook, but if I {were|was} one, my signature dish {would be|'d be} chocolate pancakes. (be, be)",
+      "Leftovers are tricky: if you {leave} them out of the fridge, they {go|will go} bad really fast. (leave, go)",
+      "My brother ate all the tangerines last night. If he {hadn't eaten|had not eaten} them, there {would have been|'d have been} some for breakfast. (not eat, be)",
+      "Don't worry, I {will text|'ll text} you as soon as the countdown {starts}. (text, start)",
+      "Sadly, I always procrastinate. If I {didn't procrastinate|did not procrastinate} so much, I {would make|'d make} more progress. (not procrastinate, make)",
+      "Kate fell asleep before the chimes. If she {hadn't stayed|had not stayed} up so late the night before, she {would have rung|'d have rung} in the New Year with us. (not stay, ring)",
+      "If my grandma {weren't|wasn't|were not|was not} so superstitious, she {wouldn't make|would not make} us burn our wishes and drink the ashes with champagne! (not be, not make)"
+    ],
+    tip:"В части с **if** не бывает **will** и **would**. Третий тип: **would have + V3** (rung, eaten, been)." },
+
+  { part:"exam", type:"gaps", title:"ЕГЭ · Грамматика (задания 19–24)",
+    instruction:"Преобразуй слово в скобках так, чтобы оно грамматически подходило к тексту. Как на экзамене: одно слово или форма из нескольких слов.\n\n**Hogmanay: New Year in Scotland** 🎆",
+    items:[
+      "19. Last December my cousin Kate {went} to Edinburgh to ring in the New Year. (GO)",
+      "20. She says that if you {visit} Scotland in winter, you should definitely see the torchlight procession. (VISIT)",
+      "21. According to an old custom, the first guest who enters your house after midnight {brings} good luck. (BRING)",
+      "22. If Kate {had known} how cold it would be, she would have taken a warmer coat. (KNOW)",
+      "23. If I {were|was} braver, I would join the swim in the freezing sea on 1 January. (BE)",
+      "24. This crazy swim {is called} the Loony Dook. (CALL)"
+    ],
+    tip:"19 — прошлое (Last December). 20, 21 — Present Simple. 22 — third conditional. 23 — second conditional. 24 — пассив." },
+
+  { part:"exam", type:"gaps", title:"ЕГЭ · Словообразование (задания 25–29)",
+    instruction:"Образуй от слова в скобках однокоренное слово, которое подходит по смыслу.\n\n**Our family feast** 🥗",
+    items:[
+      "25. My grandma's Olivier salad is a {traditional} dish in our family. (TRADITION)",
+      "26. {Unfortunately}, I always overeat on New Year's Eve. (FORTUNATE)",
+      "27. Cooking a feast from scratch takes a lot of {preparation}. (PREPARE)",
+      "28. It's almost {impossible} to say no to a second piece of her homemade cake. (POSSIBLE)",
+      "29. My {motivation} to keep my New Year's resolutions usually disappears by February. (MOTIVATE)"
+    ],
+    tip:"-al (прилагательное), un- + -ly (наречие), -ation (существительное), im- (отрицание)." },
+
+  { part:"final", type:"chat", title:"Финал: New Year chat with Emily",
+    instruction:"Emily, та самая новая девочка из Лондона, спрашивает, как в России встречают Новый год. Выбирай правильные реплики 🎄",
+    who:{ name:"Emily", avatar:"👩🏼" },
+    script:[
+      { say:"Hi Diana! 🎄 How do people in Russia ring in the New Year? I've heard you listen to the chimes!" },
+      { me:[
+        { t:"Yes! When the chimes start, everyone makes a wish.", ok:true, reply:"So cool! And what happens if you don't make your wish in time? 😅" },
+        { t:"Yes! When the chimes will start, everyone makes a wish.", fb:"💡 После **when / as soon as / if** — Present Simple, не will: *when the chimes start*." }
+      ] },
+      { me:[
+        { t:"Nothing terrible, but if you miss the moment, you have to wait a whole year!", ok:true, reply:"Ha-ha! And what would you do if you could celebrate anywhere in the world? ✈️" },
+        { t:"Nothing terrible, but if you will miss the moment, you have to wait a whole year!", fb:"💡 В части с **if** не бывает will: *if you miss*." }
+      ] },
+      { me:[
+        { t:"If I could go anywhere, I'd fly to Edinburgh to see the fireworks over the castle!", ok:true, reply:"Amazing choice! Btw, did you keep your New Year's resolutions this year? 😉" },
+        { t:"If I can go anywhere, I'd fly to Edinburgh to see the fireworks over the castle!", fb:"💡 Это мечта → second conditional: *if I **could** go…, I'd fly…*" },
+        { t:"If I could go anywhere, I'll fly to Edinburgh to see the fireworks over the castle!", fb:"💡 Second conditional: **would** + глагол, а не will." }
+      ] },
+      { me:[
+        { t:"Not really, I gave up in March. If I had used a habit tracker, I wouldn't have fallen off the wagon!", ok:true, reply:"Haha, same! 😂 So next year let's hold each other accountable 💪" },
+        { t:"Not really, I gave up in March. If I used a habit tracker, I wouldn't have fallen off the wagon!", fb:"💡 Прошлое, которое уже не изменить → third: *if I **had used**…*" }
+      ] },
+      { me:[
+        { t:"Deal! And if my cat steals the leftovers again, I'll send you a video 🐱", ok:true, reply:"You must! 😹 Happy New Year, Diana! 🎆" },
+        { t:"Deal! And if my cat will steal the leftovers again, I send you a video 🐱", fb:"💡 First conditional: *if my cat **steals**…, I**'ll** send…*" }
+      ] }
+    ] }
+];
+
+HW({
+  student: "Диана", nameEn: "Diana", gender: "f",
+  theme: "purple",
+  decor: ["❄️", "💜", "🎄", "✨", "🐱"],
+  teacher: "",
+  teacherSign: "Надежда",
+  title: "Conditionals · New Year edition 🎄",
+  intro: "Привет! 💜 Сегодня все **conditionals** (zero, first, second, third) и праздничные слова: **resolutions, traditions, festive food**. Ещё будут **ЕГЭ-грамматика и словообразование** и чат с Emily. ДЗ короткое, минут на 15. Если что-то забыла, загляни во вкладку «💡 Подсказка» ❄️",
+  celebrate: { text: "**You nailed it, Diana!** ❄️\nWell done — Happy New Year! 🎆", emoji: "🎄💜🎄", rain: ["❄️", "❄️", "❄️", "✨", "🎆", "💜", "⭐"], btn: "Happy New Year! 🎆", fx: "both" },
+
+  rules: [
+    { title: "Zero conditional — всегда так",
+      text: "Общие истины и то, что происходит **всегда**.\n**If / When + Present Simple, Present Simple**",
+      examples: ["If you leave leftovers out of the fridge, they go bad.", "Cats get grumpy if you wake them up."],
+      mistake: "❌ If you heat ice, it will melt (как правило). ✅ If you heat ice, it melts." },
+    { title: "First conditional — реально в будущем",
+      text: "Реальная ситуация в будущем.\n**If + Present Simple, will / won't + глагол**\nТак же после **when, as soon as, unless (= if not), until, before, after**: Present Simple, не will!",
+      examples: ["If I set a realistic goal, I'll stick to it.", "I'll text you as soon as the countdown starts.", "You won't make progress unless you keep track of your habits."],
+      mistake: "❌ If it will snow, we'll go skiing. ✅ If it snows, we'll go skiing." },
+    { title: "Second conditional — мечта / нереально сейчас",
+      text: "Воображаемая ситуация в настоящем или будущем.\n**If + Past Simple, would / wouldn't + глагол**\nС I/he/she можно **were**: *If I were you…*",
+      examples: ["If I had more willpower, I would stop procrastinating.", "If I could go anywhere, I'd fly to Edinburgh."],
+      mistake: "❌ If I would have time, I would travel. ✅ If I had time, I would travel." },
+    { title: "Third conditional — прошлое, которое не изменить",
+      text: "Воображаемая ситуация в **прошлом**. Это уже случилось (или не случилось), изменить нельзя.\n**If + had + V3, would have + V3**",
+      examples: ["If I hadn't had seconds, I would have had room for cake.", "We wouldn't have missed the fireworks if we had left earlier."],
+      mistake: "❌ If I would have known, I would have come. ✅ If I had known, I would have come." }
+  ],
+
+  words: [
+    ["to make a resolution", "дать себе обещание", "", ""],
+    ["to stick to something", "придерживаться", "", ""],
+    ["to give up on", "бросить, сдаться", "", ""],
+    ["a fresh start", "новое начало", "", ""],
+    ["willpower", "сила воли", "/ˈwɪlpaʊə/", ""],
+    ["to fall off the wagon", "сорваться", "", ""],
+    ["a habit tracker", "трекер привычек", "", ""],
+    ["to set a realistic goal", "поставить реалистичную цель", "", ""],
+    ["to break a habit", "избавиться от привычки", "", ""],
+    ["to pick up a habit", "завести привычку", "", ""],
+    ["self-discipline", "самодисциплина", "/ˌself ˈdɪsəplɪn/", ""],
+    ["to keep track of", "отслеживать", "", ""],
+    ["motivation", "мотивация", "/ˌməʊtɪˈveɪʃn/", ""],
+    ["to procrastinate", "откладывать на потом", "/prəˈkræstɪneɪt/", "ударение на -cras-"],
+    ["to hold oneself accountable", "отвечать перед собой", "/əˈkaʊntəbl/", ""],
+    ["to make progress", "продвигаться, делать успехи", "", ""],
+    ["easier said than done", "легче сказать, чем сделать", "", ""],
+    ["to ring in the New Year", "встречать Новый год", "", ""],
+    ["superstitious", "суеверный", "/ˌsuːpəˈstɪʃəs/", ""],
+    ["to make a wish", "загадать желание", "", ""],
+    ["the chimes", "бой курантов", "/tʃaɪmz/", ""],
+    ["fireworks", "фейерверк", "", ""],
+    ["a countdown", "обратный отсчёт", "", ""],
+    ["to bring good luck", "приносить удачу", "", ""],
+    ["to break with tradition", "отказаться от традиции", "", ""],
+    ["a feast", "пир, застолье", "/fiːst/", ""],
+    ["leftovers", "остатки еды", "", ""],
+    ["to overeat", "переесть", "", ""],
+    ["a signature dish", "фирменное блюдо", "", ""],
+    ["a sweet tooth", "сладкоежка", "", ""],
+    ["homemade", "домашний", "", ""],
+    ["tangerines", "мандарины", "/ˌtændʒəˈriːnz/", ""],
+    ["to have seconds", "взять добавки", "", ""],
+    ["to cook from scratch", "готовить с нуля", "", ""]
+  ],
+
+  vocab: [
+    ["state school","государственная школа"], ["private school","частная школа"], ["boarding school","школа-пансион"],
+    ["primary school","начальная школа"], ["secondary school","средняя школа"], ["head teacher","директор школы"],
+    ["term","четверть, семестр"], ["behave","вести себя хорошо"], ["be punished","быть наказанным"],
+    ["cheat","списывать"], ["fail an exam","провалить экзамен"], ["pass an exam","сдать экзамен"],
+    ["revise","повторять (к экзамену)"], ["be expelled","быть исключённым"], ["strict","строгий"],
+    ["make somebody do","заставить сделать"], ["let somebody do","разрешить сделать"], ["be allowed to do","иметь разрешение"]
+  ],
+
+  tasks: TASKS
+});
+
+/* ---------- Гирлянда сверху + подбадривающие фразы ---------- */
+(function () {
+  var css = document.createElement("style");
+  css.textContent =
+    "body{padding-top:44px!important}.tabs{top:32px!important}.backbar{top:40px!important}" +
+    ".garland{position:fixed;top:0;left:0;right:0;height:40px;z-index:60;pointer-events:none;overflow:hidden;" +
+      "background:radial-gradient(circle at 50% -6px,transparent 22px,#4c3575 22px,#4c3575 24px,transparent 25px) 0 0/48px 24px repeat-x,linear-gradient(var(--bg) 62%,rgba(244,239,255,0))}" +
+    ".garland i{position:absolute;top:17px;width:11px;height:16px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;animation:glow 1.6s ease-in-out infinite}" +
+    ".garland i:before{content:'';position:absolute;top:-4px;left:2px;width:7px;height:5px;border-radius:2px;background:#4c3575}" +
+    "@keyframes glow{0%,100%{opacity:1;box-shadow:0 0 10px 3px currentColor}50%{opacity:.35;box-shadow:0 0 2px 0 currentColor}}" +
+    ".cheer{display:inline-block;margin-top:6px;padding:4px 12px;border-radius:999px;font-weight:800;font-size:15px;color:#fff;" +
+      "background:linear-gradient(135deg,#8b5cf6,#c084fc);animation:pop .35s ease-out}" +
+    ".msg.mid .cheer{background:linear-gradient(135deg,#f59e0b,#f472b6)}" +
+    "@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}";
+  document.head.appendChild(css);
+
+  var g = document.createElement("div"); g.className = "garland"; document.body.appendChild(g);
+  var COLS = ["#a855f7", "#facc15", "#f472b6", "#38bdf8", "#4ade80", "#fb923c"];
+  function hang() {
+    g.innerHTML = "";
+    var n = Math.ceil(window.innerWidth / 48) + 1;
+    for (var i = 0; i < n; i++) {
+      var b = document.createElement("i"), c = COLS[i % COLS.length];
+      b.style.left = (i * 48 + 18) + "px"; b.style.background = c; b.style.color = c;
+      b.style.animationDelay = ((i % 3) * 0.5) + "s";
+      g.appendChild(b);
+    }
+  }
+  hang(); window.addEventListener("resize", hang);
+
+  var OK = ["You nailed it! 🎯", "Well done! ⭐", "You nailed it! ❄️", "Well done, Diana! 💜"];
+  var MID = ["Keep going! 💪", "Keep going, almost there! ✨"];
+  function pick(a) { return a[Math.floor(Math.random() * a.length)]; }
+  function cheer() {
+    Array.prototype.forEach.call(document.querySelectorAll(".msg.ok, .msg.mid"), function (m) {
+      if (m.querySelector(".cheer")) return;
+      var s = document.createElement("div"); s.className = "cheer";
+      s.textContent = pick(m.classList.contains("ok") ? OK : MID);
+      m.appendChild(s);
+    });
+  }
+  new MutationObserver(cheer).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["class"] });
+})();
+</script>
+</body></html>
