@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Дарья", nameEn: "Daria", gender: "f",
+  theme: "pink",
+  teacher: "",
+  teacherSign: "Ваш преподаватель английского 🎀",
+  title: "Passive Voice & работа над ошибками 🎀",
+  intro: "Дарья, это ДЗ состоит из двух частей. Первая — **работа над ошибками** прошлого ДЗ: Present Perfect / Past Simple / Past Perfect, неправильные глаголы, conditionals и словообразование. Вторая — большой блок по **пассивному залогу**: сначала каждое время отдельно, потом микс, выбор *active или passive* и переделка из активного залога в пассивный. А ещё **made of / from / out of / with** 👗. Если что-то забыли — откройте вкладку «Подсказка» и возвращайтесь к заданию 💗",
+  celebrate: { text: "Браво, Дарья! Пассивный залог покорён 🎀", emoji: "🎀", rain: ["🎀","❄️","🤍","✨","💗"], btn: "Ура!", fx: "both" },
+
+  rules: [
+    { title: "Present Perfect, Past Simple или Past Perfect",
+      text: "**Past Simple** — действие в прошлом, есть время: yesterday, last week, in 2006, ago, when…\n**Present Perfect** (have/has + V3) — результат важен сейчас или период ещё идёт: since, for, ever, never, already, yet, just, this month. После **since then / since 2010** — почти всегда Present Perfect.\n**Past Perfect** (had + V3) — «предпрошедшее»: случилось РАНЬШЕ другого момента в прошлом (by the time, before, until 1924…).\nВажно: he / she / it / один город / один фильм → **has**, а не have.",
+      examples: ["I bought this coat two years ago. (Past Simple)", "I have watched this film every December since I was six. (Present Perfect)", "When we arrived, the film had already started. (Past Perfect)", "Since then Paris has become a fashion capital."],
+      mistake: "❌ I watched it every year since I was six → ✅ I have watched…; ❌ Teotihuacan have seen → ✅ has seen" },
+    { title: "Неправильные глаголы: 3 формы",
+      text: "V1 — настоящее, V2 — Past Simple, V3 — Perfect и Passive. У неправильных глаголов **нет окончания -ed**!\nPast Simple берёт **V2**, а после **be / have** нужна **V3**.\nПосле did / didn't — всегда **V1**.",
+      examples: ["eat — ate — eaten", "choose — chose — chosen", "begin — began — begun", "know — knew — known", "leave — left — left", "write — wrote — written", "I didn't know (не didn't knew)"],
+      mistake: "❌ eated, was chose, have not knew → ✅ ate, was chosen, did not know" },
+    { title: "Conditionals и wish",
+      text: "**0**: If + Present, Present (факт).\n**1**: If + Present, will + V1 (реально в будущем).\n**2**: If + Past (were), would + V1 (нереально сейчас).\n**3**: If + had + V3, would have + V3 (нереально в прошлом).\n**Mixed**: прошлое → сейчас: If + had + V3, would + V1 (now). Сейчас → прошлое: If + were/Past, would have + V3.\n**I wish** + Past (were) — жалею о настоящем; **I wish** + had + V3 — жалею о прошлом.",
+      examples: ["If I had gone to bed earlier last night, I wouldn't be tired now.", "If I were more organised, I would have bought the gifts last week.", "I wish it were New Year every day!", "I wish I had bought those boots."],
+      mistake: "❌ If I went to bed earlier last night… → ✅ If I had gone…; ❌ I wish it be → ✅ I wish it were" },
+    { title: "Passive Voice: формула и времена",
+      text: "Пассивный залог = **be** (в нужном времени) + **V3**. Время показывает только глагол **be**!\n• Present Simple: am / is / are + V3\n• Past Simple: was / were + V3\n• Future Simple: will be + V3\n• Present Continuous: am / is / are **being** + V3\n• Past Continuous: was / were **being** + V3\n• Present Perfect: have / has **been** + V3\n• Past Perfect: had **been** + V3\nКто сделал — через **by**: The film was directed by…\nОтрицание и вопрос делаем с помощью be / will / have: isn't made, Was it built? Has it been released?",
+      examples: ["Snow is made of ice crystals.", "The film was released in 1997.", "The results will be announced in July.", "The tree is being decorated right now.", "All the presents have been wrapped.", "The cake had been eaten before we arrived."],
+      mistake: "❌ popsicles eated / are eat → ✅ are eaten; ❌ the palace have destroyed → ✅ was destroyed" },
+    { title: "Active или Passive?",
+      text: "Спросите себя: подлежащее **само делает** действие или действие **делают с ним**?\nСамо делает → **Active**: The director made a film.\nС ним делают → **Passive**: The film was made by the director.\nНекоторые глаголы **не бывают в пассиве**: happen, arrive, die, come, go, appear, start/begin (о мероприятии) — ❌ was happened.",
+      examples: ["My grandma knitted this scarf. (Active)", "This scarf was knitted by my grandma. (Passive)", "The accident happened at night. (не was happened)"],
+      mistake: "❌ The palace destroyed quickly → ✅ The palace was destroyed quickly" },
+    { title: "Как переделать Active → Passive",
+      text: "1) Дополнение становится подлежащим (them → they, me → I, you → you).\n2) Глагол be ставим **в том же времени**, что и исходный глагол + V3.\n3) Исполнителя добавляем через **by**, только если он важен. People, they, someone обычно просто убираем.",
+      examples: ["They are building a new cinema. → A new cinema is being built.", "Someone has stolen my bag! → My bag has been stolen!", "Did they invite you? → Were you invited?"],
+      mistake: "❌ New Year celebrated all over the world (без be) → ✅ New Year is celebrated…" },
+    { title: "made of / from / out of / with",
+      text: "**made of** — материал видно, он не изменился: a sweater made of wool, a ring made of gold.\n**made from** — материал изменился, его не видно: paper is made from wood, butter is made from milk.\n**made out of** — сделано из чего-то необычного, переделанного: a bag made out of old jeans.\n**made with** — один из ингредиентов (обычно в еде): a cake made with strawberries.\n(А **made by** — кто сделал, **made in** — в какой стране.)",
+      examples: ["This scarf is made of silk.", "Plastic is made from oil.", "A dress made out of newspapers.", "Pancakes made with banana."],
+      mistake: "❌ Paper is made of wood → ✅ made from wood (дерево изменилось)" },
+    { title: "Словообразование: какая часть речи нужна?",
+      text: "Сначала посмотрите на **место в предложении**, потом выбирайте суффикс.\n• После a / the / my / прилагательного → **существительное** (-ness, -ity, -ion, -ment, -ism, -hood, -ery).\n• После be, feel, look, become, very / most, перед существительным → **прилагательное** (-ive, -ful, -ous, -able, -y, -al).\n• Отвечает на вопрос «как?» и стоит рядом с глаголом → **наречие** (-ly).\n• Отрицание: un-, in-, im-, dis-.",
+      examples: ["the effectiveness (после the)", "the most conservative ones (перед ones — прилагательное)", "feel uncomfortable (после feel)", "answered correctly (как ответил?)", "the role is unknown"],
+      mistake: "❌ the most conservation ones → ✅ conservative; ❌ answered correction → ✅ correctly" }
+  ],
+
+  words: [
+    ["respondent", "респондент, опрошенный", "/rɪˈspɒndənt/", "ударение на -spon-; вместо the surveyed"],
+    ["in real life", "в реальной жизни", "/ɪn ˈrɪəl laɪf/", "не in live!"],
+    ["criticism", "критика", "/ˈkrɪtɪsɪzəm/", "ударение на 1-й слог"],
+    ["childhood", "детство", "/ˈtʃaɪldhʊd/", ""],
+    ["effectiveness", "эффективность", "/ɪˈfektɪvnəs/", ""],
+    ["similarity", "сходство", "/ˌsɪməˈlærəti/", ""],
+    ["discovery", "открытие", "/dɪˈskʌvəri/", ""],
+    ["silk", "шёлк", "/sɪlk/", ""],
+    ["wool", "шерсть", "/wʊl/", "не путать с wall (стена)"],
+    ["leather", "кожа (материал)", "/ˈleðə/", ""],
+    ["velvet", "бархат", "/ˈvelvɪt/", ""],
+    ["cotton", "хлопок", "/ˈkɒtn/", ""],
+    ["recycled", "переработанный", "/ˌriːˈsaɪkld/", ""],
+    ["to be released", "выйти (о фильме, песне)", "/rɪˈliːst/", ""],
+    ["to be directed by", "быть снятым (режиссёром)", "/dəˈrektɪd/", ""]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    { part: "warmup", type: "wordfall", title: "Словопад: ткани и кино ❄️", count: 10, speed: 7, dir: "en-ru" },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    { part: "review", type: "mistakes", count: 10, items: [
+      { q: "I ___ too many sweets at the party yesterday. (eat)", a: ["ate"] },
+      { q: "This dress ___ for the show last week. (choose)", a: ["was chosen"] },
+      { q: "I ___ the film had a sequel until yesterday! (not know)", a: ["did not know", "didn't know"] },
+      { q: "The concert ___ at 8 pm yesterday. (begin)", a: ["began"] },
+      { q: "It ___ dark when we left the cinema, and the streets were full of lights. (get)", a: ["was getting"] },
+      { q: "If I ___ that horror film last night, I would sleep better now. (not watch)", a: ["had not watched", "hadn't watched"] },
+      { q: "If she had more money, she ___ that coat in the sale last week. (buy)", a: ["would have bought"] },
+      { q: "I wish I ___ in Paris right now! (be)", a: ["were", "was"] },
+      { q: "It's the ___ film I've ever seen. (LONG)", a: ["longest"] },
+      { q: "Two years ___ she opened her own shop. (LATE)", a: ["later"] },
+      { q: "The ___ said they prefer online shopping.", o: ["respondents", "surveyed", "answerers"], a: 0 },
+      { q: "We met online, but we've never seen each other ___.", o: ["in real life", "in live", "in a live"], a: 0 },
+      { q: "The new collection got a lot of ___ . (CRITICIZE)", a: ["criticism"] },
+      { q: "She answered all the questions ___ . (CORRECT)", a: ["correctly"] }
+    ] },
+
+    // 3. ПОВТОРЯЕМ СЛОВА
+    { part: "words", type: "vocab", count: 8 },
+
+    // 4. ОТРАБОТКА — работа над ошибками по темам
+    { part: "practice", type: "gaps", rule: 0, title: "Present Perfect, Past Simple или Past Perfect? 🎬",
+      instruction: "Поставьте глагол в нужное время. Ищите слова-маркеры: since, ago, last, by the time, before…",
+      items: [
+        "I {have watched|'ve watched} 'Home Alone' every New Year since I was little. (watch)",
+        "We {watched} it again last Saturday. (watch)",
+        "She {has never been|'s never been} to a fashion show. (never / be)",
+        "By the time we got to the cinema, the film {had started|had already started}. (start)",
+        "My sister {has bought|'s bought} three new scarves this month. (buy)",
+        "I {bought} this coat two years ago. (buy)",
+        "Since 2010 the film {has become|'s become} a winter classic. (become)",
+        "They {had decorated|'d decorated} the tree before the guests arrived. (decorate)",
+        "Since then Paris {has seen|'s seen} hundreds of fashion shows. (see)"
+      ],
+      tip: "since / for / this month → Present Perfect; ago / last / in 2010 → Past Simple; раньше другого прошлого → Past Perfect. Paris = it → has" },
+
+    { part: "practice", type: "race", skin: "runway", rule: 1, title: "Подиум неправильных глаголов 👠",
+      items: [
+        { q: "Yesterday I ___ a whole cake.", o: ["ate", "eated", "eaten"], a: 0 },
+        { q: "The cake was ___ in five minutes.", o: ["eaten", "ate", "eated"], a: 0 },
+        { q: "She ___ a red dress for the party.", o: ["chose", "choosed", "chosen"], a: 0 },
+        { q: "The red dress was ___ by the stylist.", o: ["chosen", "chose", "choosed"], a: 0 },
+        { q: "The show ___ at 7 pm.", o: ["began", "begun", "beginned"], a: 0 },
+        { q: "I didn't ___ you were in town!", o: ["know", "knew", "known"], a: 0 },
+        { q: "The film was ___ in 1990.", o: ["made", "maked", "make"], a: 0 },
+        { q: "He has ___ his phone at home.", o: ["left", "leaved", "leave"], a: 0 },
+        { q: "Who ___ this song?", o: ["wrote", "writed", "written"], a: 0 },
+        { q: "This song was ___ in 1994.", o: ["written", "wrote", "writen"], a: 0 },
+        { q: "The tickets were ___ out in a day.", o: ["sold", "selled", "sell"], a: 0 }
+      ] },
+
+    { part: "practice", type: "gaps", rule: 2, title: "Conditionals и I wish 👗",
+      instruction: "Раскройте скобки. Сначала решите: это факт, реальное будущее, нереальное сейчас, нереальное прошлое или микс?",
+      items: [
+        "If you heat ice, it {melts}. (melt)",
+        "If it snows tomorrow, we {will go|'ll go} skating. (go)",
+        "If I {were|was} a designer, I would create a winter collection. (be)",
+        "If we {had left|'d left} earlier, we wouldn't have missed the film. (leave)",
+        "She {would have won|'d have won} the contest if she had practised more. (win)",
+        "If I {had not eaten|hadn't eaten} so much last night, I wouldn't feel sick now. (not eat)",
+        "If he {had studied|'d studied} harder last year, he would be at university now. (study)",
+        "If she were braver, she {would have gone|'d have gone} to the casting yesterday. (go)",
+        "I wish I {had} more free time. (have)",
+        "I wish I {had bought|'d bought} those boots in the sale. (buy)",
+        "I wish it {were|was} warmer today. (be)"
+      ],
+      tip: "last night / yesterday → had + V3; now → would + V1; I wish + were / had + V3" },
+
+    // ПАССИВНЫЙ ЗАЛОГ — по временам
+    { part: "practice", type: "gaps", rule: 3, title: "Passive 1: Present Simple ❄️",
+      instruction: "am / is / are + V3. Поставьте глагол в Present Simple Passive.",
+      items: [
+        "Snowflakes {are made} of ice crystals. (make)",
+        "In Russia, New Year {is celebrated} on the night of 31 December. (celebrate)",
+        "Millions of mandarins {are eaten} every winter. (eat)",
+        "These boots {are sold} only online. (sell)",
+        "English {is spoken} in many countries. (speak)",
+        "Fur coats {are not made|aren't made} in this factory anymore. (not make)",
+        "{Is} this scarf {made} by hand? (make)"
+      ],
+      tip: "is — для одного, are — для многих; дальше всегда V3" },
+
+    { part: "practice", type: "gaps", rule: 3, title: "Passive 2: Past Simple 🎞",
+      instruction: "was / were + V3. Поставьте глагол в Past Simple Passive.",
+      items: [
+        "'Titanic' {was released} in 1997. (release)",
+        "These photos {were taken} at Fashion Week. (take)",
+        "My favourite dress {was bought} in a small shop in Kazan. (buy)",
+        "All the tickets {were sold} in an hour. (sell)",
+        "The film {was not shown|wasn't shown} in our cinema. (not show)",
+        "The palace {was destroyed} very quickly. (destroy)",
+        "When {was} the Eiffel Tower {built}? (build)"
+      ],
+      tip: "was — один предмет, were — много; V3 неправильных глаголов: taken, sold, bought, built" },
+
+    { part: "practice", type: "gaps", rule: 3, title: "Passive 3: Future Simple 🔮",
+      instruction: "will be + V3. Поставьте глагол в Future Simple Passive.",
+      items: [
+        "The exam results {will be announced} in July. (announce)",
+        "The new collection {will be shown} next month. (show)",
+        "Your order {will be delivered} tomorrow. (deliver)",
+        "The party {will not be cancelled|won't be cancelled|will not be canceled|won't be canceled}. (not cancel)",
+        "The winners {will be given} prizes. (give)",
+        "{Will} the film {be released} in winter? (release)"
+      ],
+      tip: "will be + V3 — одинаково для всех лиц" },
+
+    { part: "practice", type: "gaps", rule: 3, title: "Passive 4: Continuous ⏳",
+      instruction: "am / is / are **being** + V3 (сейчас) или was / were **being** + V3 (в тот момент в прошлом).",
+      items: [
+        "Look! The tree {is being decorated} right now. (decorate)",
+        "A new film {is being shot} in our town at the moment. (shoot)",
+        "Shh! The dresses {are being photographed} for the magazine. (photograph)",
+        "When I came into the kitchen, the cake {was being cut}. (cut)",
+        "The street {was being cleaned} when we left the house. (clean)",
+        "At 5 pm yesterday the models {were being dressed} for the show. (dress)"
+      ],
+      tip: "Не забывайте being! is decorated ≠ is being decorated (прямо сейчас)" },
+
+    { part: "practice", type: "gaps", rule: 3, title: "Passive 5: Perfect ✨",
+      instruction: "have / has **been** + V3 (Present Perfect) или had **been** + V3 (Past Perfect).",
+      items: [
+        "The film {has been watched} by millions of people. (watch)",
+        "All the presents {have been wrapped}. (wrap)",
+        "The show {has been cancelled|has been canceled} because of the snow. (cancel)",
+        "Her dress {has not been made|hasn't been made} yet. (not make)",
+        "When we arrived, all the cake {had been eaten}. (eat)",
+        "The tickets {had been sold} before I opened the website. (sell)",
+        "{Has} the new episode {been released} yet? (release)"
+      ],
+      tip: "has been — один, have been — много, had been — раньше другого прошлого" },
+
+    { part: "practice", type: "gaps", rule: [3, 0], title: "Passive Mix: угадайте время 🎀",
+      instruction: "Время не подсказано! Найдите маркер и поставьте глагол в пассив в нужном времени.",
+      items: [
+        "This bag {is made} of recycled plastic. (make)",
+        "The palace {was destroyed} in 1896. (destroy)",
+        "The film {will be shown} on TV next Friday. (show)",
+        "Since 2000 the festival {has been held} every year. (hold)",
+        "Be quiet! A scene {is being filmed}. (film)",
+        "By 2010 the book {had been translated} into 30 languages. (translate)",
+        "At 9 pm yesterday the guests {were being served} dinner. (serve)",
+        "Every day hundreds of photos {are posted} on her blog. (post)",
+        "The winner {will be chosen} tomorrow. (choose)",
+        "The new song {has just been released}. (just / release)"
+      ],
+      tip: "every day → is/are; in 1896 → was/were; tomorrow → will be; since → has been; now / Be quiet! → is being; by 2010 → had been" },
+
+    { part: "practice", type: "choice", rule: 4, title: "Active или Passive? 🤔",
+      instruction: "Подлежащее само делает действие или действие делают с ним?",
+      items: [
+        { q: "The director ___ a new film last year.", o: ["made", "was made"], a: 0 },
+        { q: "A new film ___ by the director last year.", o: ["was made", "made"], a: 0 },
+        { q: "The museum ___ by thousands of tourists every year.", o: ["is visited", "visits"], a: 0 },
+        { q: "My grandma ___ me this scarf.", o: ["knitted", "was knitted"], a: 0 },
+        { q: "This scarf ___ by my grandma.", o: ["was knitted", "knitted"], a: 0 },
+        { q: "The letter ___ yet.", o: ["hasn't been sent", "hasn't sent"], a: 0 },
+        { q: "She ___ the letter yet.", o: ["hasn't sent", "hasn't been sent"], a: 0 },
+        { q: "The accident ___ late at night.", o: ["happened", "was happened"], a: 0 },
+        { q: "The guests ___ at 7 o'clock.", o: ["arrived", "were arrived"], a: 0 },
+        { q: "The windows ___ every week.", o: ["are cleaned", "clean"], a: 0 },
+        { q: "Frank ___ his drink outside overnight.", o: ["left", "was left"], a: 0 },
+        { q: "Just over 1 billion popsicles ___ in the US each year.", o: ["are eaten", "eat"], a: 0 }
+      ],
+      tip: "Если подлежащее не может само сделать действие (фильм не снимает себя) → Passive. happen, arrive — никогда не в пассиве" },
+
+    { part: "practice", type: "rewrite", rule: 5, title: "Из Active в Passive 🔄",
+      instruction: "Перепишите предложение в пассивном залоге. Время оставьте то же! Исполнителя (people, they, someone) можно убрать.",
+      items: [
+        { q: "People celebrate New Year all over the world.", hint: "New Year…", a: ["New Year is celebrated all over the world"] },
+        { q: "Millions of people watched the film.", hint: "The film…", a: ["The film was watched by millions of people"] },
+        { q: "They will open a new shopping centre next year.", hint: "A new shopping centre…", a: ["A new shopping centre will be opened next year", "A new shopping center will be opened next year"] },
+        { q: "Someone has stolen my bag!", hint: "My bag…", a: ["My bag has been stolen"] },
+        { q: "They are building a new cinema in our town.", hint: "A new cinema…", a: ["A new cinema is being built in our town"] },
+        { q: "Coco Chanel designed this dress.", hint: "This dress…", a: ["This dress was designed by Coco Chanel"] },
+        { q: "They don't sell these shoes in Russia.", hint: "These shoes…", a: ["These shoes are not sold in Russia", "These shoes aren't sold in Russia"] },
+        { q: "Did they invite you to the party?", hint: "Were you…", a: ["Were you invited to the party"] },
+        { q: "They had decorated the hall before the guests came.", hint: "The hall…", a: ["The hall had been decorated before the guests came"] }
+      ],
+      tip: "Найдите время исходного глагола → поставьте be в это же время → V3" },
+
+    { part: "practice", type: "choice", rule: 6, title: "made of / from / out of / with 🧵",
+      instruction: "Видно материал? Он изменился? Это что-то необычное, переделанное? Это ингредиент?",
+      items: [
+        { q: "This scarf is made ___ silk.", o: ["of", "from", "out of", "with"], a: 0 },
+        { q: "Paper is made ___ wood.", o: ["from", "of", "out of", "with"], a: 0 },
+        { q: "My cosy sweater is made ___ wool.", o: ["of", "from", "with", "out of"], a: 0 },
+        { q: "At the eco fashion show she wore a dress made ___ old newspapers.", o: ["out of", "from", "with", "of"], a: 0 },
+        { q: "This cake is made ___ fresh strawberries.", o: ["with", "of", "out of", "from"], a: 0 },
+        { q: "Plastic is made ___ oil.", o: ["from", "of", "with", "out of"], a: 0 },
+        { q: "The designer made a bag ___ an old denim jacket.", o: ["out of", "with", "from", "of"], a: 0 },
+        { q: "The ring is made ___ gold.", o: ["of", "from", "with", "out of"], a: 0 },
+        { q: "Butter is made ___ milk.", o: ["from", "of", "out of", "with"], a: 0 },
+        { q: "These pancakes are made ___ banana and honey.", o: ["with", "out of", "of", "from"], a: 0 },
+        { q: "The Christmas decorations were made ___ plastic bottles.", o: ["out of", "with", "of", "from"], a: 0 }
+      ],
+      tip: "of — материал видно; from — изменился; out of — необычное / переделанное; with — ингредиент" },
+
+    { part: "practice", type: "choice", rule: 7, title: "Какая часть речи нужна? 🔍",
+      instruction: "Посмотрите на место в предложении: после артикля → существительное, после be / feel / перед существительным → прилагательное, «как?» → наречие.",
+      items: [
+        { q: "Online dating is popular even among the most ___ people.", o: ["conservative", "conservation", "conserve"], a: 0 },
+        { q: "I love the ___ of this app — everything works so fast.", o: ["effectiveness", "effective", "effectively"], a: 0 },
+        { q: "I felt ___ in those new shoes.", o: ["uncomfortable", "uncomfortably", "discomfort"], a: 0 },
+        { q: "She answered every question ___ .", o: ["correctly", "correct", "correction"], a: 0 },
+        { q: "There is a big ___ between the two dresses.", o: ["similarity", "similar", "similarly"], a: 0 },
+        { q: "The ___ of penicillin changed medicine.", o: ["discovery", "discover", "discovering"], a: 0 },
+        { q: "The name of the designer is still ___ .", o: ["unknown", "knowledge", "knowers"], a: 0 },
+        { q: "All the children got home ___ .", o: ["safely", "safe", "safety"], a: 0 },
+        { q: "My fingers were ___ after the caramel.", o: ["sticky", "stickly", "stick"], a: 0 },
+        { q: "The museum is popular with ___ and adults.", o: ["children", "childhood", "childish"], a: 0 },
+        { q: "She had a happy ___ in a small village.", o: ["childhood", "children", "childish"], a: 0 },
+        { q: "The film got a lot of ___ .", o: ["criticism", "critical", "criticize"], a: 0 }
+      ],
+      tip: "the + ___ → noun; feel / is + ___ → adjective; глагол + ___ (как?) → adverb" },
+
+    // 5. ГОВОРЕНИЕ
+    { part: "speak", type: "speak", max: 120,
+      tip: "Постарайтесь использовать пассив: is made of, was bought, was directed by, has been watched…",
+      items: [
+        "What is your favourite piece of clothing? What is it made of? When and where was it bought?",
+        "Tell me about a film you love: when was it made, who was it directed by, and why is it watched by so many people?",
+        "What has already been done to get ready for New Year in your family? What hasn't been done yet?",
+        "If you could design a winter outfit, what would it be made of?"
+      ] },
+
+    // 6. ФОРМАТ ЭКЗАМЕНА
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: 19–24 🎬", time: 60, rule: [3, 0],
+      items: [
+        { q: "The famous film 'The Devil Wears Prada' ___ in 2006.", word: "RELEASE", a: ["was released"] },
+        { q: "It ___ on a novel by Lauren Weisberger.", word: "BASE", a: ["is based", "was based"] },
+        { q: "Andy ___ never worked in fashion before she got the job.", word: "HAVE", a: ["had"] },
+        { q: "Her boss Miranda was one of the ___ women in the fashion world.", word: "POWERFUL", a: ["most powerful"] },
+        { q: "Since then the film ___ by millions of people.", word: "WATCH", a: ["has been watched"] },
+        { q: "Many of the costumes ___ by the stylist Patricia Field.", word: "CHOOSE", a: ["were chosen"] },
+        { q: "Andy's friends said that she ___ a lot.", word: "CHANGE", a: ["had changed"] },
+        { q: "The film is loved by ___ and adults.", word: "CHILD", a: ["children"] },
+        { q: "This year's festival was ___ than last year's.", word: "GOOD", a: ["better"] },
+        { q: "She ___ walk in high heels when she was ten.", word: "CAN NOT", a: ["could not", "couldn't"] },
+        { q: "These are ___ new decorations.", word: "WE", a: ["our"] },
+        { q: "Next year a new collection ___ in Milan.", word: "SHOW", a: ["will be shown"] }
+      ] },
+
+    { part: "exam", type: "exam", show: "ЕГЭ Шоу: 25–29 ✨", time: 60, rule: 7,
+      items: [
+        { q: "For many people, fashion is a form of self-___ .", word: "EXPRESS", a: ["expression"] },
+        { q: "Her designs are ___ and unusual.", word: "CREATE", a: ["creative"] },
+        { q: "The show was ___ cancelled because of the storm.", word: "EXPECT", a: ["unexpectedly"] },
+        { q: "The ___ of the city lies in its history.", word: "GREAT", a: ["greatness"] },
+        { q: "The director didn't expect so much ___ .", word: "CRITICIZE", a: ["criticism", "criticisms"] },
+        { q: "She spent her ___ in a small town.", word: "CHILD", a: ["childhood"] },
+        { q: "Fur is becoming more and more ___ among young people.", word: "POPULAR", a: ["unpopular"] },
+        { q: "The ___ of the respondents said they shop online.", word: "MAJOR", a: ["majority"] },
+        { q: "He is one of the most ___ actors of his time.", word: "TALENT", a: ["talented"] },
+        { q: "Thank you for your ___ !", word: "KIND", a: ["kindness"] },
+        { q: "It was almost ___ to find a dress for the party.", word: "POSSIBLE", a: ["impossible"] },
+        { q: "The film had a very ___ ending.", word: "SURPRISE", a: ["surprising"] }
+      ] },
+
+    // 7. ПИШЕМ САМИ
+    { part: "write", type: "write", title: "Пишем сами ✍️",
+      items: [
+        { q: "Напишите пост для блога (50–80 слов) о вашей любимой вещи в гардеробе: из чего она сделана, где, когда и кем она была куплена или сделана, как давно она у вас. Используйте пассивный залог минимум 3 раза и одну из конструкций made of / from / out of.", min: 50, must: ["made", "was"] },
+        { q: "Напишите 3 своих предложения: одно с I wish…, одно с If I had… (2-й тип) и одно с If I hadn't… (3-й или смешанный тип).", min: 20, must: ["wish", "if"] }
+      ] },
+
+    // 8. ФИНАЛ
+    { part: "final", type: "feed", title: "Финал: зимний блог Дарьи 🎀", account: "@daria.winter.diary", followers: 1200,
+      posts: [
+        { avatar: "🎀", pic: "🎬", bg: "linear-gradient(135deg,#fdf2f4,#f6d5dc)",
+          caption: "Movie night! 'Home Alone' ___ in my family every December since I was six 🍿",
+          o: ["has been watched", "was watched", "is watching"], a: 0,
+          fb: "@grammar_police: since → Present Perfect, а фильм смотрят → passive: has been watched" },
+        { avatar: "🎀", pic: "🧣", bg: "linear-gradient(135deg,#f6d5dc,#fdf2f4)",
+          caption: "My new scarf ___ of cashmere — so soft 🤍",
+          o: ["is made", "made", "is making"], a: 0,
+          fb: "@grammar_police: шарф не делает сам себя → is made of" },
+        { avatar: "🎀", pic: "🎄", bg: "linear-gradient(135deg,#fdf2f4,#e58fa8)",
+          caption: "The tree ___ right now — wish me luck ✨",
+          o: ["is being decorated", "is decorated", "decorates"], a: 0,
+          fb: "@grammar_police: right now + passive → is being + V3" },
+        { avatar: "🎀", pic: "👜", bg: "linear-gradient(135deg,#f6d5dc,#fdf2f4)",
+          caption: "Look what I found at the market! This bag ___ out of an old denim jacket 👖",
+          o: ["was made", "made", "has made"], a: 0,
+          fb: "@grammar_police: сумку сделали из старой куртки → was made out of" },
+        { avatar: "🎀", pic: "🎁", bg: "linear-gradient(135deg,#fdf2f4,#f6d5dc)",
+          caption: "All the presents ___ already! Now I can relax 💗",
+          o: ["have been wrapped", "have wrapped", "were wrapping"], a: 0,
+          fb: "@grammar_police: already → Present Perfect Passive: have been wrapped" },
+        { avatar: "🎀", pic: "📸", bg: "linear-gradient(135deg,#e58fa8,#fdf2f4)",
+          caption: "These photos ___ yesterday at the winter fair 📍",
+          o: ["were taken", "took", "have taken"], a: 0,
+          fb: "@grammar_police: yesterday → Past Simple, фото сделали → were taken" },
+        { avatar: "🎀", pic: "🥂", bg: "linear-gradient(135deg,#fdf2f4,#f6d5dc)",
+          caption: "Our New Year party ___ at my friend's flat on the 31st ❄️",
+          o: ["will be held", "will hold", "is holding"], a: 0,
+          fb: "@grammar_police: вечеринку проведут (в будущем) → will be held" }
+      ] }
+  ]
+});
+</script>
+</body></html>
