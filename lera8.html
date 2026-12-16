@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Лера", gender: "f",
+  theme: "pink",
+  teacher: "",
+  teacherSign: "Revision star! ❄️⭐",
+  title: "HW Revision ❄️ Units 1–2 · всё, что прошли + Air travel",
+  intro: "Привет, Лера! ❄️🎄 Это **большое повторение** юнитов 1–2: *indirect questions*, *compound adjectives*, *the… the…*, *auxiliary verbs*, *Present Perfect Simple vs Continuous*, здоровье, *on time / in time*, *the + adjective*, порядок прилагательных и одежда. А в конце отдельный блок — **Air travel** ✈️ (с. 154), это тема следующего урока. Если сомневаешься — жми *💡 Подсказка*. *You've got this!* ✨",
+  celebrate: {
+    text: "Wow, Lera! Units 1 and 2 — totally mastered! ❄️✨",
+    emoji: "⭐",
+    rain: ["❄️", "✨", "⭐", "🎄", "✈️", "🎁"],
+    btn: "Ура! ❄️",
+    fx: "both"
+  },
+
+  rules: [
+    { // 0
+      title: "1A · Indirect questions",
+      text: "После *Could you tell me… / Do you know… / Do you have any idea… / I wonder… / I'd like to know… / Can you remember… / I'm not sure…* — **порядок слов как в утверждении**: подлежащее → глагол. **Нет do / does / did.** В вопросах «да/нет» добавляем **if** или **whether**.",
+      examples: ["Where is the gate? → Could you tell me where the gate is?", "Did the film win an Oscar? → Do you know if the film won an Oscar?", "I wonder why she always sits by the window."],
+      mistake: "Do you know where does she live? ❌ → Do you know where she lives? ✅"
+    },
+    { // 1
+      title: "1B · Compound adjectives + модификаторы",
+      text: "Характер: *absent-minded, bad-tempered, big-headed, easy-going, good-tempered, laid-back, narrow-minded, open-minded, self-centred, strong-willed, tight-fisted, two-faced, well-balanced, well-behaved*. Модификаторы: **really / incredibly / extremely** — с любыми прилагательными; **a bit / rather** — обычно с негативными («немного», «довольно»); **quite / pretty** — «довольно».",
+      examples: ["He's incredibly open-minded.", "She's a bit absent-minded.", "My uncle is rather tight-fisted."],
+      mistake: "She's a bit generous ❌ → She's really generous ✅ (a bit — только с негативным)"
+    },
+    { // 2
+      title: "1B · the + comparative, the + comparative",
+      text: "**The + сравнительная степень…, the + сравнительная степень…** = «чем…, тем…». Не отрывай *more* от прилагательного: *the more interesting the book is*. Глагол *be* в конце иногда опускают.",
+      examples: ["The more you stretch, the better your splits get.", "The sooner we leave, the earlier we'll arrive.", "The more expensive the ticket, the better the seat."],
+      mistake: "The more I travel, more I want to see ❌ → the more I want to see ✅"
+    },
+    { // 3
+      title: "1B · Auxiliary verbs",
+      text: "**So / Neither + вспомогательный + I** — «я тоже»: + → *So*, − → *Neither / Nor*. **Reply questions** — показать интерес: *Are you? Haven't you?* **Question tags** — «не так ли»: + → −, − → +. Нет вспомогательного? Берём **do / does / did**. **Эмфаза**: *I DO like it!* *She DID call me!*",
+      examples: ["A: I've never flown alone. B: Neither have I.", "A: My cat can open doors. B: Can she? Wow!", "You packed your passport, didn't you?", "I did enjoy the film — honestly!"],
+      mistake: "A: I love films. B: So I do ❌ → So do I ✅ · Lera likes pilates, isn't she ❌ → doesn't she ✅"
+    },
+    { // 4
+      title: "2A · Present Perfect Simple vs Continuous",
+      text: "**Continuous** (*have been doing*) — длительность процесса, *how long, for, since, all day*, видимые следы действия. **Simple** (*have done*) — результат, *how many / how much*, только что случилось. Глаголы состояния (*know, like, have = иметь, be*) — только **Simple**. Законченный момент в прошлом (*yesterday, last week*) — **Past Simple**.",
+      examples: ["I've been training for two hours — I'm exhausted.", "I've watched three films this week.", "I've known my coach since I was ten.", "I sprained my ankle last week."],
+      mistake: "I've been knowing her for years ❌ → I've known her ✅ · I have sprained it yesterday ❌ → I sprained it yesterday ✅"
+    },
+    { // 5
+      title: "2A · on time / in time",
+      text: "**on time** = по расписанию, не опоздав. **in time** = успеть, пока не стало поздно (*in time for…, in time to do…, just in time*).",
+      examples: ["The plane landed exactly on time.", "We got to the cinema just in time to see the start."],
+      mistake: "We arrived on time to catch the train ❌ → in time to catch ✅"
+    },
+    { // 6
+      title: "2B · the + adjective / национальности",
+      text: "**the + прилагательное** = вся группа людей: *the rich, the poor, the young, the old, the elderly, the homeless, the unemployed, the disabled, the sick*. Глагол во множественном, **без -s**. Национальности на -sh, -ch, -ese, -ss: *the British, the French, the Spanish, the Dutch, the Chinese, the Swiss*. Про **одного** человека нужно существительное: *a young Swiss woman*.",
+      examples: ["The elderly get free tickets.", "The Spanish have dinner very late.", "I met a kind Dutch girl."],
+      mistake: "the olds ❌ → the old ✅ · I met a Swiss ❌ → a Swiss woman / man ✅"
+    },
+    { // 7
+      title: "2B · Порядок прилагательных",
+      text: "Мнение → размер → возраст → форма → **цвет** → **происхождение** → **материал** → назначение → СУЩЕСТВИТЕЛЬНОЕ.",
+      examples: ["a beautiful long grey wool coat", "a small black Italian leather bag"],
+      mistake: "a straw lovely hat ❌ → a lovely straw hat ✅"
+    },
+    { // 8
+      title: "2B · Одежда: fit · suit · go with · match + фразовые",
+      text: "**fit** — по размеру; **suit** — идёт человеку; **go with / match** — сочетается с другой вещью (*match* без *with*!). Фразовые: *try on, put on, take off, get dressed / undressed / changed, dress up, hang up*.",
+      examples: ["These jeans don't fit me.", "Pink suits you!", "These earrings go with my dress."],
+      mistake: "it suits me — it's my size ❌ → it fits me ✅"
+    },
+    { // 9
+      title: "✈️ Air travel (с. 154)",
+      text: "В аэропорту: *terminal, check-in desk, baggage drop-off, security, passport control, customs, departure lounge, gate, runway, baggage reclaim, arrivals, departures*. Рейсы: *direct / connecting / domestic / long-haul flight; delayed, cancelled*. Глаголы: **check in, go through** (security), **board / get on, take off, land, get off, drop sb off, pick sb up**. В фразовых с объектом-местоимением: *drop me off, pick her up*.",
+      examples: ["Dad dropped me off at the terminal.", "We went through passport control in ten minutes.", "Mum will pick me up at arrivals."],
+      mistake: "pick up me ❌ → pick me up ✅ · get in the plane ❌ → get on the plane ✅"
+    },
+    { // 10
+      title: "Мотивация из прошлого ДЗ ✍️",
+      text: "**go + -ing** для спорта: *go skiing, go skating*. **It's expensive** (а не *it costs expensive*): *It costs a lot / It's really expensive*. **fly to** + место. **will have done** — «уже сделаю к какому-то моменту» (*by the time…, by New Year*).",
+      examples: ["I'd love to go skiing in the Alps.", "The trip is really expensive.", "By the summer I'll have saved enough money."],
+      mistake: "go to ski ❌ → go skiing ✅ · it costs really expensive ❌ → it's really expensive ✅"
+    }
+  ],
+
+  words: [
+    ["terminal", "терминал", "/ˈtɜːmɪnl/", ""],
+    ["baggage drop-off", "сдача багажа", "/ˈbæɡɪdʒ ˈdrɒp ɒf/", ""],
+    ["passport control", "паспортный контроль", "/ˈpɑːspɔːt kənˌtrəʊl/", ""],
+    ["customs", "таможня", "/ˈkʌstəmz/", ""],
+    ["departure lounge", "зал ожидания вылета", "/dɪˈpɑːtʃə laʊndʒ/", ""],
+    ["runway", "взлётно-посадочная полоса", "/ˈrʌnweɪ/", ""],
+    ["cabin crew", "экипаж (бортпроводники)", "/ˈkæbɪn kruː/", ""],
+    ["seat belt", "ремень безопасности", "/ˈsiːt belt/", ""],
+    ["direct flight", "прямой рейс", "/dəˈrekt flaɪt/", ""],
+    ["connecting flight", "стыковочный рейс", "/kəˈnektɪŋ flaɪt/", ""],
+    ["domestic flight", "внутренний рейс", "/dəˈmestɪk flaɪt/", ""],
+    ["long-haul flight", "дальний перелёт", "/ˈlɒŋ hɔːl flaɪt/", ""],
+    ["cancelled", "отменён (рейс)", "/ˈkænsld/", ""],
+    ["check in", "зарегистрироваться", "/ˌtʃek ˈɪn/", ""],
+    ["go through (security)", "пройти (досмотр)", "/ˌɡəʊ ˈθruː/", ""],
+    ["board", "сесть на борт, начать посадку", "/bɔːd/", ""],
+    ["drop sb off", "подвезти, высадить кого-то", "/ˌdrɒp ˈɒf/", ""],
+    ["pick sb up", "встретить, забрать кого-то", "/ˌpɪk ˈʌp/", ""]
+  ],
+
+  tasks: [
+    // 1. РАЗМИНКА
+    {
+      part: "warmup", type: "memory", title: "❄️ Мемори: слова юнитов 1–2",
+      instruction: "Короткое напоминание — по паре слов из уроков 1A, 1B, 2A, 2B.",
+      count: 6, time: 120,
+      pairs: [
+        ["gut feeling", "чутьё, интуиция"],
+        ["foolproof", "надёжный, «защита от дурака»"],
+        ["tight-fisted", "скупой"],
+        ["strong-willed", "волевой"],
+        ["blister", "мозоль, волдырь"],
+        ["dizzy", "с головокружением"],
+        ["polo neck", "водолазка"],
+        ["scruffy", "неопрятный"]
+      ]
+    },
+
+    // 2. РАБОТА НАД ОШИБКАМИ
+    {
+      part: "review", type: "mistakes", count: 6, title: "🎁 Работа над ошибками",
+      items: [
+        { q: "By the time her plane lands, Lera ___ two whole films. (watch)", a: ["will have watched", "'ll have watched"] },
+        { q: "The kids clapped ___ when the clown came on stage. (ENTHUSIASM)", a: ["enthusiastically"] },
+        { q: "On the plane I sat next to a ___ who told me all about Amsterdam. (friendly / Dutch + существительное)", a: ["friendly Dutch girl", "friendly Dutch woman", "friendly Dutch man", "friendly Dutch boy", "friendly Dutch lady", "friendly Dutch guy"] },
+        { q: "Grey just isn't my colour — it really doesn't ___ me.", o: ["suit", "fit", "match"], a: 0 },
+        { q: "Every January my family goes ___ in Sheregesh. (ski)", a: ["skiing"] },
+        { q: "A week in the Alps ___ really expensive for students.", o: ["is", "costs", "has cost"], a: 0 }
+      ],
+      tip: "Look at the rule «Мотивация из прошлого ДЗ» — you can do it! 💪"
+    },
+
+    // 3. ПОВТОРЯЕМ СЛОВА
+    { part: "words", type: "vocab", count: 7, title: "⛄ Повторяем слова" },
+
+    // 4. ОТРАБОТКА — 1A
+    {
+      part: "practice", type: "rewrite", rule: 0,
+      title: "1A · Indirect questions: аэропорт и кино 🎬",
+      instruction: "Перепиши вопрос, начиная с фразы в скобках (как в учебнике). Можно писать без знака вопроса.",
+      items: [
+        { q: "How long does the flight to Bali take?", hint: "Do you know…", a: ["Do you know how long the flight to Bali takes"] },
+        { q: "Has the plane from Dubai landed yet?", hint: "Could you tell me…", a: ["Could you tell me if the plane from Dubai has landed yet", "Could you tell me whether the plane from Dubai has landed yet", "Could you tell me if the plane from Dubai has landed", "Could you tell me whether the plane from Dubai has landed"] },
+        { q: "Why did the main character leave the city at the end?", hint: "I'd like to know…", a: ["I'd like to know why the main character left the city at the end", "I would like to know why the main character left the city at the end"] },
+        { q: "What time does the pilates studio open on Saturdays?", hint: "Do you have any idea…", a: ["Do you have any idea what time the pilates studio opens on Saturdays"] },
+        { q: "Is there a cat café near the hotel?", hint: "I wonder…", a: ["I wonder if there is a cat café near the hotel", "I wonder whether there is a cat café near the hotel", "I wonder if there is a cat cafe near the hotel", "I wonder whether there is a cat cafe near the hotel", "I wonder if there's a cat café near the hotel", "I wonder if there's a cat cafe near the hotel"] }
+      ],
+      tip: "Statement word order, no do / does / did. Yes/no question → if / whether."
+    },
+
+    // 1B — compound adjectives
+    {
+      part: "practice", type: "bank", rule: 1,
+      title: "1B · Какой у него характер? 🧠",
+      instruction: "Вставь compound adjective из банка. Два слова лишние.",
+      items: [
+        "Our new gymnast thinks she's better than everyone and never stops showing off. She's rather {big-headed}.",
+        "My uncle earns a lot but always asks us to pay for the taxi. He's incredibly {tight-fisted}.",
+        "Lera's friend left her phone in the cinema and then her scarf in a café. She's a bit {absent-minded}.",
+        "That actor seems lovely in interviews, but the crew say he's horrible to them. He's totally {two-faced}.",
+        "Once she decides to learn a new trick, she trains every day until she can do it. She's really {strong-willed}."
+      ],
+      extra: ["narrow-minded", "well-behaved"],
+      tip: "Look at the context: what does the person do? 🙂"
+    },
+
+    // 1B — modifiers + the…the…
+    {
+      part: "practice", type: "choice", rule: [1, 2],
+      title: "1B · Модификаторы и the… the…",
+      instruction: "Выбери верный вариант.",
+      items: [
+        { q: "My new pilates teacher is ___ friendly — I love her classes!", o: ["incredibly", "a bit", "rather a"], a: 0 },
+        { q: "The ___ you practise, the ___ you get.", o: ["more / better", "most / best", "more / more good"], a: 0 },
+        { q: "___, the faster I read it.", o: ["The more interesting the book is", "The more the book is interesting", "More interesting the book is"], a: 0 },
+        { q: "The ___ the horror film, the more I want to watch it!", o: ["scarier", "more scary", "scariest"], a: 0 }
+      ],
+      tip: "the + comparative…, the + comparative… — не отрывай more от прилагательного."
+    },
+    {
+      part: "practice", type: "rewrite", rule: 2,
+      title: "1B · Перепиши с the… the…",
+      instruction: "Перепиши предложение, начиная с фразы в скобках.",
+      items: [
+        { q: "If you sleep less, you feel worse.", hint: "The less…", a: ["The less you sleep, the worse you feel"] },
+        { q: "If you stretch more, your splits get better.", hint: "The more…", a: ["The more you stretch, the better your splits get", "The more you stretch, the better your splits become"] },
+        { q: "When I watch more films in English, my listening becomes easier.", hint: "The more films…", a: ["The more films I watch in English, the easier my listening becomes", "The more films in English I watch, the easier my listening becomes", "The more films I watch in English, the easier listening becomes"] }
+      ],
+      tip: "The + comparative + подлежащее + глагол, the + comparative + подлежащее + глагол."
+    },
+
+    // 1B — auxiliary verbs
+    {
+      part: "practice", type: "gaps", rule: 3,
+      title: "1B · Auxiliary verbs: болтаем с Полиной 💬",
+      instruction: "Впиши вспомогательный глагол или короткую фразу.",
+      items: [
+        "Polina: I've never seen a horror film in the cinema. — Lera: Neither {have} I. I'm too scared!",
+        "Polina: I loved the new Paddington film! — Lera: So {did} I!",
+        "Polina: My brother has been to Japan three times. — Lera: {Has he}? Lucky him!",
+        "Polina: I wasn't at school yesterday. — Lera: {Weren't you}? What happened?",
+        "Polina: You've packed your passport, {haven't you}?",
+        "Polina: Your cat doesn't like strangers, {does she}?",
+        "Polina: You don't really like pilates, do you? — Lera: I {do} like it! I go three times a week."
+      ],
+      tip: "Same auxiliary as in the sentence; no auxiliary → do / does / did."
+    },
+
+    // 2A — PP simple vs continuous + all tenses
+    {
+      part: "practice", type: "gaps", rule: [4, 10],
+      title: "2A · Все времена: травма на тренировке 🤸‍♀️",
+      instruction: "Поставь глагол в скобках в нужную форму. Тут не только Present Perfect — думай о каждом времени!",
+      items: [
+        "I {have been doing|'ve been doing} aerial hoop for three years now. (do)",
+        "Ouch! I {have hurt|'ve hurt} my wrist! (hurt)",
+        "How many times {have you fallen} off the hoop this month? (you / fall)",
+        "I {have known|'ve known} my coach since I was ten. (know)",
+        "Last week I {sprained} my ankle during a show. (sprain)",
+        "She looks so tired — she {has been coughing|'s been coughing} all night. (cough)",
+        "By the end of the year I {will have learnt|will have learned|'ll have learnt|'ll have learned} ten new tricks. (learn)"
+      ],
+      tip: "How long / for / since → Continuous; результат / how many → Simple; yesterday / last week → Past Simple."
+    },
+
+    // 2A — health words + on time / in time
+    {
+      part: "practice", type: "bank", rule: [5],
+      title: "2A · Здоровье и on time / in time 🩹",
+      instruction: "Вставь слово из банка. Два слова лишние.",
+      items: [
+        "These new trainers gave me a huge {blister} on my heel.",
+        "I can't do the karaoke tonight — I've got a terrible {sore throat}.",
+        "It was so hot in the gym that one girl {fainted}.",
+        "I ate too many strawberries and got an itchy red {rash} on my arms.",
+        "Our flight left exactly {on time} — at 7:15.",
+        "We got to the gate just {in time} — they were closing the doors!"
+      ],
+      extra: ["bruise", "swollen"],
+      tip: "on time = по расписанию; in time = успеть."
+    },
+
+    // 2B — the + adjective + adjective order
+    {
+      part: "practice", type: "rewrite", rule: [6, 7],
+      title: "2B · the + adjective и порядок прилагательных 👜",
+      instruction: "Перепиши, начиная с фразы в скобках.",
+      items: [
+        { q: "Old people often feel lonely in winter.", hint: "The…", a: ["The elderly often feel lonely in winter", "The old often feel lonely in winter"] },
+        { q: "People from Spain usually have dinner very late.", hint: "The…", a: ["The Spanish usually have dinner very late"] },
+        { q: "Lera met a woman from Switzerland on the plane. She was young and kind.", hint: "Lera met a … (kind / young / Swiss)", a: ["Lera met a kind young Swiss woman on the plane"] },
+        { q: "coat: wool, beautiful, long, grey", hint: "She was wearing a…", a: ["She was wearing a beautiful long grey wool coat", "She was wearing a beautiful long grey woollen coat", "She was wearing a beautiful long gray wool coat"] }
+      ],
+      tip: "мнение → размер → возраст → цвет → происхождение → материал → существительное"
+    },
+
+    // 2B — clothes verbs, all tenses
+    {
+      part: "practice", type: "gaps", rule: 8,
+      title: "2B · Одежда + все времена 👗",
+      instruction: "Впиши глагол в нужной форме (подсказка в скобках).",
+      items: [
+        "Wait, I {am getting changed|'m getting changed} — I'll be ready in five minutes! (get changed)",
+        "Last year everyone {dressed up} as film characters for the New Year party. (dress up)",
+        "This lace top really {suits} you — pink is definitely your colour! (fit / suit)",
+        "I {have tried on|'ve tried on} ten dresses today, but none of them {fits|fit} me. (try on / fit)",
+        "Do you think these silver earrings {go with|match} my velvet dress? (go with / match)"
+      ],
+      tip: "fit — размер, suit — идёт тебе, go with / match — сочетается."
+    },
+
+    // Найди ошибку — всё вместе
+    {
+      part: "practice", type: "spot", rule: [0, 2, 3, 4, 5, 7],
+      title: "🔍 Найди ошибки: пост Леры из Бали",
+      instruction: "В посте 6 ошибок на темы юнитов 1–2. Нажми на неправильное слово и исправь.",
+      text: "Hi guys! 🌴 I [am=>have been|'ve been] in Bali for five days now, and I love it! Our flight landed exactly [in=>on] time, but I still had terrible jet lag. On the first day I bought a [straw lovely=>lovely straw] hat. Does anyone know [where can I=>where I can] find an aerial hoop studio here? The more I travel, [more=>the more] I want to see! Polina doesn't like long flights, and [so do I=>neither do I|nor do I]. 🧡"
+    },
+
+    // ✈️ AIR TRAVEL — отдельный блок
+    {
+      part: "practice", type: "match", rule: 9,
+      title: "✈️ Air travel (с. 154): новые слова",
+      instruction: "Это тема следующего урока! Соедини слово и перевод. Все слова — во вкладке «Слова» с озвучкой.",
+      pairs: [
+        ["terminal", "терминал"],
+        ["passport control", "паспортный контроль"],
+        ["customs", "таможня"],
+        ["runway", "взлётная полоса"],
+        ["departure lounge", "зал ожидания вылета"],
+        ["seat belt", "ремень безопасности"],
+        ["connecting flight", "стыковочный рейс"],
+        ["long-haul flight", "дальний перелёт"]
+      ]
+    },
+    {
+      part: "practice", type: "choice", rule: 9,
+      title: "✈️ Air travel: какое слово подходит?",
+      instruction: "Выбери верный вариант.",
+      items: [
+        { q: "A flight from Moscow to Kazan is a ___ flight.", o: ["domestic", "long-haul", "connecting"], a: 0 },
+        { q: "The plane is going faster and faster along the ___.", o: ["runway", "gate", "terminal"], a: 0 },
+        { q: "Bad weather! All flights to Murmansk have been ___.", o: ["cancelled", "landed", "boarded"], a: 0 },
+        { q: "After you land, you collect your suitcase at ___.", o: ["baggage reclaim", "check-in", "baggage drop-off"], a: 0 }
+      ]
+    },
+    {
+      part: "practice", type: "gaps", rule: 9,
+      title: "✈️ Air travel + все времена: Лера летит одна",
+      instruction: "Впиши глагол из скобок в нужной форме. В фразовых глаголах — две клеточки.",
+      items: [
+        "My dad {dropped} me {off} at Terminal D at 5 a.m. (drop off)",
+        "Then I {went through} security and passport control. (go through)",
+        "My flight {had been delayed|'d been delayed|was delayed} for two hours, so I waited in the departure lounge. (delay)",
+        "We {were flying} over the mountains when the turbulence started. (fly)",
+        "The plane {landed} on time, but my suitcase never came out at baggage reclaim. (land)",
+        "Tomorrow Mum {is picking|'s picking|will pick|is going to pick|'s going to pick} me {up} at arrivals at 9 p.m. (pick up)"
+      ],
+      tip: "Местоимение — между глаголом и частицей: drop me off, pick me up."
+    }
+  ]
+});
+</script>
+
+<!-- ❄️ Гирлянда + салют из снежинок и подбадривающие слова (поверх движка, движок не меняется) -->
+<style>
+  .xm-garland{position:fixed;top:0;left:0;right:0;height:26px;z-index:9999;pointer-events:none;
+    display:flex;justify-content:space-around;align-items:flex-start;
+    background:linear-gradient(#2e7d4f,#2e7d4f) 0 6px/100% 2px no-repeat;}
+  .xm-garland i{width:10px;height:14px;border-radius:50% 50% 45% 45%;margin-top:7px;display:block;
+    animation:xmBlink 1.6s infinite ease-in-out;box-shadow:0 0 8px currentColor;background:currentColor}
+  .xm-garland i:nth-child(4n+1){color:#ff4f8b}
+  .xm-garland i:nth-child(4n+2){color:#ffd54f;animation-delay:.4s}
+  .xm-garland i:nth-child(4n+3){color:#6fd3ff;animation-delay:.8s}
+  .xm-garland i:nth-child(4n+4){color:#c58bff;animation-delay:1.2s}
+  @keyframes xmBlink{0%,100%{opacity:1}50%{opacity:.35}}
+  body{padding-top:24px}
+
+  /* салют */
+  .xm-p{position:fixed;z-index:10001;pointer-events:none;left:0;top:0;will-change:transform,opacity;
+    transition:transform 1.1s cubic-bezier(.15,.7,.3,1),opacity 1.1s ease-in}
+  .xm-p.flake{font-size:20px;color:#fff;text-shadow:0 0 6px #9fd0ff,0 0 2px #6aa8ff}
+  .xm-p.conf{width:8px;height:12px;border-radius:2px}
+  /* вылетающие слова */
+  .xm-word{position:fixed;z-index:10002;pointer-events:none;left:50%;
+    font:800 26px/1.1 system-ui,sans-serif;color:#fff;white-space:nowrap;
+    background:linear-gradient(135deg,#ff5fa2,#b56bff);-webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 2px 3px rgba(255,255,255,.9)) drop-shadow(0 3px 8px rgba(180,60,150,.45));
+    animation:xmWord 1.9s ease-out forwards}
+  @keyframes xmWord{
+    0%{transform:translate(-50%,0) scale(.3);opacity:0}
+    18%{transform:translate(-50%,-30px) scale(1.15);opacity:1}
+    70%{transform:translate(-50%,-90px) scale(1);opacity:1}
+    100%{transform:translate(-50%,-150px) scale(.95);opacity:0}}
+
+  /* мотивирующая плашка при ошибках */
+  .xm-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,40px);opacity:0;z-index:10000;
+    background:linear-gradient(135deg,#ff7eb3,#a67bff);color:#fff;font:600 15px/1.35 system-ui,sans-serif;
+    padding:12px 18px;border-radius:18px;box-shadow:0 8px 24px rgba(160,60,140,.35);
+    max-width:88vw;text-align:center;transition:all .35s ease;pointer-events:none}
+  .xm-toast.show{opacity:1;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:reduce){.xm-garland i{animation:none}}
+</style>
+<script>
+(function(){
+  // гирлянда
+  var g = document.createElement("div"); g.className = "xm-garland";
+  var n = Math.max(10, Math.round(window.innerWidth / 34));
+  for (var i = 0; i < n; i++) g.appendChild(document.createElement("i"));
+  document.body.appendChild(g);
+
+  // салют из снежинок и конфетти
+  var flakes = ["❄", "❅", "❆", "✻"];
+  var colors = ["#ff4f8b", "#ffd54f", "#6fd3ff", "#c58bff", "#ff9ad5", "#7ee0b5"];
+  function burst(x, y){
+    for (var k = 0; k < 34; k++) {
+      var p = document.createElement("div");
+      var isFlake = k % 2 === 0;
+      p.className = "xm-p " + (isFlake ? "flake" : "conf");
+      if (isFlake) { p.textContent = flakes[k % flakes.length]; p.style.fontSize = (14 + Math.random() * 14) + "px"; }
+      else p.style.background = colors[k % colors.length];
+      p.style.transform = "translate(" + x + "px," + y + "px)";
+      document.body.appendChild(p);
+      var a = Math.random() * Math.PI * 2, d = 90 + Math.random() * 140;
+      var tx = x + Math.cos(a) * d, ty = y + Math.sin(a) * d - 60, r = Math.random() * 720 - 360;
+      (function(p, tx, ty, r){
+        requestAnimationFrame(function(){ requestAnimationFrame(function(){
+          p.style.transform = "translate(" + tx + "px," + (ty + 40) + "px) rotate(" + r + "deg)";
+          p.style.opacity = "0";
+        }); });
+        setTimeout(function(){ p.remove(); }, 1300);
+      })(p, tx, ty, r);
+    }
+  }
+
+  // вылетающие подбадривающие слова
+  var praise = [
+    "You nailed it! ❄️", "Keep going! ✨", "Brilliant, Lera! ⭐", "Snow-perfect! ❄️",
+    "Nailed it! 💖", "You're on fire! 🔥", "Flawless! 🎄", "Way to go! 🚀", "Superstar! 🌟", "Amazing! 🎆"
+  ];
+  function flyWord(y){
+    var w = document.createElement("div"); w.className = "xm-word";
+    w.textContent = praise[Math.floor(Math.random() * praise.length)];
+    w.style.top = Math.max(60, Math.min(window.innerHeight - 80, y - 40)) + "px";
+    document.body.appendChild(w);
+    setTimeout(function(){ w.remove(); }, 2000);
+  }
+  function celebrate(el){
+    var r = el.getBoundingClientRect();
+    var x = r.left + r.width / 2, y = r.top + r.height / 2;
+    burst(x, y); flyWord(y);
+  }
+
+  // мотивирующие фразы при ошибках
+  var cheer = [
+    "Don't worry — you've got this! ❄️",
+    "Mistakes mean you're learning! 💪",
+    "Almost there — keep going! ✨",
+    "Every mistake is a step forward 🎄",
+    "No stress, Lera — just fix a little bit ⛄",
+    "Take a breath and try again — you can do it! 🌟"
+  ];
+  var t = document.createElement("div"); t.className = "xm-toast"; document.body.appendChild(t);
+  var timer;
+  function toast(){
+    t.textContent = cheer[Math.floor(Math.random() * cheer.length)];
+    t.classList.add("show"); clearTimeout(timer);
+    timer = setTimeout(function(){ t.classList.remove("show"); }, 2600);
+  }
+
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest(".btn");
+    if (!b) return;
+    var card = b.closest(".card"); if (!card) return;
+    var isCheck = /Проверить/.test(b.textContent), isSpot = /Я всё на/.test(b.textContent);
+    if (!isCheck && !isSpot) return;
+    setTimeout(function(){
+      if (isSpot) {
+        var c = card.querySelector(".scount b");
+        var m = c && c.textContent.match(/(\d+)\s+из\s+(\d+)/);
+        if (m && m[1] === m[2]) celebrate(b); else toast();
+        return;
+      }
+      var msg = b.parentNode.querySelector(".msg");
+      if (!msg || /warn/.test(msg.className)) return;      // пустое задание — ничего не показываем
+      if (/\bok\b/.test(msg.className)) celebrate(b); else toast();
+    }, 250);
+  }, true);
+})();
+</script>
+</body></html>
