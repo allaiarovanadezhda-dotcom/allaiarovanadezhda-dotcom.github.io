@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Василиса", nameEn: "Vasilisa", gender: "f",
+  theme: "strict",
+  teacher: "",
+  title: "HW 3: The best… I've ever… + How much is enough?",
+  intro: "Привет, Василиса! 🖤 В прошлом ДЗ было **57 из 58** — почти идеально, ты умница! Сегодня небольшое ДЗ: повторяем **превосходную степень** (the best film I've ever seen) и знакомимся с новой темой — **much / many, a few / a little, too, enough** и слова про **здоровье и тело**. Если что-то забылось — открывай «Подсказку» 💡",
+  celebrate: { text: "Василиса, это лучшее ДЗ, которое я когда-либо видела! 🖤", emoji: "🏆", rain: ["🎄","✨","🤍","🏆"], btn: "Ура!", fx: "both" },
+  teacherSign: "Твой учитель английского",
+
+  rules: [
+    { title: "Превосходная степень (самый…)",
+      text: "Перед превосходной степенью всегда **the**.\n• **1 слог** → **-est**: cold → the cold**est**, big → the bi**gg**est.\n• **2 слога на -y** → **-iest**: busy → the bus**iest**, funny → the funn**iest**.\n• **длинные** → **the most**: the most beautiful, the most exciting.\n• **Исключения**: good → **the best**, bad → **the worst**, far → **the furthest**.\n• «самый … в мире» — **in**: the biggest city **in** the world.",
+      examples: ["It's the most beautiful park in our town.", "That was the worst day of my life."],
+      mistake: "the most biggest ✗ → the biggest ✓ ; the most good ✗ → the best ✓" },
+    { title: "The best … I've ever + V3",
+      text: "«Самый … из всех, что я когда-либо…» = **the + превосходная степень + сущ. + I've ever + V3**.\nЧастые V3: see → **seen**, be → **been**, eat → **eaten**, drink → **drunk**, read → **read**, buy → **bought**, meet → **met**.",
+      examples: ["It's the best film I've ever seen.", "What's the most delicious thing you've ever eaten?"],
+      mistake: "the best film I ever saw ✗ → the best film I've ever seen ✓" },
+    { title: "Much / many / a lot of / a few / a little",
+      text: "**Исчисляемые** (можно посчитать: cups, bottles, cans, glasses, vegetables) — **many**, **a few** (несколько).\n**Неисчисляемые** (water, milk, juice, coffee, tea, sugar, money, time) — **much**, **a little** (немного).\n**a lot of / lots of** — с любыми, чаще в утвердительных предложениях.\n**much / many** — чаще в вопросах и отрицаниях: How much water…? How many cups…? I don't drink much coffee.\n**not any / no** — нисколько: I don't eat any sugar = I eat no sugar.",
+      examples: ["How many glasses of water do you drink a day?", "I drink a little milk and a few cups of tea.", "There's a lot of sugar in this juice."],
+      mistake: "many water ✗ → much water ✓ ; a few milk ✗ → a little milk ✓" },
+    { title: "Too / too much / too many / enough",
+      text: "**too + прилагательное** — слишком: too hot, too cold.\n**too much + неисчисляемое**: too much sugar, too much time.\n**too many + исчисляемое**: too many cans, too many hours.\n**прилагательное + enough** — достаточно (enough ПОСЛЕ!): warm enough, old enough.\n**enough + существительное** (enough ПЕРЕД!): enough water, enough time.\n**not … enough** — недостаточно: The tea isn't hot enough. I don't sleep enough.",
+      examples: ["This coffee is too strong.", "I spend too much time online.", "I don't drink enough water."],
+      mistake: "enough warm ✗ → warm enough ✓ ; too much cans ✗ → too many cans ✓" },
+    { title: "Conditionals (памятка)",
+      text: "**Нет «бы»** → 0-й или 1-й тип (после if нет will). **Есть «бы»** → 2-й тип: If + Past, **would + глагол без окончаний**; 3-й тип: If + had + V3, would have + V3.",
+      examples: ["If I found a wallet, I would give it back. (отдала бы)"],
+      mistake: "I would visited ✗ → I would visit ✓" }
+  ],
+
+  words: [
+    ["honest", "честный", "/ˈɒnɪst/", "h не читается!"],
+    ["wallet", "кошелёк, бумажник", "/ˈwɒlɪt/", ""],
+    ["give back", "вернуть, отдать обратно", "/ɡɪv ˈbæk/", "= return"],
+    ["get around", "передвигаться (по городу)", "/ɡet əˈraʊnd/", ""],
+    ["value for money", "соотношение цены и качества", "/ˌvæljuː fə ˈmʌni/", ""],
+    ["attraction", "достопримечательность", "/əˈtrækʃn/", ""],
+    ["heart", "сердце", "/hɑːt/", "ea читается как [ɑː]"],
+    ["heart attack", "сердечный приступ", "/ˈhɑːt əˌtæk/", ""],
+    ["liver", "печень", "/ˈlɪvə/", ""],
+    ["blood", "кровь", "/blʌd/", "oo читается как [ʌ]!"],
+    ["blood pressure", "кровяное давление", "/ˈblʌd ˌpreʃə/", ""],
+    ["bones", "кости", "/bəʊnz/", ""],
+    ["muscles", "мышцы", "/ˈmʌslz/", "c не читается"],
+    ["teeth", "зубы (tooth — зуб)", "/tiːθ/", ""],
+    ["low-fat milk", "обезжиренное молоко", "/ˌləʊ fæt ˈmɪlk/", ""],
+    ["fruit juice", "фруктовый сок", "/ˈfruːt dʒuːs/", ""],
+    ["a can", "банка (жестяная)", "/kæn/", "a can of Coke"],
+    ["a carton", "пакет (сока, молока)", "/ˈkɑːtn/", "a carton of milk"],
+    ["a bottle", "бутылка", "/ˈbɒtl/", ""],
+    ["caffeine", "кофеин", "/ˈkæfiːn/", ""]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: тело и напитки", count: 8, speed: 8, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", title: "Работа над ошибками", count: 4, rule: 4, items: [
+      { q: "If I had a free day, I would ___ the zoo.", o: ["visit", "visited", "visits"], a: 0 },
+      { q: "Если бы я нашла кошелёк, я бы отдала его обратно. (give back)", a: ["If I found a wallet, I would give it back", "If I found a wallet, I'd give it back"] },
+      { q: "What would you ___ if you won a lot of money?", o: ["buy", "bought", "buying"], a: 0 }
+    ], tip: "после would — глагол в начальной форме: would visit, would buy" },
+
+    { part: "words", type: "vocab", title: "Повторяем слова", count: 8 },
+
+    { part: "practice", type: "gaps", title: "The best… I've ever…", rule: [0, 1],
+      instruction: "Вставь превосходную степень и **I've ever + V3**.",
+      items: [
+        "It's {the funniest} film {I've ever seen|I have ever seen} (funny / see).",
+        "She's {the kindest} person {I've ever met|I have ever met} (kind / meet).",
+        "That was {the worst} pizza {I've ever eaten|I have ever eaten} (bad / eat).",
+        "This is {the most delicious} juice {I've ever drunk|I have ever drunk} (delicious / drink).",
+        "January is {the coldest} month of the year (cold)."
+      ],
+      tip: "the + -est / the most + сущ. + I've ever + V3 (seen, met, eaten, drunk)" },
+
+    { part: "practice", type: "match", title: "Health and the body", pairs: [
+      ["heart", "сердце"], ["liver", "печень"], ["blood", "кровь"], ["bones", "кости"],
+      ["muscles", "мышцы"], ["teeth", "зубы"], ["blood pressure", "давление"], ["heart attack", "сердечный приступ"]
+    ] },
+
+    { part: "practice", type: "choice", title: "Much, many, a few, a little", rule: 2,
+      items: [
+        { q: "How ___ glasses of water do you drink a day?", o: ["many", "much"], a: 0 },
+        { q: "I don't drink ___ coffee — only one cup in the morning.", o: ["much", "many"], a: 0 },
+        { q: "My dog drinks ___ water after our walks.", o: ["a lot of", "many"], a: 0 },
+        { q: "Can I have ___ milk in my tea, please?", o: ["a little", "a few"], a: 0 },
+        { q: "I only drink ___ cans of Coke a month.", o: ["a few", "a little"], a: 0 },
+        { q: "How ___ sugar do you put in your tea?", o: ["much", "many"], a: 0 },
+        { q: "There isn't ___ juice in the carton. Let's buy more.", o: ["any", "no"], a: 0 },
+        { q: "I know ___ Chinese words — maybe 300!", o: ["a lot of", "much"], a: 0 }
+      ],
+      tip: "исчисляемые (cups, cans) — many, a few; неисчисляемые (water, milk, sugar) — much, a little" },
+
+    { part: "practice", type: "gaps", title: "Too, too much, too many, enough", rule: 3,
+      instruction: "Вставь **too / too much / too many / enough**. Помни: enough — ПОСЛЕ прилагательного, но ПЕРЕД существительным.",
+      items: [
+        "I can't drink this tea — it's {too} hot!",
+        "You eat {too much} sugar. It's bad for your teeth.",
+        "I spend {too many} hours on my phone every day.",
+        "Is the water warm {enough} for a swim?",
+        "I don't sleep {enough}. I'm always tired.",
+        "There are {too many} people in this café — let's go somewhere else.",
+        "Do you drink {enough} water every day?"
+      ],
+      tip: "too + прил.; too much + неисчисл.; too many + исчисл.; прил. + enough; enough + сущ." },
+
+    { part: "exam", type: "exam", title: "ЕГЭ: грамматика и словообразование", show: "ЕГЭ Шоу ❄️", time: 2, rule: [0, 2], items: [
+      { q: "Water is the ___ drink for your body.", word: "GOOD", a: ["best"] },
+      { q: "Doctors say we ___ about 2 litres of water a day.", word: "NEED", a: ["need"] },
+      { q: "Last week I ___ only coffee and Coke — and I felt terrible!", word: "DRINK", a: ["drank"] },
+      { q: "Too much coffee can be ___ for your heart.", word: "DANGER", a: ["dangerous"] },
+      { q: "Green tea is very ___ in China.", word: "POPULATE", a: ["popular"] },
+      { q: "If you drink more water, you ___ better.", word: "FEEL", a: ["will feel", "'ll feel"] }
+    ] },
+
+    { part: "final", type: "detective", title: "Детектив: пропавший кошелёк",
+      case: "Дело №3: кошелёк из кафе",
+      story: "Василиса гуляла с собакой и нашла на тротуаре **кошелёк**. Внутри — деньги, семейное фото и визитка. Честная Василиса решила вернуть его хозяину и зашла в кафе позвонить по номеру с визитки. Она положила кошелёк на стол и пошла за чаем. Через минуту кошелька не было! 😱 Отвечай на вопросы — и получай улики.",
+      steps: [
+        { q: "The waiter said: «Today is the ___ day I've ever had! I haven't stopped for a minute.»", o: ["busiest", "most busy", "busyest"], a: 0, clue: "Официант весь день бегал с подносами и ни разу не подходил к столу Василисы." },
+        { q: "The girl in the red scarf said: «I've ___ been to this café before. It's my first time.»", o: ["never", "ever", "yet"], a: 0, clue: "Девушка в красном шарфе сидела у окна, в другом конце кафе, и читала книгу." },
+        { q: "The man with the big bag said: «There's ___ sugar in this coffee!» — but he didn't drink it.", o: ["too much", "too many", "enough many"], a: 0, clue: "Мужчина ругал кофе, который даже не попробовал. И сидел он за соседним столом…" },
+        { q: "Then Vasilisa's dog ___ under the man's table and started barking.", o: ["ran", "runned", "run"], a: 0, clue: "Собака нашла под его столом визитку — ту самую, из кошелька! 🐾" }
+      ],
+      suspects: [
+        { name: "The waiter", emoji: "🧑‍🍳", desc: "the busiest man in the café" },
+        { name: "The girl in the red scarf", emoji: "👩‍🦰", desc: "sat by the window, reading" },
+        { name: "The man with the big bag", emoji: "🧔", desc: "sat at the next table" }
+      ],
+      culprit: 2,
+      solution: "Это мужчина с большой сумкой! Он сидел рядом, притворялся, что пьёт кофе, а когда Василиса отошла — взял кошелёк. Но визитка выпала, и собака её нашла. Кошелёк вернули хозяйке, и она сказала: «You're the most honest girl I've ever met!» 🖤"
+    }
+  ]
+});
+</script>
+
+<!-- Гирлянда сверху -->
+<style>
+#vs-garland{position:fixed;top:0;left:0;right:0;height:34px;pointer-events:none;z-index:9997;overflow:hidden}
+#vs-garland svg.wire{position:absolute;top:0;left:0;width:100%;height:34px}
+#vs-garland i{position:absolute;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  animation:vsblink 1.6s ease-in-out infinite;box-shadow:0 0 8px 2px currentColor;background:currentColor}
+#vs-garland i::before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;background:#333;border-radius:2px}
+@keyframes vsblink{0%,100%{opacity:1}50%{opacity:.25;box-shadow:none}}
+body{padding-top:30px}
+@media (prefers-reduced-motion:reduce){#vs-garland i{animation:none}}
+</style>
+<script>
+(function(){
+  var colors = ["#ff4d4d","#ffd23f","#4dd2ff","#7dff7a","#ff7ad9","#ffffff"];
+  function garland(){
+    if (document.getElementById("vs-garland")) return;
+    var g = document.createElement("div"); g.id = "vs-garland";
+    var w = window.innerWidth, step = 34, n = Math.ceil(w / step) + 1, d = "M0 4";
+    for (var k = 0; k < n; k++) { var x0 = k * step; d += " Q" + (x0 + step / 2) + " 22 " + (x0 + step) + " 4"; }
+    g.innerHTML = '<svg class="wire" viewBox="0 0 ' + (n * step) + ' 34" preserveAspectRatio="none" style="width:' + (n * step) + 'px"><path d="' + d + '" fill="none" stroke="#222" stroke-width="1.5"/></svg>';
+    for (var j = 0; j < n; j++) {
+      var b = document.createElement("i");
+      b.style.left = (j * step + step / 2 - 5) + "px"; b.style.top = "15px";
+      b.style.color = colors[j % colors.length];
+      b.style.animationDelay = (j % 3) * 0.5 + "s";
+      g.appendChild(b);
+    }
+    document.body.appendChild(g);
+  }
+  window.addEventListener("load", garland);
+  window.addEventListener("resize", function(){ var g = document.getElementById("vs-garland"); if (g) g.remove(); garland(); });
+  setInterval(garland, 3000);
+})();
+</script>
+
+<!-- Снежинки и подбадривающие фразы -->
+<style>
+#vs-snow{position:fixed;inset:0;pointer-events:none;z-index:9998;overflow:hidden}
+#vs-snow span{position:absolute;top:-30px;color:#9fb3c8;opacity:.55;animation:vsfall linear infinite;user-select:none}
+@keyframes vsfall{to{transform:translate(var(--dx),110vh) rotate(360deg)}}
+#vs-cheer{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:9999;
+  background:#111;color:#fff;padding:12px 20px;border-radius:14px;font:600 16px/1.3 system-ui,sans-serif;
+  box-shadow:0 6px 20px rgba(0,0,0,.25);transition:.35s;pointer-events:none;max-width:88vw;text-align:center}
+#vs-cheer.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){#vs-snow{display:none}}
+</style>
+<script>
+(function(){
+  var phrases = [
+    "Ты молодец, Василиса! 💪", "Так держать! ❄️", "У тебя всё получится! ✨",
+    "Отличная работа! 🖤", "Ты умница! 🤍", "Шаг за шагом — и ЕГЭ сдашь! 📚",
+    "Ошибки — это нормально, ты растёшь! 🌱", "Супер, продолжай! ⛄",
+    "Горжусь тобой! 🐾", "Ты самая усердная ученица! 🏆", "Вот это прогресс! 🎄", "Ещё чуть-чуть — и готово! 🔥"
+  ];
+  var last = -1, lastTime = 0, box;
+  function cheer(){
+    var now = Date.now(); if (now - lastTime < 1500) return; lastTime = now;
+    if (!box || !document.body.contains(box)) { box = document.createElement("div"); box.id = "vs-cheer"; document.body.appendChild(box); }
+    var i; do { i = Math.floor(Math.random() * phrases.length); } while (i === last && phrases.length > 1);
+    last = i; box.textContent = phrases[i];
+    box.classList.add("on"); clearTimeout(box._t);
+    box._t = setTimeout(function(){ box.classList.remove("on"); }, 2200);
+  }
+  document.addEventListener("click", function(e){
+    var b = e.target.closest && e.target.closest("button");
+    if (b && /провер|check|готово|дальше|next/i.test(b.textContent || "")) setTimeout(cheer, 400);
+  }, true);
+
+  function snow(){
+    if (document.getElementById("vs-snow")) return;
+    var s = document.createElement("div"); s.id = "vs-snow";
+    for (var k = 0; k < 22; k++) {
+      var f = document.createElement("span"); f.textContent = "❄";
+      f.style.left = Math.random() * 100 + "vw";
+      f.style.fontSize = (10 + Math.random() * 14) + "px";
+      f.style.animationDuration = (9 + Math.random() * 10) + "s";
+      f.style.animationDelay = (-Math.random() * 15) + "s";
+      f.style.setProperty("--dx", (Math.random() * 80 - 40) + "px");
+      s.appendChild(f);
+    }
+    document.body.appendChild(s);
+  }
+  window.addEventListener("load", snow);
+  setInterval(snow, 3000);
+})();
+</script>
+</body></html>
