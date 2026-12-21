@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title>
+<style>
+/* ===== Новогодняя гирлянда (только украшение, движок не трогает) ===== */
+#xmas-garland{position:fixed;top:0;left:0;right:0;height:30px;z-index:99999;pointer-events:none;overflow:visible}
+#xmas-garland svg{position:absolute;top:0;left:0;width:100%;height:30px;overflow:visible}
+#xmas-garland .bulb{position:absolute;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;
+  transform-origin:50% 0;animation:xg-blink 1.8s infinite ease-in-out}
+#xmas-garland .bulb:before{content:"";position:absolute;top:-4px;left:2px;width:6px;height:5px;border-radius:2px;background:#5b6470}
+#xmas-garland .bulb.c0{background:#ff3b5c;color:#ff3b5c}
+#xmas-garland .bulb.c1{background:#ffd23f;color:#ffd23f}
+#xmas-garland .bulb.c2{background:#3dff8f;color:#3dff8f}
+#xmas-garland .bulb.c3{background:#3fb6ff;color:#3fb6ff}
+#xmas-garland .bulb.c4{background:#ff7bf2;color:#ff7bf2}
+@keyframes xg-blink{
+  0%,100%{opacity:.35;box-shadow:none;filter:saturate(.6)}
+  50%{opacity:1;box-shadow:0 0 8px 3px currentColor,0 0 18px 6px currentColor;filter:saturate(1.2)}
+}
+@media (prefers-reduced-motion:reduce){#xmas-garland .bulb{animation-duration:4s}}
+body{padding-top:22px}
+</style>
+</head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "gamer",
+  teacher: "",
+  title: "New Year Quest 2: since, for и пряничные часы ⏰",
+  intro: "🎮 **Игрок Maksim, ты снова нужен!** Гирлянда горит, но теперь остановились главные новогодние часы — а они сделаны из имбирного пряника 😱 Без них не начнётся обратный отсчёт, и Новый год не наступит!\n\n" +
+         "Пройди **12 квестов** и запусти время: " +
+         "❄️ Снегопад → 🔧 Ремонт багов → 📦 Склад слов → 🏭 Фабрика времени → 🧩 Ледяной мост → " +
+         "⚔️ Арена → 🏎️ Гонка since/for → 🃏 Комната памяти → 💰 Миллионер → ⛄ Чат со Снегурочкой → 🔐 Часовая башня → 🕵️ Финал.\n\n" +
+         "Секретное оружие: **for** = сколько времени, **since** = с какого момента. Удачи! 🍀",
+  celebrate: { text: "Часы снова идут! 3… 2… 1… Happy New Year, Maksim! 🎆", emoji: "⏰",
+               rain: ["⏰","🎄","❄️","🍪","🦌","🥁","🐈"], btn: "Ура! 🎉", fx: "both" },
+  teacherSign: "Надежда",
+
+  rules: [
+    { title: "since, for или ago?",
+      text: "**for** + СКОЛЬКО времени (период, можно посчитать): for five minutes, for three years, for a long time, for ages (очень долго).\n**since** + С КАКОГО момента (точка старта): since Monday, since 2023, since six o'clock, since last winter, since I was seven.\n**ago** — «назад», стоит ПОСЛЕ времени, и глагол в Past Simple: two days ago.\n\n**Проверка:** подставь по-русски. «Уже три года» → for. «С понедельника» → since. «Три года назад» → ago.",
+      examples: ["I have had Thomas **for** three years. — уже три года", "I have had Thomas **since** 2023. — с 2023 года", "I got Thomas three years **ago**. — три года назад"],
+      mistake: "❌ since three years → ✅ for three years. ❌ for Monday → ✅ since Monday" },
+    { title: "Present Perfect или Past Simple?",
+      text: "**Past Simple** — известно, КОГДА: yesterday, last night, two days ago, in October, вопрос **When…?** → V2 / did + V1.\n**Present Perfect** (have/has + V3) — важен результат сейчас или действие началось раньше и длится до сих пор: just, already, yet, ever, never, since, for, вопрос **How long…?**",
+      examples: ["Somebody **has taken** my skates! (их сейчас нет)", "Somebody **took** my skates **last night**. (сказано когда)", "**How long have** you **had** your cat?", "**When did** you **get** your cat?"],
+      mistake: "❌ I have seen them last New Year. → ✅ I saw them last New Year." },
+    { title: "Куда ставить маркер?",
+      text: "**already, just, never, ever** — **между have/has и третьей формой**.\n**yet** — **в самом конце**.",
+      examples: ["The clock **has just** stopped.", "I **have never** stayed up so late.", "**Have** you unwrapped your presents **yet**?"],
+      mistake: "❌ Somebody just has eaten it. → ✅ Somebody has just eaten it." },
+    { title: "already, just или yet?",
+      text: "**already** — «уже» в утверждении.\n**just** — «только что».\n**yet** — «уже?» в вопросе и «ещё не» в отрицании.",
+      examples: ["Dad has **already** bought gingerbread. — Папа уже купил пряники.", "I have **just** come home. — Я только что пришёл.", "Has the countdown started **yet**? — Отсчёт уже начался?", "It hasn't started **yet**. — Ещё не начался."],
+      mistake: "yet — это НЕ «в течение». «В течение» = for." },
+    { title: "Третья форма (V3)",
+      text: "После **have/has** — только третья форма!\ngo – went – **gone**\nbuild – built – **built**\nlose – lost – **lost**\ntake – took – **taken**\nbite – bit – **bitten**\nknow – knew – **known**\nsing – sang – **sung**\nspeak – spoke – **spoken**\neat – ate – **eaten**\nbreak – broke – **broken**\nhave – had – **had**\nbe – was/were – **been**",
+      examples: ["Mum has **gone** to the shop.", "I have **lost** my key.", "Thomas has **bitten** the wire."],
+      mistake: "❌ goes — это не третья форма! → ✅ gone" }
+  ],
+
+  words: [
+    ["New Year's Eve", "канун Нового года, 31 декабря", "/ˌnjuː jɪəz ˈiːv/"],
+    ["countdown", "обратный отсчёт", "/ˈkaʊntdaʊn/", "count (считать) + down (вниз)"],
+    ["stay up late", "не ложиться допоздна", "/ˌsteɪ ʌp ˈleɪt/"],
+    ["exchange presents", "обмениваться подарками", "/ɪksˈtʃeɪndʒ ˈpreznts/"],
+    ["unwrap", "разворачивать (подарок)", "/ʌnˈræp/", "wrap — завернуть, unwrap — развернуть; w не читается"],
+    ["gingerbread", "имбирный пряник", "/ˈdʒɪndʒəbred/"],
+    ["party popper", "хлопушка", "/ˈpɑːti ˌpɒpə/"],
+    ["candle", "свеча", "/ˈkændl/"],
+    ["snowflake", "снежинка", "/ˈsnəʊfleɪk/"],
+    ["icicle", "сосулька", "/ˈaɪsɪkl/", "ударение на I"],
+    ["snowball fight", "игра в снежки", "/ˈsnəʊbɔːl faɪt/"],
+    ["go sledging", "кататься на санках", "/ɡəʊ ˈsledʒɪŋ/"],
+    ["ice rink", "каток", "/ˈaɪs rɪŋk/"],
+    ["reindeer", "северный олень", "/ˈreɪndɪə/", "много оленей — тоже reindeer"],
+    ["sleigh", "сани Деда Мороза", "/sleɪ/", "gh не читается"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "❄️ Квест 1: Снегопад слов",
+      instruction: "Новые новогодние слова падают с неба! Сначала загляни во вкладку «Слова», потом лови перевод.",
+      count: 10, speed: 8, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", title: "🔧 Квест 2: Ремонт багов", count: 3,
+      instruction: "Эти баги остались после прошлого квеста. Почини их — и часы получат первую шестерёнку!",
+      tip: "Сколько времени → for. С какого момента → since. Есть ago / last / yesterday → Past Simple.",
+      items: [
+        { q: "We have lived in this city ___ ten years.", o: ["since", "for", "ago"], a: 1 },
+        { q: "I haven't eaten pizza ___ last Friday.", o: ["since", "for", "ago"], a: 0 },
+        { q: "The shop has been closed ___ Sunday.", o: ["ago", "for", "since"], a: 2 },
+        { q: "«I haven't finished yet.» — что это значит?", o: ["Я уже закончил.", "Я ещё не закончил.", "Я закончил давно."], a: 1 },
+        { q: "___ you ___ Roblox last night?", o: ["Have / played", "Did / play"], a: 1 },
+        { q: "I ___ at basketball training all evening yesterday.", o: ["was", "have been"], a: 0 },
+        { q: "He never shares his sweets. He is so ___!", o: ["friendly", "hard-working", "selfish"], a: 2 },
+        { q: "Впиши третью форму глагола go: Mum has ___ to the shop.", a: ["gone"] },
+        { q: "Раскрой скобки: Oh no! I ___ my phone! (just / break)", a: ["have just broken", "'ve just broken"] },
+        { q: "Раскрой скобки: My friends ___ a snow castle three days ago. (build)", a: ["built"] }
+      ] },
+
+    { part: "words", type: "vocab", title: "📦 Квест 3: Склад слов", count: 8 },
+
+    { part: "practice", type: "choice", title: "🏭 Квест 4: Фабрика времени — since или for?", rule: 0,
+      instruction: "По конвейеру едут кусочки времени. Это **период** (сколько?) → for. Это **момент старта** (с какого?) → since.",
+      tip: "Можно ответить на вопрос «сколько?» — for. На вопрос «с какого момента?» — since.",
+      items: [
+        { q: "___ five minutes", o: ["for", "since"], a: 0 },
+        { q: "___ Monday", o: ["since", "for"], a: 0 },
+        { q: "___ 2024", o: ["since", "for"], a: 0 },
+        { q: "___ two weeks", o: ["for", "since"], a: 0 },
+        { q: "___ I was seven", o: ["since", "for"], a: 0 },
+        { q: "___ a long time", o: ["for", "since"], a: 0 },
+        { q: "___ last winter", o: ["since", "for"], a: 0 },
+        { q: "___ six months", o: ["for", "since"], a: 0 },
+        { q: "___ six o'clock", o: ["since", "for"], a: 0 },
+        { q: "___ the countdown started", o: ["since", "for"], a: 0 }
+      ] },
+
+    { part: "practice", type: "order", title: "🧩 Квест 5: Ледяной мост", rule: [0, 2],
+      instruction: "Мост рассыпался на льдинки. Собери предложения и перейди реку!",
+      tip: "have/has + (just/already) + V3 … + for/since + время. yet — в конце.",
+      items: [
+        "We have had this garland for five years.",
+        { a: "Thomas has been under the tree since Monday.", keepCase: true },
+        "I haven't seen my cousin for two months.",
+        "How long have you had your cat?",
+        { a: "Diana has just found a party popper.", keepCase: true },
+        "Have you unwrapped your presents yet?"
+      ] },
+
+    { part: "practice", type: "gaps", title: "⚔️ Квест 6: Арена ледяного босса", rule: [0, 1, 2, 4],
+      instruction: "Каждый правильный ответ — удар по боссу! Раскрой скобки. Если после скобок стоит ⏳ — в пропуск перед временем впиши **since** или **for**.",
+      tip: "Сказано когда → Past Simple. Длится до сих пор (since/for) или just/never/yet → have/has + V3.",
+      items: [
+        "We {have had|'ve had} our plastic Christmas tree {for} ten years. (have) ⏳",
+        "Thomas {has been|'s been} under the tree {since} six o'clock. (be) ⏳",
+        "Maksim {has known|'s known} his basketball coach {for} two years. (know) ⏳",
+        "Grandpa {built} an ice slide two days ago. (build)",
+        "I {have just lost|'ve just lost} my key! Can you help me? (just / lose)",
+        "The children {haven't unwrapped|have not unwrapped} their presents yet. (not / unwrap)",
+        "Diana {was} at the ice rink yesterday evening. (be)",
+        "I {have never seen|'ve never seen} such a big icicle! (never / see)",
+        "When {did} you {go} sledging? — Last weekend! (go)"
+      ] },
+
+    { part: "practice", type: "race", title: "🏎️ Квест 7: Гонка since или for? Реванш!", rule: 0,
+      instruction: "В прошлый раз было 5 из 8. Побьёшь рекорд? Смотри на слова ПОСЛЕ пропуска!",
+      tip: "for + период, since + момент старта.",
+      items: [
+        { q: "I have had my drum kit ___ three years.", o: ["for", "since"], a: 0 },
+        { q: "Thomas has been asleep ___ lunchtime.", o: ["since", "for"], a: 0 },
+        { q: "We haven't had any snow ___ ten days.", o: ["for", "since"], a: 0 },
+        { q: "I haven't eaten gingerbread ___ last New Year.", o: ["since", "for"], a: 0 },
+        { q: "My granny has lived in this house ___ a long time.", o: ["for", "since"], a: 0 },
+        { q: "The ice rink has been open ___ the first of December.", o: ["since", "for"], a: 0 },
+        { q: "Diana has known this song ___ she was five.", o: ["since", "for"], a: 0 },
+        { q: "That icicle has been on our roof ___ two weeks.", o: ["for", "since"], a: 0 },
+        { q: "I haven't played Roblox ___ yesterday.", o: ["since", "for"], a: 0 },
+        { q: "The reindeer has been hungry ___ ages!", o: ["for", "since"], a: 0 }
+      ] },
+
+    { part: "practice", type: "memory", title: "🃏 Квест 8: Комната памяти V1 ↔ V3", rule: 4,
+      instruction: "Новые глаголы! Найди пары: глагол и его третья форма. Они пригодятся в башне.",
+      count: 8, time: 120,
+      pairs: [["go", "gone"], ["build", "built"], ["lose", "lost"], ["take", "taken"],
+              ["bite", "bitten"], ["know", "known"], ["sing", "sung"], ["speak", "spoken"]] },
+
+    { part: "practice", type: "millionaire", title: "💰 Квест 9: Шоу «Кто хочет стать миллионером?»", rule: [0, 1, 2, 4],
+      instruction: "10 новых вопросов до новогоднего миллиона! Подсказка 50:50 — один раз. Ошибка — и игра начинается заново.",
+      items: [
+        { q: "Father Frost has had his sleigh ___ a hundred years.", o: ["for", "since", "ago", "yet"], a: 0 },
+        { q: "I ___ to the ice rink last Saturday.", o: ["went", "have gone", "have went", "gone"], a: 0 },
+        { q: "We have been awake ___ seven o'clock.", o: ["since", "for", "ago", "already"], a: 0 },
+        { q: "Have you ever ___ a snowball fight?", o: ["had", "have", "has", "haved"], a: 0 },
+        { q: "My parents met fifteen years ___.", o: ["ago", "for", "since", "yet"], a: 0 },
+        { q: "Oh no! Thomas ___ my gingerbread!", o: ["has just taken", "just has taken", "has just took", "has taken just"], a: 0 },
+        { q: "How long ___ you ___ your best friend?", o: ["have / known", "have / knew", "did / known", "has / known"], a: 0 },
+        { q: "Our band ___ its first song in October.", o: ["wrote", "has written", "has wrote", "writed"], a: 0 },
+        { q: "I haven't sat down ___ the party started!", o: ["since", "for", "ago", "yet"], a: 0 },
+        { q: "Где нет ошибки?", o: ["I have had my skates for two years.", "I have had my skates since two years.", "I have my skates since two years.", "I have had my skates for 2024."], a: 0 }
+      ] },
+
+    { part: "practice", type: "quest", title: "⛄ Квест 10: Чат со Снегурочкой", rule: [0, 1, 2, 3],
+      place: "Roblox: Clock Tower Server",
+      intro: "Ты телепортируешься на площадь перед Часовой башней. Там тебя ждёт Снегурочка (Snow Maiden) — у неё ключ. Отвечай правильно, и ключ твой!",
+      scenes: [
+        { place: "Площадь", scene: "👧❄️ Снегурочка машет тебе", who: "Snow Maiden",
+          say: "Hi, Maksim! How long have you been on this server?",
+          choices: [
+            { t: "I have been here for ten minutes.", ok: true, reply: "Great, you are right on time! ⏰" },
+            { t: "I have been here since ten minutes.", fb: "ten minutes — это СКОЛЬКО времени, значит for." },
+            { t: "I am here since ten minutes.", fb: "How long…? → Present Perfect + for: I have been here for ten minutes." }
+          ] },
+        { place: "Площадь", scene: "🕰️ Часы на башне стоят", who: "Snow Maiden",
+          say: "Look, the clock isn't working! When did it stop?",
+          choices: [
+            { t: "It stopped five minutes ago.", ok: true, reply: "Only five minutes ago? We can still save New Year's Eve!" },
+            { t: "It has stopped five minutes ago.", fb: "When…? и ago → Past Simple: It stopped." },
+            { t: "It stopped since five minutes.", fb: "«Пять минут назад» = five minutes ago." }
+          ] },
+        { place: "Сцена", scene: "🥁 На площади стоит барабанная установка", who: "Snow Maiden",
+          say: "Can you play the drums? How long have you played them?",
+          choices: [
+            { t: "Yes! I have played them since I was nine.", ok: true, reply: "Wow! Play something for the countdown! 🎶" },
+            { t: "Yes! I have played them for I was nine.", fb: "I was nine — это МОМЕНТ старта, значит since." }
+          ] },
+        { place: "Ёлка", scene: "🎁 Под ёлкой гора подарков", who: "Snow Maiden",
+          say: "Have you unwrapped your presents yet?",
+          choices: [
+            { t: "No, I haven't unwrapped them yet.", ok: true, reply: "Good! Wait for midnight! 🌙" },
+            { t: "No, I haven't unwrapped them already.", fb: "В отрицании «ещё не» = yet: I haven't unwrapped them yet." },
+            { t: "No, I yet haven't unwrapped them.", fb: "yet стоит в самом конце." }
+          ] },
+        { place: "Ёлка", scene: "🐈 Из-под ёлки выходит Thomas", who: "Snow Maiden",
+          say: "What a lovely cat! How long have you had him?",
+          choices: [
+            { t: "I have had him since 2023.", ok: true, reply: "He is so fluffy! 😺" },
+            { t: "I have had him for 2023.", fb: "2023 — это МОМЕНТ старта, значит since." },
+            { t: "I have him since 2023.", fb: "Он у тебя до сих пор → Present Perfect: I have had him." }
+          ] },
+        { place: "Дверь башни", scene: "🗝️ Снегурочка достаёт ключ", who: "Snow Maiden",
+          say: "Last question! What did you do last New Year's Eve?",
+          choices: [
+            { t: "I stayed up late and watched the fireworks.", ok: true, reply: "Sounds great! Here is the key. Run to the tower! 🔑" },
+            { t: "I have stayed up late and watched the fireworks.", fb: "last New Year's Eve — сказано когда → Past Simple: I stayed up." }
+          ] }
+      ],
+      endings: [
+        { max: 0, emoji: "🏆", text: "Perfect! Снегурочка дарит тебе золотой ключ от башни!" },
+        { max: 2, emoji: "🗝️", text: "Отлично! Ключ твой — пара ошибок не помешала!" },
+        { emoji: "❄️", text: "Снегурочка помогла тебе с ключом. Загляни в «Подсказку» и пройди чат ещё раз!" }
+      ] },
+
+    { part: "practice", type: "escape", title: "🔐 Квест 11: Часовая башня", rule: [0, 1, 2, 4],
+      story: "Ты внутри башни. Наверху — механизм часов, но путь закрывают 6 дверей. Не спеши: считается **первая** попытка! Застрял — жми «Подсказка».",
+      rooms: [
+        { q: "🚪 Дверь 1. На двери надпись: «This door has been closed ___ 1999.»", o: ["since", "for", "ago"], a: 0, hint: "1999 — это момент старта" },
+        { q: "⚙️ Дверь 2. Код — третья форма глагола: take → ?", a: ["taken"], hint: "take – took – t…" },
+        { q: "🔔 Дверь 3. Колокол звенит: «The clock ___!» (только что остановились)", o: ["has just stopped", "just has stopped", "has just stop"], a: 0, hint: "has + just + V3" },
+        { q: "🗝️ Дверь 4. Записка: «Somebody ___ the key two hours ago.»", o: ["took", "has taken", "taken"], a: 0, hint: "ago → Past Simple" },
+        { q: "⏳ Дверь 5. «You have been in this tower ___ twenty minutes. Hurry up!»", o: ["for", "since", "ago"], a: 0, hint: "twenty minutes — сколько времени?" },
+        { q: "🎄 Дверь 6. Впиши since или for: «Nobody has opened this door ___ last winter!»", a: ["since"], hint: "last winter — это момент старта, а не период" }
+      ] },
+
+    { part: "final", type: "detective", title: "🕵️ Финал: Кто остановил часы?", rule: [0, 1, 2],
+      case: "Дело №31-12/2: пряничные часы",
+      story: "31 декабря, почти полночь. Maksim поднялся к часам и ахнул: исчезла минутная стрелка! А ведь она была из имбирного пряника 🍪 Детектив Maksim допрашивает всех. Отвечай правильно — и получай улики.",
+      steps: [
+        { q: "Диана говорит: «I ___ home from the ice rink five minutes ago!»", o: ["came", "have come"], a: 0,
+          clue: "Диана вернулась с катка, когда часы уже стояли — алиби ✅" },
+        { q: "Дедушка говорит: «I have been in the kitchen ___ six o'clock.»", o: ["since", "for"], a: 0,
+          clue: "Дедушка с шести часов готовит салаты, бабушка подтверждает ✅" },
+        { q: "Maksim смотрит на кота: «Thomas ___ asleep on my drum kit for three hours.»", o: ["has been", "is"], a: 0,
+          clue: "Thomas уже три часа спит на барабанах. В этот раз не он! ✅" },
+        { q: "«Look at these crumbs (крошки)! Somebody ___ the gingerbread!»", o: ["has just eaten", "just has eaten"], a: 0,
+          clue: "На полу свежие крошки пряника и следы копыт на снегу 🍪" },
+        { q: "Голос из-за ёлки: «I'm so sorry… I ___ anything since Monday!»", o: ["haven't eaten", "didn't eat"], a: 0,
+          clue: "Кто-то очень голодный прячется за ёлкой и звенит колокольчиком 🔔" }
+      ],
+      suspects: [
+        { name: "Thomas", emoji: "🐈", desc: "кот Максима, уже попадался" },
+        { name: "Diana", emoji: "👧", desc: "сестра Максима, любит каток" },
+        { name: "Grandpa", emoji: "👴", desc: "дедушка, испёк пряничные часы" },
+        { name: "Reindeer", emoji: "🦌", desc: "олень Деда Мороза, долго был в пути" }
+      ],
+      culprit: 3,
+      solution: "Это олень! 🦌 He hasn't eaten since Monday, and he has just eaten the clock hand. Дедушка уже испёк новую стрелку, а оленю дали морковку. The clock has started again — обратный отсчёт начинается! 🎆" }
+  ]
+});
+</script>
+
+<script>
+/* ===== Гирлянда: рисуется поверх страницы и мигает ===== */
+(function () {
+  function build() {
+    var old = document.getElementById("xmas-garland");
+    if (old) old.remove();
+    var g = document.createElement("div");
+    g.id = "xmas-garland";
+    var w = window.innerWidth || 360;
+    var step = 34, n = Math.max(8, Math.floor(w / step)) + 1, sag = 12;
+    var d = "M0,4";
+    for (var i = 0; i < n; i++) {
+      var x0 = i * step, x1 = x0 + step;
+      d += " Q" + (x0 + step / 2) + "," + (4 + sag * 2) + " " + x1 + ",4";
+    }
+    g.innerHTML = '<svg viewBox="0 0 ' + (n * step) + ' 30" preserveAspectRatio="none" style="width:' + (n * step) + 'px">' +
+      '<path d="' + d + '" fill="none" stroke="#2f5d3a" stroke-width="2"/></svg>';
+    for (var j = 0; j < n; j++) {
+      var b = document.createElement("span");
+      b.className = "bulb c" + (j % 5);
+      b.style.left = (j * step + step / 2 - 5) + "px";
+      b.style.top = (4 + sag - 1) + "px";
+      b.style.animationDelay = ((j % 3) * 0.6) + "s";
+      g.appendChild(b);
+    }
+    document.body.appendChild(g);
+  }
+  function ensure() { if (!document.getElementById("xmas-garland") && document.body) build(); }
+  var t;
+  window.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(build, 200); });
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build); else build();
+  setInterval(ensure, 1500); // если движок перерисует страницу — гирлянда вернётся
+})();
+</script>
+</body></html>
