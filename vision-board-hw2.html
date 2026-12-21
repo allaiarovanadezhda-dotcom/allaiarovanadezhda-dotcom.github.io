@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Vision Board 2027 ✨ Homework 2</title>
+<style>
+:root{--rose:#e8789f;--deep:#c2457a;--soft:#ffe6ef;--cream:#fffafc;--gold:#d9a93f;--ink:#5a3446;--ok:#3f9d6b;--bad:#d2486b;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.5;font-size:16px;
+ background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.95) 0 1.4px,transparent 2px) 0 0/26px 26px,
+ radial-gradient(circle,rgba(217,169,63,.55) 0 1px,transparent 1.6px) 13px 13px/21px 21px,
+ linear-gradient(160deg,#ffd3e3,#fff0f6 45%,#fcd0e2);background-attachment:fixed;overflow-x:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0}
+.snow{position:fixed;top:-20px;pointer-events:none;color:#fff;text-shadow:0 0 6px #f7a8c6;z-index:0;animation:fall linear infinite;will-change:transform}
+@keyframes fall{to{transform:translateY(110vh) rotate(260deg)}}
+header{position:relative;text-align:center;padding:26px 14px 18px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,226,238,.85));box-shadow:0 8px 30px rgba(194,69,122,.18);border:2px solid #fff;z-index:1}
+.title{font-size:clamp(34px,9vw,54px);line-height:1.05;background:linear-gradient(100deg,#c2457a,#e8789f 35%,#d9a93f 50%,#e8789f 65%,#c2457a);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.sub{margin-top:6px;font-size:15px;opacity:.85}
+.deco{font-size:26px;letter-spacing:6px}
+.namebox{margin:16px auto 0;max-width:340px}
+.namebox input{width:100%;padding:12px 16px;border-radius:999px;border:2px solid #f3b5cc;font-size:16px;text-align:center;background:#fff;color:var(--ink)}
+.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;padding:10px 0;margin:10px 0 4px;background:linear-gradient(#ffe0ecee,#ffe0ec00)}
+.tab{border:none;padding:10px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--deep);background:#fff;box-shadow:0 2px 8px rgba(194,69,122,.15);cursor:pointer}
+.tab.on{color:#fff;background:linear-gradient(135deg,#e8789f,#c2457a)}
+.page{display:none;position:relative;z-index:1}.page.on{display:block}
+.card{border-radius:24px;padding:20px 16px;margin:16px 0;border:2px solid #fff;box-shadow:0 6px 22px rgba(194,69,122,.14);overflow:hidden}
+.bg-plain{background:#ffe9f1}
+.bg-grid{background:linear-gradient(#f6d2e1 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#f6d2e1 1px,transparent 1px) 0 0/22px 22px,#fffafc}
+.bg-glitter{background:radial-gradient(circle at 30% 40%,rgba(255,255,255,1) 0 1.3px,transparent 2px) 0 0/17px 17px,radial-gradient(circle,rgba(217,169,63,.6) 0 1px,transparent 1.5px) 8px 8px/13px 13px,linear-gradient(135deg,#ffc9dc,#ffe8f1 55%,#ffd2e3)}
+.bg-sparkle{background:radial-gradient(circle,#fff 0 1.6px,transparent 2.4px) 0 0/34px 34px,radial-gradient(circle,rgba(217,169,63,.8) 0 1.2px,transparent 2px) 17px 17px/34px 34px,linear-gradient(160deg,#f7dcf0,#ffeaf3)}
+.bg-white{background:rgba(255,255,255,.92)}
+.tnum{display:inline-block;font-size:12px;font-weight:800;letter-spacing:1px;color:#fff;background:var(--rose);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.card h2{font-size:22px;color:var(--deep);margin-bottom:2px}
+.ru{font-size:13px;opacity:.7;margin:2px 0 12px}
+.q{background:rgba(255,255,255,.88);border-radius:16px;padding:12px;margin:10px 0;border:1.5px solid #f6cadb}
+.q .qt{font-weight:600;margin-bottom:8px}
+.opt{display:block;padding:9px 12px;margin:6px 0;border-radius:12px;background:#fff;border:1.5px solid #f3c2d5;cursor:pointer}
+.opt input{margin-right:8px;accent-color:var(--deep)}
+.opt.right{border-color:var(--ok);background:#e6f6ed}
+.opt.wrong{border-color:var(--bad);background:#fde7ee}
+.tf{display:flex;gap:6px;flex-wrap:wrap}.tf .opt{flex:1;min-width:88px;text-align:center;margin:0}
+input.gap,select.gap{font-size:16px;padding:6px 10px;border-radius:10px;border:1.5px dashed var(--rose);background:#fff;color:var(--ink);max-width:100%}
+select.gap{width:100%;border-style:solid}
+.gap.right{border:1.5px solid var(--ok);background:#e9f7ef}
+.gap.wrong{border:1.5px solid var(--bad);background:#fdebf1}
+.gap.empty{border:1.5px solid #e9b44c;background:#fff8e6}
+.fix{display:block;font-size:13px;color:var(--ok);font-weight:700;margin-top:4px}
+.nudge{display:block;font-size:13px;color:#b8861b;font-weight:600;margin-top:4px}
+.line{margin:10px 0;line-height:2.3}
+.line .fix,.line .nudge,.wf .fix,.wf .nudge{display:inline;margin:0 4px 0 2px}
+.bank{display:flex;flex-wrap:wrap;gap:7px;padding:12px;border-radius:16px;background:rgba(255,255,255,.75);border:1.5px solid #f3c2d5;margin-bottom:8px}
+.chip{border:none;padding:8px 12px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:linear-gradient(135deg,#f08db0,#d65b8d);box-shadow:0 2px 6px rgba(194,69,122,.25);cursor:pointer}
+.chip:disabled{background:#e8d5dd;color:#a68a96;box-shadow:none;text-decoration:line-through}
+.wf{background:rgba(255,255,255,.9);border-radius:16px;padding:14px;line-height:2.5;border:1.5px solid #f3c2d5}
+.wf b.cap{font-size:12px;color:var(--deep);background:#ffe2ee;padding:2px 6px;border-radius:6px;margin-left:3px}
+.btn{display:inline-block;border:none;padding:13px 22px;border-radius:999px;font-size:16px;font-weight:800;color:#fff;cursor:pointer;
+ background:linear-gradient(120deg,#e8789f,#c2457a 45%,#e8789f 55%,#c2457a);background-size:250% 100%;box-shadow:0 4px 14px rgba(194,69,122,.35);transition:background-position .6s}
+.btn:active{background-position:100% 0}
+.btn.gold{background:linear-gradient(120deg,#e9c46a,#c99a2e 45%,#f1d58a 55%,#c99a2e);background-size:250% 100%}
+.btn.light{background:#fff;color:var(--deep);border:2px solid var(--rose);box-shadow:none}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.res{font-weight:700;font-size:15px}
+.res.good{color:var(--ok)}.res.mid{color:#b8861b}.res.low{color:var(--bad)}
+textarea{width:100%;min-height:120px;font-size:16px;font-family:inherit;padding:12px;border-radius:16px;border:1.5px solid #f3c2d5;background:#fff;color:var(--ink);resize:vertical}
+.wc{font-size:13px;opacity:.75;margin:4px 0 12px}
+.vid{display:flex;flex-direction:column;gap:6px}
+.ch{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:14px;background:rgba(255,255,255,.85);border:1.5px solid #f3c2d5}
+.ch a{color:var(--deep);font-weight:800;text-decoration:none;min-width:52px}
+.ch input{margin-left:auto;width:20px;height:20px;accent-color:var(--deep)}
+.note{font-size:14px;background:#fff6e0;border:1.5px solid #f0d79a;border-radius:14px;padding:10px 12px;margin-top:10px}
+.word{display:grid;grid-template-columns:1fr auto;gap:2px 10px;background:rgba(255,255,255,.9);border-radius:16px;padding:12px 14px;margin:8px 0;border:1.5px solid #f3c2d5}
+.word .w{font-weight:800;color:var(--deep);font-size:17px}
+.word .ipa{font-size:13px;opacity:.65;margin-left:4px;font-weight:400}
+.word .tr{grid-column:1/2}
+.word .ex{grid-column:1/3;font-size:14px;font-style:italic;opacity:.85}
+.say{border:none;background:#ffe2ee;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;grid-row:1/3;grid-column:2}
+.step{display:flex;gap:12px;background:rgba(255,255,255,.9);border-radius:16px;padding:12px;margin:8px 0;border:1.5px solid #f3c2d5}
+.step .n{flex:0 0 36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#e8789f,#c2457a);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.speakq{counter-reset:s;padding:0;list-style:none}
+.speakq li{counter-increment:s;background:rgba(255,255,255,.9);border-radius:14px;padding:10px 12px 10px 44px;margin:8px 0;position:relative;border:1.5px solid #f3c2d5}
+.speakq li:before{content:counter(s);position:absolute;left:10px;top:10px;width:24px;height:24px;border-radius:50%;background:var(--rose);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+.check{display:flex;align-items:center;gap:10px;font-weight:700;margin-top:12px}
+.check input{width:22px;height:22px;accent-color:var(--deep)}
+.prog{height:12px;border-radius:999px;background:#fff;overflow:hidden;border:1.5px solid #f3c2d5;margin:8px 0}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f6a9c6,#c2457a,#e9c46a);transition:width .5s}
+.status{display:flex;flex-direction:column;gap:5px;font-size:14px;margin:10px 0}
+#report{display:none;margin-top:12px;font-size:16px;min-height:180px}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50}
+#win{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(90,52,70,.35);padding:20px}
+#win .box{max-width:380px;text-align:center;border-radius:28px;padding:26px 20px;background:linear-gradient(135deg,#fff,#ffe6ef);border:3px solid #fff;box-shadow:0 10px 40px rgba(194,69,122,.4)}
+#win h2{font-size:30px;color:var(--deep)}
+.big{font-size:54px}
+.hidden{display:none}
+.timer{margin-top:12px;font-weight:800;color:var(--deep);background:#fff;border:2px solid var(--rose);border-radius:999px;padding:8px 14px;display:inline-block;font-size:14px}
+.timer.up{color:#fff;background:var(--bad);border-color:var(--bad)}
+.fcbar{display:flex;align-items:center;gap:10px}.fcbar .prog{flex:1}#fccount{font-weight:800;font-size:14px;color:var(--deep);white-space:nowrap}
+.fcmode{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 12px}
+.flash{perspective:1000px;height:230px;cursor:pointer;user-select:none}
+.flash .inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flash.flip .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;border:3px solid #fff;box-shadow:0 8px 24px rgba(194,69,122,.2)}
+.front{background:radial-gradient(circle,#fff 0 1.3px,transparent 2px) 0 0/18px 18px,linear-gradient(135deg,#f6a9c6,#e8789f)}
+.front .fw{font-family:Georgia,serif;font-size:30px;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(150,30,80,.3)}
+.front .fi{color:#fff;opacity:.9;margin-top:6px}
+.back{background:#fffafc;transform:rotateY(180deg)}
+.back .bt{font-size:19px;font-weight:700;color:var(--deep)}.back .be{margin-top:10px;font-style:italic;font-size:15px}
+.tap{position:absolute;bottom:10px;font-size:12px;opacity:.7}
+.front .tap{color:#fff}
+.fcsay{position:absolute;top:10px;right:10px;border:none;background:rgba(255,255,255,.85);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="deco">✨🎀✨</div>
+  <div class="title">Vision Board 2027</div>
+  <div class="sub">Homework 2 · after our lesson<br><i>Dream it. Plan it. Become her.</i></div>
+</header>
+
+<nav class="tabs">
+  <button class="tab on" data-p="hw">📝 Homework</button>
+  <button class="tab" data-p="words">💗 Words</button>
+  <button class="tab" data-p="hint">💡 Hint</button>
+</nav>
+
+<!-- HOMEWORK -->
+<section class="page on" id="p-hw">
+  <div class="card bg-glitter">
+    <span class="tnum">YOUR 2027 ✨</span>
+    <h2>🌙 Time to make it real</h2>
+    <p class="ru">После урока: спокойно ответить на вопросы, сделать свой vision board и отправить его фото преподавателю. Повтор слов — короткий.</p>
+    <div class="note">Find a quiet moment, make a cup of tea and be honest with yourself. 💗 There are no wrong answers in tasks 1–2.</div>
+  </div>
+  <div class="card bg-sparkle" id="fc">
+    <span class="tnum">WARM-UP · OPTIONAL</span>
+    <h2>🃏 Flashcards</h2>
+    <p class="ru">По желанию: повторить слова по карточкам перед заданиями.</p>
+    <div class="fcbar"><div class="prog"><i id="fcbar"></i></div><span id="fccount"></span></div>
+    <div class="fcmode">
+      <button class="chip" id="fcdir">Front: English 🇬🇧</button>
+      <button class="chip" id="fcshuf">🔀 Shuffle</button>
+      <button class="chip" id="fcreset">↺ Start again</button>
+    </div>
+    <div class="flash" id="flash"><div class="inner"><div class="face front" id="ffront"></div><div class="face back" id="fback"></div></div></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn light" id="fcno">🔁 Still learning</button>
+      <button class="btn" id="fcyes">✅ I know it</button>
+    </div>
+    <div class="note">💗 All words with examples are always in the <b>Words</b> tab.</div>
+  </div>
+
+  <div id="tasks"></div>
+
+  <div class="card bg-glitter" id="finish">
+    <span class="tnum">FINISH</span>
+    <h2>🎁 Send your homework</h2>
+    <p class="ru">Вписать имя, скопировать отчёт и отправить его преподавателю в Telegram: @Nady_Allayarova</p>
+    <div class="namebox" style="margin:0 0 10px;max-width:none"><input id="name" placeholder="Your name · имя ✍️" autocomplete="off"></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div class="status" id="status"></div>
+    <div class="row">
+      <button class="btn gold" id="copy">📋 Copy report</button>
+      <a class="btn light" href="https://t.me/Nady_Allayarova" target="_blank" rel="noopener">✈️ Open Telegram</a>
+    </div>
+    <p class="res" id="copied"></p>
+    <textarea id="report" readonly></textarea>
+  </div>
+
+</section>
+
+<!-- WORDS -->
+<section class="page" id="p-words">
+  <div class="card bg-sparkle">
+    <span class="tnum">WORDS</span>
+    <h2>💗 Words from the video</h2>
+    <p class="ru">Слова из видео: нажать 🔊, чтобы послушать. Выучить до урока!</p>
+    <div id="wordlist"></div>
+  </div>
+</section>
+
+<!-- HINT -->
+<section class="page" id="p-hint">
+  <div class="card bg-grid">
+    <span class="tnum">HINT</span>
+    <h2>💡 Grace's 5 steps</h2>
+    <p class="ru">Как сделать vision board, который работает</p>
+    <div class="step"><div class="n">1</div><div><b>Brain dump.</b> Start with words, not pictures. Three categories: <i>Who I want to be · How I want to live · What I want to do.</i></div></div>
+    <div class="step"><div class="n">2</div><div><b>Curate your goals.</b> Get real: remove goals you only think you <i>should</i> want (extrinsic). Keep the intrinsic ones.</div></div>
+    <div class="step"><div class="n">3</div><div><b>Find visual cues.</b> Look for images that represent your words, not just pretty pictures.</div></div>
+    <div class="step"><div class="n">4</div><div><b>Assemble the board.</b> Cross-reference it with your brain dump: every image must match a goal.</div></div>
+    <div class="step"><div class="n">5</div><div><b>Make it visible.</b> Look at it every day: phone wallpaper, planner, wardrobe door.</div></div>
+    <div class="note">⭐ <b>Vision board</b> = the north star (where you are going).<br>⭐ <b>Goals</b> = how you get there.<br>⭐ <b>Habits</b> = the daily actions.</div>
+  </div>
+  <div class="card bg-plain">
+    <span class="tnum">HINT</span>
+    <h2>🧩 Word formation (task 4)</h2>
+    <p class="ru">Подсказка к словообразованию в формате ЕГЭ</p>
+    <div class="step"><div class="n">n</div><div>Noun suffixes: <b>-ency/-ancy</b> (consistent → consistency), <b>-ment</b> (achieve → achievement), <b>-ity</b> (personal → personality), <b>-tion</b></div></div>
+    <div class="step"><div class="n">adj</div><div>Adjective suffixes: <b>-ive</b> (effect → effective), <b>-ful</b>, <b>-able</b>, <b>-ic</b>, <b>-al</b></div></div>
+    <div class="step"><div class="n">un</div><div>Negative prefixes: <b>un-</b> (realistic → unrealistic), <b>in-/im-/ir-/dis-</b></div></div>
+    <div class="step"><div class="n">adv</div><div>Adverbs: <b>-ly</b> (especial → especially). Check what goes <i>before</i> and <i>after</i> the gap!</div></div>
+  </div>
+</section>
+</div>
+
+<canvas id="fx"></canvas>
+<div id="win"><div class="box">
+  <div class="big">🎆🎀🎆</div>
+  <h2>Happy New Year 2027!</h2>
+  <p>Homework done ✨ Your future self says <b>thank you</b>.<br>Can't wait to see your board! 🖼️</p>
+  <button class="btn" onclick="document.getElementById('win').style.display='none'">💗 Close</button>
+</div></div>
+
+<script>
+/* ========= DATA ========= */
+const TOPIC='Vision Board 2027 (ДЗ после урока)';
+const TG='Nady_Allayarova';
+const VID='1ZjJAt4ecRI';
+const CHAPTERS=[
+ ['0:00',0,'The vision board myth'],['0:57',57,'The science of visualization'],['2:56',176,'Deep dive into the science'],
+ ['8:06',486,'Principles of execution'],['9:45',585,'Step 1: The brain dump'],['15:10',910,'Step 2: Curating your goals'],
+ ['17:30',1050,'Step 3: Finding visual cues'],['20:35',1235,'Step 4: Assembling the board'],['22:49',1369,'Step 5: Daily integration']];
+
+const WORDS=[
+ ['vision board','ˈvɪʒn bɔːd','доска визуализации: картинки и слова о жизни, к которой идёшь','A vision board is a tool, not just decoration.'],
+ ['mood board','ˈmuːd bɔːd','мудборд: просто красивая подборка картинок','It looks pretty, but it\'s just a mood board.'],
+ ['brain dump','ˈbreɪn dʌmp','«выгрузка из головы»: записать все мысли подряд','Step one is the brain dump.'],
+ ['a skeptic','ˈskeptɪk','скептик: тот, кто сомневается','She was a past skeptic of vision boards.'],
+ ['to dismiss','dɪsˈmɪs','отмахнуться, отвергнуть (идею)','I dismissed the concept entirely.'],
+ ['non-negotiable','ˌnɒn nɪˈɡəʊʃiəbl','то, от чего не отказываешься ни при каких условиях','Making a vision board is now a non-negotiable for me.'],
+ ['to align with','əˈlaɪn wɪð','совпадать, соответствовать','Choose images that align with where you want to go.'],
+ ['to rewire your brain','ˌriːˈwaɪə','«перепрошить» мозг, изменить привычный образ мыслей','You are rewiring your brain to spot opportunities.'],
+ ['to embody','ɪmˈbɒdi','воплощать (качество, образ)','Find images of people embodying that identity.'],
+ ['identity','aɪˈdentəti','идентичность: кто ты есть, какой человек','People change faster when they change their identity.'],
+ ['intrinsic goal','ɪnˈtrɪnzɪk','внутренняя цель: хочешь сама','Intrinsic goals lead to higher well-being.'],
+ ['extrinsic goal','eksˈtrɪnzɪk','внешняя цель: «надо», чтобы впечатлить других','An extrinsic goal is what you think you should want.'],
+ ['people pleasing','ˈpiːpl ˌpliːzɪŋ','желание всем угодить','Do I really want this, or am I people pleasing?'],
+ ['external validation','ɪkˈstɜːnl ˌvælɪˈdeɪʃn','одобрение со стороны','She is often driven by external validation.'],
+ ['to resonate with','ˈrezəneɪt wɪð','откликаться, быть близким','These images already resonated with me.'],
+ ['to show up','ʃəʊ ʌp','приходить и делать, быть рядом (стабильно)','You are becoming someone who shows up consistently.'],
+ ['consistency','kənˈsɪstənsi','постоянство, регулярность','What matters most is the process and consistency.'],
+ ['fake it till you make it','feɪk ɪt tɪl ju meɪk ɪt','притворяйся, пока не получится по-настоящему','It\'s a fake-it-till-you-make-it type thing.'],
+ ['to set yourself up for success','set jɔːˈself ʌp','создать себе условия для успеха','Be realistic so you set yourself up for success.'],
+ ['actionable','ˈækʃənəbl','конкретный, такой, что можно реально сделать','It\'s about making actionable change.'],
+ ['north star','ˌnɔːθ ˈstɑː','путеводная звезда, главный ориентир','Your vision board is the north star.'],
+ ['clarity','ˈklærəti','ясность (понимание, чего хочешь)','That time is an investment in clarity.'],
+ ['overwhelmed','ˌəʊvəˈwelmd','перегруженный, «накрыло»','If your brain processed everything, you would be overwhelmed.'],
+ ['to get real','ɡet ˈrɪəl','посмотреть правде в глаза, стать реалистом','Now I\'m going to start to get real.'],
+ ['to tick off','tɪk ˈɒf','отмечать галочкой выполненное','Make sure you are ticking things off.'],
+ ['to have beef with sth','hæv ˈbiːf wɪð','иметь претензии к чему-то, недолюбливать (разг.)','I used to have beef with vision boards.'],
+ ['pointless','ˈpɔɪntləs','бессмысленный','I felt like they were pretty pointless.'],
+ ['woo-woo','ˈwuː wuː','эзотерика, «магическая» ненаучная ерунда (разг.)','I felt I had to be a scientist and not say woo-woo things.'],
+ ['a caveat','ˈkæviæt','оговорка, «но есть нюанс»','Quick caveat there: it\'s not magic.'],
+ ['off the cuff','ˌɒf ðə ˈkʌf','экспромтом, без подготовки','Their videos were easy, off the cuff and engaging.'],
+ ['scarcity mindset','ˈskeəsəti ˈmaɪndset','мышление дефицита: «на всех не хватит»','Gratitude helps you feel abundant rather than in a scarcity mindset.'],
+ ['by all means','baɪ ˈɔːl miːnz','конечно, пожалуйста (разрешение)','If that\'s the only version you\'ll do, by all means go ahead.'],
+ ['immersed','ɪˈmɜːst','погружённый (в процесс)','You get more immersed in it.'],
+ ['to curate','kjʊəˈreɪt','тщательно отбирать','Step two is curating your goals.'],
+ ['to walk right past sth','wɔːk raɪt ˈpɑːst','пройти мимо, не заметив','You will spot possibilities you would have walked right past.']
+];
+
+const TASKS=[
+ {id:'t1',type:'write',min:10,bg:'bg-white',title:'Reflect on 2026 & 2027 ✍️',ru:'Ответить на вопросы честно, по 2–4 предложения (от 10 слов). Использовать хотя бы 5 слов из списка: они подсвечиваются в счётчике.',
+  boxes:[
+   ['proud','What are you most proud of in 2026?','e.g. I\'m proud that I showed up for training even when…','🔙 Looking back at 2026'],
+   ['lesson','What didn\'t go as planned? What did it teach you?','e.g. I felt overwhelmed in spring because…'],
+   ['words3','Three words that describe the person you are becoming. Why these words?','e.g. calm, brave, consistent…','👤 Who I want to be'],
+   ['embody','Who embodies this person for you? What can you learn from her or him?','e.g. My coach embodies…'],
+   ['day','Describe an ordinary day in your ideal 2027: morning, afternoon and evening.','e.g. I wake up at 7, no phone for 30 minutes…','🏡 How I want to live'],
+   ['goals','Your 3 main goals for 2027. Are they intrinsic or extrinsic? Be honest!','e.g. 1) pass my exams with high scores — intrinsic, because…','🎯 What I want to do'],
+   ['plan','What is the biggest obstacle? Write an if-then plan: "If…, I will…"','e.g. If I feel too tired to study, I will do just 15 minutes.'],
+   ['nonneg','What is non-negotiable for you in 2027? And what will you say "no" to?','e.g. It\'s non-negotiable for me to sleep 8 hours. I\'ll say no to…'],
+   ['word','Your word of the year and why. Where will you put your board so you see it every day?','e.g. My word is "clarity" because…']]},
+ {id:'t2',type:'list',bg:'bg-glitter',title:'Make your vision board 🖼️',ru:'Сделать свою доску по шагам Грейс и отмечать готовое. Формат любой: Pinterest, Canva, коллаж в телефоне или на бумаге.',
+  items:['Brain dump: done! (your answers in task 1 are a great start)',
+   'Curate: I removed the goals I only think I "should" want',
+   'Visual cues: I found a picture for every goal (Pinterest, Instagram saves or my own photos)',
+   'I put my board together and checked it against my brain dump',
+   'I made it visible: phone wallpaper, planner or wall',
+   'I sent a photo or screenshot of my board to my teacher in Telegram 📸'],
+  note:'✨ Bonus: record a 1-minute voice message presenting your board: "This is my vision board for 2027… This picture represents… My north star is…"'},
+ {id:'t3',type:'bank',bg:'bg-plain',title:'Words review',ru:'Вставить выражения из банка (каждое один раз).',
+  bank:['non-negotiable','people pleasing','overwhelmed','north star','resonates with','get real','set yourself up for success','caveat','off the cuff','Consistency'],
+  items:[
+  {s:'Getting 8 hours of sleep before every exam is ___ for me.',a:'non-negotiable'},
+  {s:'She helped everyone with their homework and had no time for her own: classic ___.',a:'people pleasing'},
+  {s:'Too many goals at once can make you feel ___, so choose three.',a:'overwhelmed'},
+  {s:'Her ___ for 2027 is simple: to become a calmer, more confident version of herself.',a:'north star'},
+  {s:'This quote really ___ me, so I made it my phone wallpaper.',a:'resonates with'},
+  {s:'Let\'s ___: I won\'t be fluent in a week, but I can learn ten words a day.',a:'get real'},
+  {s:'Put your running shoes by the door at night to ___ for a morning run.',a:'set yourself up for success'},
+  {s:'Your board looks amazing. One ___: you still need to take action!',a:'caveat'},
+  {s:'She didn\'t prepare her speech at all. She gave it completely ___, and everyone loved it.',a:'off the cuff'},
+  {s:'___ beats talent when talent doesn\'t work hard.',a:'Consistency'}]},
+ {id:'t4',type:'wf',timer:40,bg:'bg-white',title:'ЕГЭ: word formation',ru:'Формат ЕГЭ (задания 30–36): образовать от слова в скобках однокоренное, которое подходит по смыслу.',
+  parts:['Every January millions of people make New Year resolutions, but most of them give up by February. Psychologists say the main reason is a lack of ',{w:'PREPARE',a:'preparation'},
+  '. People often set goals that are completely ',{w:'REAL',a:'unrealistic'},'. Instead, it is ',{w:'HELP',a:'helpful'},
+  ' to break a big dream into small, ',{w:'ACTION',a:'actionable'},' steps. It is also important to stay ',{w:'PATIENCE',a:'patient'},
+  ': real change takes time. Finally, celebrate every small ',{w:'SUCCEED',a:'success'},' along the way.']}
+];
+
+const VOCAB=['vision board','mood board','brain dump','skeptic','dismiss','non-negotiable','align','rewir','embod','identit','intrinsic','extrinsic','people pleas','validation','resonat','show up','shows up','showing up','consisten','fake it','set yourself up','set myself up','actionable','north star','clarity','overwhelm','get real','tick off','ticking off','ticked off'];
+
+/* ========= STATE ========= */
+var celebrated=true;
+const KEY='hw_visionboard2027_2';
+let S={name:'',ans:{},checks:{},res:{},err:{},done:{},watched:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const $=s=>document.querySelector(s);
+function norm(s){return String(s||'').toLowerCase().replace(/[’‘`]/g,"'").replace(/[.,!?;:"«»()…–—-]/g,' ').replace(/\s+/g,' ').trim();}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return h;}
+
+/* ========= RENDER ========= */
+
+
+$('#wordlist').innerHTML=WORDS.map((w,i)=>`<div class="word"><div class="w">${esc(w[0])}<span class="ipa">/${esc(w[1])}/</span></div><button class="say" data-say="${i}">🔊</button><div class="tr">${esc(w[2])}</div><div class="ex">${esc(w[3])}</div></div>`).join('');
+document.querySelectorAll('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(WORDS[b.dataset.say][0].replace(/^(to|a) /,'')+'. '+WORDS[b.dataset.say][3])));
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;const v=speechSynthesis.getVoices().find(v=>/en[-_]GB/i.test(v.lang))||speechSynthesis.getVoices().find(v=>/^en/i.test(v.lang));if(v)u.voice=v;speechSynthesis.speak(u);}catch(e){}}
+
+function gapInput(id,a,ph){const w=Math.max(String(a).length+3,9);return `<input class="gap" data-k="${id}" style="width:${w}ch" autocomplete="off" autocapitalize="off" spellcheck="false" ${ph?`placeholder="${esc(ph)}"`:''}><span class="msg" data-m="${id}"></span>`;}
+
+function renderTask(t,n){
+  let h=`<div class="card ${t.bg}" id="${t.id}"><span class="tnum">TASK ${n}</span><h2>${esc(t.title)}</h2><p class="ru">${esc(t.ru)}</p>`;
+  if(t.type==='mcq') t.items.forEach((it,i)=>{h+=`<div class="q"><div class="qt">${i+1}. ${esc(it.q)}</div>${it.o.map((o,j)=>`<label class="opt" data-o="${t.id}_${i}_${j}"><input type="radio" name="${t.id}_${i}" value="${j}" data-k="${t.id}_${i}">${esc(o)}</label>`).join('')}<span class="msg" data-m="${t.id}_${i}"></span></div>`;});
+  if(t.type==='tfns') t.items.forEach((it,i)=>{h+=`<div class="q"><div class="qt">${i+1}. ${esc(it.q)}</div><div class="tf">${[['T','True'],['F','False'],['NS','Not stated']].map(([v,l])=>`<label class="opt" data-o="${t.id}_${i}_${v}"><input type="radio" name="${t.id}_${i}" value="${v}" data-k="${t.id}_${i}">${l}</label>`).join('')}</div><span class="msg" data-m="${t.id}_${i}"></span></div>`;});
+  if(t.type==='select'){const defs=t.items.map(x=>x.a).sort((a,b)=>hash(a)-hash(b));t.items.forEach((it,i)=>{h+=`<div class="q"><div class="qt">${esc(it.w)}</div><select class="gap" data-k="${t.id}_${i}"><option value="">— choose —</option>${defs.map(d=>`<option>${esc(d)}</option>`).join('')}</select><span class="msg" data-m="${t.id}_${i}"></span></div>`;});}
+  if(t.type==='bank'){h+=`<div class="bank">${t.bank.map(b=>`<button class="chip" data-chip="${t.id}">${esc(b)}</button>`).join('')}</div>`;t.items.forEach((it,i)=>{const [a,b]=it.s.split('___');h+=`<div class="q line">${i+1}. ${esc(a)}${gapInput(t.id+'_'+i,it.a)}${esc(b)}</div>`;});}
+  if(t.type==='type') t.items.forEach((it,i)=>{const [a,b]=it.s.split('___');h+=`<div class="q line">${i+1}. ${esc(a)}${gapInput(t.id+'_'+i,it.a[0],it.h)}${esc(b)}</div>`;});
+  if(t.type==='wf'){let k=0;h+=`<div class="wf">`+t.parts.map(p=>{if(typeof p==='string')return esc(p);const i=k++;return `<b>(${i+1})</b> ${gapInput(t.id+'_'+i,p.a)} <b class="cap">${p.w}</b>`;}).join('')+`</div>`;}
+  if(t.type==='write') t.boxes.forEach(b=>{if(b[3])h+=`<div class="tnum" style="margin-top:16px;background:#c2457a">${esc(b[3])}</div>`;h+=`<h3 style="margin:8px 0 6px;color:#c2457a;font-size:17px">${esc(b[1])}</h3><textarea data-k="${t.id}_${b[0]}" placeholder="${esc(b[2])}" style="min-height:90px"></textarea><div class="wc" data-wc="${t.id}_${b[0]}"></div>`;});
+  if(t.type==='list'){h+=t.items.map((it,i)=>`<label class="check q" style="font-weight:600;margin:8px 0"><input type="checkbox" data-k="${t.id}_${i}"> ${esc(it)}</label>`).join('');if(t.note)h+=`<div class="note">${esc(t.note)}</div>`;}
+  if(t.type==='speak'){h+=`<ol class="speakq">${t.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol><div class="note">🎙️ Tip: use words from the list (non-negotiable, intrinsic, show up, people pleasing…). About 40 seconds per answer, like in the exam.</div><label class="check"><input type="checkbox" data-k="${t.id}_sent"> I've recorded and sent my voice message ✨</label>`;}
+  if(t.timer){const n=t.parts.filter(p=>typeof p!=='string').length;h+=`<div class="timer" id="tm_${t.id}" data-sec="${n*t.timer}">⏱ ${n*t.timer/60}:00 · ${t.timer} sec per question, like in the exam. The timer starts when you begin.</div>`;}
+  if(t.type!=='speak'&&t.type!=='list') h+=`<div class="row"><button class="btn" data-check="${t.id}">✨ Check</button><span class="res" data-r="${t.id}"></span></div>`;
+  return h+`</div>`;
+}
+$('#tasks').innerHTML=TASKS.map((t,i)=>renderTask(t,i+1)).join('');
+
+/* restore + listeners */
+document.querySelectorAll('#tasks [data-k]').forEach(el=>{
+  const k=el.dataset.k, v=S.ans[k];
+  if(el.type==='radio'){ if(v!==undefined&&String(v)===el.value) el.checked=true; el.addEventListener('change',()=>{S.ans[k]=el.value;save();}); }
+  else if(el.type==='checkbox'){ el.checked=!!v; el.addEventListener('change',()=>{S.ans[k]=el.checked;const t=TASKS.find(x=>x.id===k.split('_')[0]);if(t.type==='list')S.done[t.id]=t.items.every((_,i)=>S.ans[`${t.id}_${i}`]);save();status();}); }
+  else { if(v!==undefined) el.value=v; el.addEventListener('input',()=>{S.ans[k]=el.value;save();const t=k.split('_')[0];if(TASKS.find(x=>x.id===t).type==='bank')chips(t);if(el.tagName==='TEXTAREA')wc(el);});
+         el.addEventListener('focus',()=>{lastFocus[k.split('_')[0]]=el;}); }
+});
+const lastFocus={};
+document.querySelectorAll('[data-chip]').forEach(c=>c.addEventListener('click',()=>{
+  const t=c.dataset.chip; let tgt=lastFocus[t];
+  const inputs=[...document.querySelectorAll(`#${t} input.gap`)];
+  if(!tgt||tgt.value.trim()) tgt=inputs.find(x=>!x.value.trim());
+  if(!tgt) return;
+  tgt.value=c.textContent; S.ans[tgt.dataset.k]=tgt.value; save(); chips(t);
+  const nx=inputs.find(x=>!x.value.trim()); lastFocus[t]=nx||null;
+}));
+function chips(t){const used=[...document.querySelectorAll(`#${t} input.gap`)].map(x=>norm(x.value));document.querySelectorAll(`[data-chip="${t}"]`).forEach(c=>c.disabled=used.includes(norm(c.textContent)));}
+TASKS.filter(t=>t.type==='bank').forEach(t=>chips(t.id));
+
+function countVocab(text){const n=norm(text);const found=new Set();VOCAB.forEach(v=>{if(n.includes(v))found.add(v.replace(/(s up|ing up|ticking|ticked|set myself)/,m=>({'s up':' up','ing up':' up','ticking':'tick','ticked':'tick','set myself':'set yourself'}[m])));});return found;}
+function words(t){return norm(t).split(' ').filter(Boolean).length;}
+function wc(el){const n=words(el.value),m=(TASKS.find(x=>x.id===el.dataset.k.split('_')[0]).min||20),v=countVocab(el.value).size;document.querySelector(`[data-wc="${el.dataset.k}"]`).textContent=`${n} words`+(n>=m?' ✅':` (min ${m})`)+(v?` · 💗 words from the list: ${v}`:'');}
+document.querySelectorAll('textarea[data-k]').forEach(wc);
+
+/* ========= CHECK ========= */
+document.querySelectorAll('[data-check]').forEach(b=>b.addEventListener('click',()=>check(b.dataset.check,false)));
+
+function setMsg(k,cls,txt){const m=document.querySelector(`[data-m="${k}"]`);if(m){m.className='msg '+cls;m.textContent=txt;}}
+function check(id,silent){
+  const t=TASKS.find(x=>x.id===id), r=document.querySelector(`[data-r="${id}"]`);
+  if(t.type==='write') return checkWrite(t,silent);
+  const items=t.type==='wf'?t.parts.filter(p=>typeof p!=='string'):t.items;
+  let got=0, filled=0, errs=[];
+  items.forEach((it,i)=>{
+    const k=`${id}_${i}`, v=S.ans[k], empty=(v===undefined||String(v).trim()==='');
+    let correct, shown, qtext;
+    if(t.type==='mcq'){correct=String(it.a);shown=it.o[it.a];qtext=it.q;}
+    else if(t.type==='tfns'){correct=it.a;shown={T:'True',F:'False',NS:'Not stated'}[it.a];qtext=it.q;}
+    else if(t.type==='select'){correct=it.a;shown=it.a;qtext=it.w;}
+    else if(t.type==='type'){correct=it.a;shown=it.a[0];qtext=it.s.replace('___','…');}
+    else if(t.type==='wf'){correct=it.a;shown=it.a;qtext=`(${i+1}) ${it.w}`;}
+    else {correct=it.a;shown=it.a;qtext=it.s.replace('___','…');}
+    // clear marks
+    document.querySelectorAll(`[data-o^="${k}_"]`).forEach(o=>o.classList.remove('right','wrong'));
+    const el=document.querySelector(`[data-k="${k}"]:not([type=radio])`);
+    if(el) el.classList.remove('right','wrong','empty');
+    if(empty){ if(el)el.classList.add('empty'); setMsg(k,'nudge','✍️ Try it yourself first!'); errs.push([qtext,'(пропуск)',null]); return; }
+    filled++;
+    const ok=Array.isArray(correct)?correct.some(c=>norm(c)===norm(v)):norm(correct)===norm(v);
+    if(ok){got++; setMsg(k,'',''); if(el)el.classList.add('right'); else document.querySelector(`[data-o="${k}_${v}"]`).classList.add('right');}
+    else{
+      let ansTxt=v;
+      if(t.type==='mcq')ansTxt=it.o[v]; if(t.type==='tfns')ansTxt={T:'True',F:'False',NS:'Not stated'}[v];
+      errs.push([qtext,ansTxt,shown]);
+      if(el){el.classList.add('wrong');setMsg(k,'fix','✔ '+shown);}
+      else{document.querySelector(`[data-o="${k}_${v}"]`).classList.add('wrong');document.querySelector(`[data-o="${k}_${correct}"]`).classList.add('right');setMsg(k,'','');}
+    }
+  });
+  if(!filled){ r.className='res mid'; r.textContent='Nothing to check yet: try the task first ✨'; return; }
+  if(!silent) S.checks[id]=(S.checks[id]||0)+1;
+  S.res[id]=[got,items.length]; S.err[id]=errs; S.done[id]=filled===items.length; save();
+  const p=got/items.length;
+  r.className='res '+(p>=.85?'good':p>=.6?'mid':'low');
+  r.textContent=`${got}/${items.length} `+(filled<items.length?'· fill in all the gaps ✍️':p===1?'Perfect! 💖':p>=.85?'Great job! ✨':p>=.6?'Good, check the mistakes 🌸':'Look at the words again and retry 💪')
+  status();
+}
+function checkWrite(t,silent){
+  const r=document.querySelector(`[data-r="${t.id}"]`); let all='', short=[];
+  t.boxes.forEach((b,i)=>{const v=S.ans[`${t.id}_${b[0]}`]||'';all+=' '+v;if(words(v)<(t.min||20))short.push('Q'+(i+1));});
+  const voc=countVocab(all);
+  if(!norm(all)){r.className='res mid';r.textContent='Write your answers first ✍️';return;}
+  if(!silent)S.checks[t.id]=(S.checks[t.id]||0)+1;
+  S.done[t.id]=!short.length&&voc.size>=5; S.res[t.id]=[voc.size,null]; save();
+  r.className='res '+(S.done[t.id]?'good':'mid');
+  r.textContent=S.done[t.id]?`Beautiful answers! Words from the list: ${voc.size} 💖`:(short.length?`Add more to: ${short.join(', ')}. `:'')+(voc.size<5?`Words from the list: ${voc.size}/5`:'');
+  status();
+}
+TASKS.forEach(t=>{if(S.checks[t.id])check(t.id,true);});
+
+/* ========= TIMER ========= */
+TASKS.filter(t=>t.timer).forEach(t=>{
+  const box=document.getElementById('tm_'+t.id); let left=+box.dataset.sec, iv=null;
+  const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  if(S.timeUp){box.classList.add('up');box.textContent="⏰ Time's up!";return;}
+  document.querySelectorAll('#'+t.id+' input.gap').forEach(i=>i.addEventListener('focus',()=>{
+    if(iv)return; iv=setInterval(()=>{left--;box.textContent='⏱ '+fmt(left);
+      if(left<=0){clearInterval(iv);box.classList.add('up');box.textContent="⏰ Time's up! Check your answers.";S.timeUp=true;save();}},1000);}));
+});
+
+/* ========= FLASHCARDS ========= */
+let fcRev=false, deck=[], cur=-1;
+S.fcKnown=S.fcKnown||{};
+function buildDeck(shuffle){deck=WORDS.map((w,i)=>i).filter(i=>!S.fcKnown[i]);if(shuffle)deck.sort(()=>Math.random()-.5);}
+function fcShow(){
+  const tot=WORDS.length, known=Object.keys(S.fcKnown).length;
+  $('#fcbar').style.width=(known/tot*100)+'%'; $('#fccount').textContent=`${known}/${tot}`;
+  $('#flash').classList.remove('flip');
+  if(!deck.length){ S.fcDone=true; save(); status();
+    $('#ffront').innerHTML='<div class="fw">🎉 All words learnt!</div><div class="fi">Now go to the tasks 👇</div>'; $('#fback').innerHTML='<div class="bt">Great job! ✨</div>'; cur=-1; return; }
+  cur=deck[0]; const w=WORDS[cur];
+  const en=`<button class="fcsay" data-fs>🔊</button><div class="fw">${esc(w[0])}</div><div class="fi">/${esc(w[1])}/</div>`;
+  const ru=`<div class="bt">${esc(w[2])}</div>`;
+  const ex=`<div class="be">${esc(w[3])}</div>`;
+  $('#ffront').innerHTML=(fcRev?`<div class="fw" style="font-size:22px">${esc(w[2])}</div>`:en)+'<div class="tap">tap to flip</div>';
+  $('#fback').innerHTML=(fcRev?`<div class="bt" style="font-size:24px">${esc(w[0])}</div><div>/${esc(w[1])}/</div>`:ru)+ex;
+}
+$('#flash').addEventListener('click',e=>{ if(e.target.closest('[data-fs]')){e.stopPropagation();if(cur>=0)speak(WORDS[cur][0].replace(/^(to|a) /,'').replace(/ sth$/,''));return;} if(cur>=0)$('#flash').classList.toggle('flip'); });
+$('#fcyes').addEventListener('click',()=>{ if(cur<0)return; S.fcKnown[cur]=1; save(); deck.shift(); fcShow(); status(); });
+$('#fcno').addEventListener('click',()=>{ if(cur<0)return; deck.push(deck.shift()); fcShow(); });
+$('#fcshuf').addEventListener('click',()=>{ buildDeck(true); fcShow(); });
+$('#fcdir').addEventListener('click',()=>{ fcRev=!fcRev; $('#fcdir').textContent=fcRev?'Front: Russian 🇷🇺':'Front: English 🇬🇧'; fcShow(); });
+$('#fcreset').addEventListener('click',()=>{ S.fcKnown={}; S.fcDone=false; save(); buildDeck(true); fcShow(); });
+buildDeck(false); fcShow(); celebrated=TASKS.every(t=>S.done[t.id]);
+
+/* ========= COMPLETION ========= */
+function status(){
+  const list=TASKS.map((t,i)=>`<div>${S.done[t.id]?'✅':'⬜'} Task ${i+1}: ${esc(t.title)}</div>`).join('');
+  $('#status').innerHTML=list;
+  const d=TASKS.filter(t=>S.done[t.id]).length; $('#bar').style.width=(d/TASKS.length*100)+'%';
+  if(!celebrated && TASKS.every(t=>S.done[t.id])){celebrated=true;celebrate();}
+}
+$('#name').value=S.name||'';
+$('#name').addEventListener('input',e=>{S.name=e.target.value;save();});
+function report(){
+  let got=0,tot=0; TASKS.forEach(t=>{if(t.type==='bank'||t.type==='wf'){const r=S.res[t.id];if(r)got+=r[0];tot+=(t.type==='wf'?t.parts.filter(p=>typeof p!=='string').length:t.items.length);}});
+  let s=`${S.name||'(имя не указано)'} — HW ${TOPIC}\nИтого (слова): ${got}/${tot} (${Math.round(got/tot*100)}%)\n\n`;
+  TASKS.forEach((t,i)=>{
+    if(t.type==='write'){const r=S.res[t.id];s+=`${i+1}. ${t.title}: ${S.done[t.id]?'✅':'⚠️ не дописано'} (слов из списка: ${r?r[0]:0})\n`;}
+    else if(t.type==='list'){const n=t.items.filter((_,j)=>S.ans[`${t.id}_${j}`]).length;s+=`${i+1}. ${t.title}: ${n}/${t.items.length} шагов${S.ans[t.id+'_'+(t.items.length-1)]?' · 📸 фото доски отправлено':' · 📸 фото доски не отмечено'}\n`;}
+    else{const r=S.res[t.id];s+=`${i+1}. ${t.title}: ${r?r[0]+'/'+r[1]:'не выполнено'} (проверок: ${S.checks[t.id]||0})${t.timer&&S.timeUp?' ⏰ время вышло':''}\n`;}
+  });
+  const E=[];TASKS.forEach((t,i)=>(S.err[t.id]||[]).forEach(e=>E.push(`• [${i+1}] ${e[0]} → ${e[1]}${e[2]?' → правильно: '+e[2]:''}`)));
+  s+=`\n❌ Ошибки и пропуски\n`+(E.length?E.join('\n'):'нет 🎉')+'\n';
+  s+=`\n✍️ Ответы\n`;TASKS[0].boxes.forEach((b,i)=>{s+=`${i+1}. ${b[1]}\n→ ${(S.ans['t1_'+b[0]]||'—').trim()}\n`;});
+  return s;
+}
+$('#copy').addEventListener('click',()=>{
+  TASKS.forEach(t=>{if(S.checks[t.id])check(t.id,true);});
+  const txt=report(), ta=$('#report'); ta.style.display='block'; ta.value=txt;
+  let ok=false; try{ta.focus();ta.select();ta.setSelectionRange(0,txt.length);ok=document.execCommand('copy');}catch(e){}
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{},()=>{});
+  $('#copied').textContent=(ok||navigator.clipboard)?`✅ Copied! Now open Telegram and paste it to @${TG} 💌`:'Select the text below, copy it and send it to @'+TG;
+  ta.blur();
+});
+
+/* ========= TABS / SNOW / FIREWORKS ========= */
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.p));
+}));
+for(let i=0;i<14;i++){const f=document.createElement('span');f.className='snow';f.textContent=['❄','✦','✧','❄'][i%4];f.style.left=(Math.random()*100)+'vw';f.style.fontSize=(10+Math.random()*12)+'px';f.style.animationDuration=(9+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.opacity=.5+Math.random()*.5;document.body.appendChild(f);}
+
+function celebrate(){
+  const c=$('#fx'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;let P=[],fr=0;
+  const cols=['#ff8fb8','#ffd166','#ffffff','#c2457a','#f7c8e0','#e9c46a'];
+  function burst(){const cx=Math.random()*c.width,cy=c.height*(.15+Math.random()*.4);for(let i=0;i<70;i++){const a=Math.random()*6.283,s=1.5+Math.random()*4.5;P.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c:cols[i%cols.length]});}}
+  (function loop(){fr++;if(fr<150&&fr%18===1)burst();x.clearRect(0,0,c.width,c.height);
+    P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.99;p.l--;x.globalAlpha=Math.max(p.l/90,0);x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,2.4,0,6.283);x.fill();});
+    P=P.filter(p=>p.l>0);if(fr<260)requestAnimationFrame(loop);else x.clearRect(0,0,c.width,c.height);})();
+  setTimeout(()=>{$('#win').style.display='flex';},1300);
+}
+</script>
+</body>
+</html>
