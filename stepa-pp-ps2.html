@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Стёпа", nameEn: "Stepa", gender: "m",
+  theme: "sunny",
+  teacher: "",
+  title: "Present Perfect vs Past Simple 2 + микс слов 🎄",
+  intro: "Привет, Стёпа! В прошлый раз было **78 из 80** — супер! 🎉 Сегодня закрепляем **Present Perfect и Past Simple**, **since / for** (и добавим **ago**), а ещё вспоминаем слова из прошлых тем. В конце — новогодний **Escape Room** на капибара-ферме 🦫🎄 Сомневаешься — жми «💡 Подсказка»!",
+  celebrate: { text: "Stepa, you've done it! Капибары аплодируют и желают тебе счастливого Нового года!", emoji: "🦫🎄", rain: ["🦫","🎄","🐀","🐷","🎁","❄️"], btn: "Ура!", fx: "both" },
+
+  rules: [
+    { title: "Present Perfect или Past Simple?",
+      text: "**Present Perfect** (have / has + V3) — опыт в жизни или результат сейчас. *Когда именно — не сказано.*\n**Past Simple** (V2 или -ed) — действие закончилось, *и сказано или понятно, когда*.\nВ разговоре: «Ты когда-нибудь…?» — Present Perfect, а подробности (когда? где?) — Past Simple.\nВопрос и отрицание в Past Simple: **did / didn't** + глагол *без изменений*.",
+      examples: ["Have you ever been to a farm? — Yes, I have. I went there in May.", "Someone has eaten my cake! (торта сейчас нет)", "When did you buy it? (When → did)", "I didn't see him yesterday. (не didn't saw!)"],
+      mistake: "❌ I have lost my hat yesterday. → ✅ I lost my hat yesterday." },
+
+    { title: "Маркеры: какое время?",
+      text: "**Present Perfect:** ever, **never**, just, already, yet, since, for (если действие длится до сих пор).\n**Past Simple:** yesterday, last week / year, … ago, in 2023, When…?\n**never** = «ни разу в жизни до сих пор», поэтому это Present Perfect: have / has + never + V3.",
+      examples: ["She has **never** tried coffee.", "He has **just** come home.", "We came home an hour **ago**."],
+      mistake: "❌ He never has seen… / He hasn't never seen… → ✅ He has never seen…" },
+
+    { title: "have или has?",
+      text: "**has** — если можно заменить на *he / she / it*: Lera, the cat, my mini-pig, our teacher.\n**have** — I, you, we, they и всё, чего *много*: the dogs, my rats, Lera and I.",
+      examples: ["The turtle **has** woken up. (it)", "The dogs **have** woken up. (they)", "The cat and the dog **have** woken up. (их двое → they)"],
+      mistake: "❌ The hamster have just run away. → ✅ The hamster has just run away." },
+
+    { title: "since, for или ago?",
+      text: "**for** + *сколько длится*: for two days, for a year. Перевод «в течение, уже …».\n**since** + *с какого момента*: since Friday, since 2022, since I was five. Перевод «с …».\n*время* + **ago** — «… назад», стоит **после** времени: two days ago. С ago — только **Past Simple**!",
+      examples: ["I have had this phone **for** a year. (уже год)", "I have had this phone **since** last winter. (с прошлой зимы)", "I got this phone a year **ago**. (год назад)"],
+      mistake: "❌ I have got it ago two years. → ✅ I got it two years ago." },
+
+    { title: "Неправильные глаголы: V1 – V2 – V3",
+      text: "**be** – was/were – **been**\n**break** – broke – **broken**\n**buy** – bought – **bought**\n**do** – did – **done**\n**eat** – ate – **eaten**\n**have** – had – **had**\n**make** – made – **made**\n**meet** – met – **met**\n**ride** – rode – **ridden**\n**see** – saw – **seen**\n**take** – took – **taken**\n**win** – won – **won**",
+      examples: ["Past Simple → V2: I **rode** a horse in June.", "Present Perfect → V3: I have **ridden** a horse."],
+      mistake: "❌ I have rode / I have ate → ✅ I have ridden / I have eaten" },
+
+    { title: "⏰ Шпаргалка по временам",
+      text: "**Present Simple** — обычно, каждый день: I feed / he feed**s**.\n**Past Simple** — было и закончилось, сказано когда: I fed them yesterday.\n**Past Continuous** (was / were + -ing) — что *происходило* в тот момент: They were sleeping when I came home.\n**Present Perfect** (have / has + V3) — опыт или результат сейчас: I have fed them.",
+      examples: ["Every day → Present Simple", "Two days ago → Past Simple", "At 7 pm yesterday / when he came → Past Continuous", "Just, already, never, yet → Present Perfect"] },
+
+    { title: "make, do, take",
+      text: "**do**: the dishes, the shopping, homework, your best.\n**make**: a mess, a mistake, a cake, your bed, breakfast.\n**take**: a photo, a break, notes, an exam.\n**take after** — быть похожим на родственника; **take up** — начать заниматься; **take off** — снять; **take place** — проходить (о событии); **take part in** — участвовать в.",
+      examples: ["I've done the shopping.", "He made a mistake.", "The party took place at school."],
+      mistake: "❌ I took place in a concert. → ✅ I took part in a concert." }
+  ],
+
+  words: [
+    ["firefighter", "пожарный", "/ˈfaɪəfaɪtə/", "профессии"],
+    ["hairdresser", "парикмахер", "/ˈheədresə/", ""],
+    ["architect", "архитектор", "/ˈɑːkɪtekt/", "ch = «к»"],
+    ["tour guide", "гид, экскурсовод", "/ˈtʊə ɡaɪd/", ""],
+    ["badly-paid", "плохо оплачиваемый", "/ˌbædli ˈpeɪd/", ""],
+    ["challenging", "сложный, требующий усилий", "/ˈtʃælɪndʒɪŋ/", ""],
+    ["take after", "быть похожим на родственника", "/teɪk ˈɑːftə/", "take – took – taken"],
+    ["take up", "начать заниматься (хобби)", "/teɪk ˈʌp/", ""],
+    ["take off", "снимать (одежду); взлетать", "/teɪk ˈɒf/", ""],
+    ["take place", "проходить, происходить", "/teɪk ˈpleɪs/", "о событии"],
+    ["take part in", "участвовать в", "/teɪk ˈpɑːt ɪn/", ""],
+    ["take back", "вернуть (в магазин)", "/teɪk ˈbæk/", ""],
+    ["make a mess", "устроить беспорядок", "/meɪk ə ˈmes/", "не do!"],
+    ["do the dishes", "мыть посуду", "/duː ðə ˈdɪʃɪz/", "не make!"],
+    ["hand in", "сдать (работу учителю)", "/hænd ˈɪn/", ""],
+    ["revise", "готовиться к контрольной, повторять", "/rɪˈvaɪz/", ""],
+    ["impatient", "нетерпеливый", "/ɪmˈpeɪʃnt/", "≠ patient"],
+    ["generous", "щедрый", "/ˈdʒenərəs/", ""],
+    ["striped", "в полоску", "/straɪpt/", ""],
+    ["scarf", "шарф", "/skɑːf/", ""],
+    ["ride a camel", "прокатиться на верблюде", "/raɪd ə ˈkæml/", "ride – rode – ridden"],
+    ["terrified", "в ужасе", "/ˈterɪfaɪd/", ""],
+    ["since", "с (какого-то момента)", "/sɪns/", "since Friday"],
+    ["for", "в течение", "/fɔː/", "for two days"],
+    ["ago", "назад", "/əˈɡəʊ/", "→ Past Simple"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад: микс прошлых тем ❄️", count: 12, speed: 7, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", title: "Работа над ошибками 🔎", count: 3, rule: [1,2],
+      instruction: "Два места, где ты ошибся в прошлый раз: **never** и **have / has**.",
+      tip: "never → Present Perfect. Один (he, she, it) → has, много (they) → have.",
+      items: [
+        { q: "The turtle ___ just opened one eye. 🐢", o: ["has", "have"], a: 0 },
+        { q: "My two dogs ___ just run into the garden. 🐕🐕", o: ["have", "has"], a: 0 },
+        { q: "Our dance teacher ___ never been late for a lesson.", o: ["has", "have"], a: 0 },
+        { q: "Lera ___ a camel. She wants to try! 🐫", o: ["has never ridden", "never rode", "have never ridden"], a: 0 },
+        { q: "My rats have ___ snow. They live in a warm room. ❄️🐀", o: ["never seen", "never saw", "never see"], a: 0 }
+      ] },
+
+    { part: "words", type: "bank", title: "Микс слов: revision 🧣", rule: 6,
+      instruction: "Вставь слова из банка. Три слова лишние!",
+      extra: ["dentist", "patient", "taken"],
+      tip: "Повтори во вкладке «Слова» профессии, фразы с take и make / do.",
+      items: [
+        "A {firefighter} has just saved a cat from a burning house! 🔥🐱",
+        "My hair was too long, so I went to the {hairdresser} yesterday. 💇",
+        "My grandad loves animals, and so do I. I {take after} him.",
+        "The New Year concert {took place} in our school hall last Friday. 🎄",
+        "It's very warm in here, so please {take off} your hat and scarf. 🧣",
+        "Lera {took up} yoga a year ago, and she still loves it.",
+        "I have already {done} the dishes, so the kitchen is clean.",
+        "Oh no! The mini-pig has {made} a mess in my room again! 🐷",
+        "We {handed in} our projects to the teacher two days ago.",
+        "My dog can't wait for his dinner. He's so {impatient}! 🐶"
+      ] },
+
+    { part: "practice", type: "choice", title: "since, for или ago? ⏳", rule: 3,
+      instruction: "Сколько длится → **for**. С какого момента → **since**. «Назад» → **ago**.",
+      tip: "ago стоит после времени, и глагол перед ним в Past Simple. for + отрезок, since + точка.",
+      items: [
+        { q: "My dog has been ill ___ Sunday. 🤒", o: ["since", "for", "ago"], a: 0 },
+        { q: "We bought our New Year tree three days ___. 🎄", o: ["ago", "since", "for"], a: 0 },
+        { q: "I have known my dance teacher ___ six years.", o: ["for", "since", "ago"], a: 0 },
+        { q: "The capybara has been in the warm water ___ an hour. 🦫🛁", o: ["for", "since", "ago"], a: 0 },
+        { q: "Lera hasn't eaten any sweets ___ the beginning of December. 🍬", o: ["since", "for", "ago"], a: 0 },
+        { q: "The film started ten minutes ___. Hurry up!", o: ["ago", "for", "since"], a: 0 },
+        { q: "My rats have been awake ___ 5 o'clock in the morning! 🐀", o: ["since", "for", "ago"], a: 0 },
+        { q: "I have wanted a capybara ___ I was a little boy.", o: ["since", "for", "ago"], a: 0 },
+        { q: "The cat has been under the sofa ___ ten minutes. 🐱", o: ["for", "since", "ago"], a: 0 }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Present Perfect или Past Simple? 🎁", rule: [0,1,4],
+      instruction: "Поставь глагол в скобках в правильное время. Сначала найди маркер!",
+      tip: "Сказано когда (ago, last, yesterday, When…?) → Past Simple. just, already, yet, ever, since, for → have / has + V3.",
+      items: [
+        "— {Have} you ever {ridden} a camel? 🐫 (ride)",
+        "— Yes! I {rode} one in Egypt last spring. (ride)",
+        "Look at the floor! The cat {has just broken|'s just broken} a New Year toy! (just / break)",
+        "She {broke} two toys last year, too. 🙈 (break)",
+        "I {have been|'ve been} at this dance school since 2022. 💃 (be)",
+        "I {met} my best friend there three years ago. (meet)",
+        "We {haven't decorated|have not decorated} the New Year tree yet. 🎄 (not / decorate)",
+        "Lera {has had|'s had} this striped scarf for a year. 🧣 (have)",
+        "When {did} you {buy} the presents? 🎁 (buy)",
+        "I {didn't feed|did not feed} the turtle yesterday evening, because Dad did it. 🐢 (not / feed)"
+      ] },
+
+    { part: "final", type: "escape", title: "Escape Room: Новый год у капибар 🦫🔐", rule: [0,1,2,3,5,6],
+      story: "31 декабря. Stepa привёз капибарам на ферму мандарины 🍊, но дверь вдруг захлопнулась! Чтобы успеть домой к бою курантов, открой 7 замков.",
+      rooms: [
+        { q: "На двери записка: “The farmer ___ home an hour ago.” 🏠", o: ["went", "has gone", "has been"], a: 0, hint: "an hour ago — какое это время?" },
+        { q: "Капибара смотрит на мандарины: “I ___ a mandarin in my life!” 🍊", o: ["have never eaten", "never ate", "has never eaten"], a: 0, hint: "never + in my life → опыт. И посмотри на I!" },
+        { q: "Попугай кричит: “I've been in this room ___ Monday!” 🦜 Впиши слово-код.", a: ["since"], hint: "Monday — это точка, «с понедельника»." },
+        { q: "Stepa звонит Лере: “The capybaras ___ when the door closed!” 😴", o: ["were sleeping", "have slept", "was sleeping"], a: 0, hint: "Что происходило в тот момент? Капибар много!" },
+        { q: "На полу солома и вёдра. Кто-то тут ___ a mess! 🧹", o: ["has made", "has done", "has taken"], a: 0, hint: "Беспорядок «делают» с каким глаголом?" },
+        { q: "Табличка: “You ___ open this window! It's dangerous!” ⚠️", o: ["mustn't", "don't have to", "had to"], a: 0, hint: "Это запрет: НЕЛЬЗЯ." },
+        { q: "Последний замок! “Look! The baby capybara ___ just found the key!” 🔑 Впиши слово-код.", a: ["has"], hint: "Капибара одна → it. have или has?" }
+      ] }
+  ]
+});
+</script>
+</body></html>
