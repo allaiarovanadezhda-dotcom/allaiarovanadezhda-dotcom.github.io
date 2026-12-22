@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script>
+// Зимний фон: сиреневый вечер, снег, школа (рисунок кодом, без картинок)
+(function(){
+  var snow = ""; for (var i = 0; i < 46; i++) snow += "<circle cx='" + (i*89%400) + "' cy='" + (i*137%640) + "' r='" + (1.5 + i%3) + "'/>";
+  var svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 800' preserveAspectRatio='xMidYMax slice'>"
+  + "<defs><linearGradient id='s' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#cdbdf5'/><stop offset='1' stop-color='#fbdcec'/></linearGradient></defs>"
+  + "<rect width='400' height='800' fill='url(#s)'/><circle cx='320' cy='110' r='34' fill='#fff6d8'/>"
+  + "<path d='M0 640Q110 570 220 630T400 600V800H0Z' fill='#e6dafa'/>"
+  + "<g><rect x='120' y='590' width='160' height='110' fill='#a58ad6'/><path d='M108 592L200 535L292 592Z' fill='#7f62b8'/><path d='M108 592L200 535L292 592L280 592L200 545L120 592Z' fill='#fff'/>"
+  + "<g fill='#ffe9a8'><rect x='136' y='612' width='26' height='26' rx='3'/><rect x='238' y='612' width='26' height='26' rx='3'/><rect x='136' y='652' width='26' height='26' rx='3'/><rect x='238' y='652' width='26' height='26' rx='3'/><circle cx='200' cy='575' r='9'/></g><rect x='184' y='650' width='32' height='50' rx='4' fill='#6a4fa0'/></g>"
+  + "<path d='M0 700Q200 660 400 705V800H0Z' fill='#fff'/><g fill='#8d74c4'><path d='M50 640L78 710H22Z'/><path d='M50 612L70 665H30Z'/><path d='M350 640L378 710H322Z'/><path d='M350 612L370 665H330Z'/></g>"
+  + "<g fill='#fff' opacity='.85'>" + snow + "</g></svg>";
+  var st = document.createElement("style");
+  st.textContent = "body{background:#efe4fb!important}body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:url(\"data:image/svg+xml," + encodeURIComponent(svg) + "\") center bottom/cover no-repeat}";
+  document.head.appendChild(st);
+})();
+</script>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Соня", nameEn: "Sonya", gender: "f",
+  theme: "lilac",
+  teacher: "",
+  title: "School, style & TAKE ❄️",
+  intro: "Hi, Sonya! ❄️ Сегодня повторяем **одежду и причёски**, **школу и экзамены** и глагол **take**. А ещё разберёмся раз и навсегда, чем **have** отличается от **have to**. В конце тебя ждёт детектив: кто-то списал твою работу! 🔍 Если забыла слово, загляни во вкладку **«Слова»** 💜",
+  celebrate: { text: "Sonya, you passed! Всё верно! 🌟", emoji: "❄️", rain: ["❄️","💜","🧣","📚","⭐","🐶"], btn: "Ура! 🎉", fx: "both" },
+  teacherSign: "Твой учитель английского 💜",
+
+  rules: [
+    { title: "have или have to?",
+      text: "Посмотри, что стоит **после** пропуска.\n\n**have + предмет** = у меня есть\n*I **have** a scarf.* — У меня есть шарф.\n\n**have to + действие** = я должна, мне нужно\n*I **have to** revise.* — Мне нужно повторять.\n\n**he / she / it:** has, has to\n**Вчера:** had, had to\n**Нет:** I don't have a pen (у меня нет ручки), I don't have to go (мне не нужно идти)\n**Вопрос:** Do you have a pen? (У тебя есть ручка?) Do you have to go? (Тебе нужно идти?)",
+      examples: ["I have a test today. (У меня сегодня контрольная.)", "I have to take a test today. (Я должна сегодня писать контрольную.)", "She doesn't have to get up early. (Ей не нужно рано вставать.)"],
+      mistake: "I have revise ❌ → I have to revise ✅" },
+    { title: "TAKE: фразовые глаголы",
+      text: "**take off** — 1) снимать одежду 🧥 2) взлетать ✈️\n**take back** — отнести обратно, вернуть\n**take away** — убрать, унести\n**take after** — быть похожим на (маму, папу)\n**take down** — записывать; снимать (со стены)\n\nВ прошлом: take → **took**",
+      examples: ["Take off your hat! (Сними шапку!)", "I took the book back to the library. (Я вернула книгу в библиотеку.)", "He takes after his grandpa. (Он похож на дедушку.)"],
+      mistake: "I takes after my mum ❌ → I take after my mum ✅" },
+    { title: "TAKE: выражения",
+      text: "**take a photo** — фотографировать\n**take an exam** — сдавать экзамен\n**take the bus** — ехать на автобусе\n**take medicine** — принимать лекарство\n**take notes** — делать записи, конспектировать\n\n**take** an exam — сдавать (идёшь и пишешь)\n**pass** an exam — сдать (получилось! 🎉)\n**fail** an exam — не сдать, провалить",
+      examples: ["I took an exam yesterday, and I passed it! (Вчера я сдавала экзамен и сдала его!)"],
+      mistake: "do a photo ❌ → take a photo ✅" }
+  ],
+
+  words: [
+    ["take off", "снимать (одежду); взлетать", "/teɪk ˈɒf/", "🧥 ✈️ два значения!"],
+    ["take back", "вернуть, отнести обратно", "/teɪk ˈbæk/", ""],
+    ["take away", "убрать, унести", "/teɪk əˈweɪ/", ""],
+    ["take after", "быть похожим на", "/teɪk ˈɑːftə/", "на маму, папу…"],
+    ["take down", "записывать; снимать (со стены)", "/teɪk ˈdaʊn/", ""],
+    ["take a photo", "фотографировать", "/teɪk ə ˈfəʊtəʊ/", "📷"],
+    ["take an exam", "сдавать экзамен", "/teɪk ən ɪɡˈzæm/", "ещё не значит «сдать»!"],
+    ["take the bus", "ехать на автобусе", "/teɪk ðə ˈbʌs/", "🚌"],
+    ["take medicine", "принимать лекарство", "/teɪk ˈmedsən/", "💊"],
+    ["take notes", "делать записи", "/teɪk ˈnəʊts/", "📝"],
+    ["revise for a test", "готовиться к контрольной", "/rɪˈvaɪz/", "📚"],
+    ["hand in homework", "сдавать домашку учителю", "/hænd ˈɪn/", ""],
+    ["copy someone's work", "списывать", "/ˈkɒpi/", ""],
+    ["pass an exam", "сдать экзамен", "/pɑːs/", "🎉"],
+    ["fail an exam", "провалить экзамен", "/feɪl/", "😢"],
+    ["do well / badly", "справляться хорошо / плохо", "/wel/ /ˈbædli/", ""],
+    ["get a good / bad mark", "получить хорошую / плохую оценку", "/mɑːk/", ""],
+    ["belt", "ремень", "/belt/", ""],
+    ["boots", "ботинки, сапоги", "/buːts/", "🥾"],
+    ["bracelet", "браслет", "/ˈbreɪslət/", ""],
+    ["cardigan", "кардиган", "/ˈkɑːdɪɡən/", ""],
+    ["coat", "пальто", "/kəʊt/", "🧥"],
+    ["dress", "платье", "/dres/", "👗"],
+    ["earrings", "серёжки", "/ˈɪərɪŋz/", ""],
+    ["handbag", "сумочка", "/ˈhændbæɡ/", "👜"],
+    ["hat", "шапка, шляпа", "/hæt/", "👒"],
+    ["hoodie", "худи", "/ˈhʊdi/", ""],
+    ["jacket", "куртка, пиджак", "/ˈdʒækɪt/", ""],
+    ["leggings", "леггинсы", "/ˈleɡɪŋz/", ""],
+    ["ring", "кольцо", "/rɪŋ/", "💍"],
+    ["sandals", "сандалии", "/ˈsændəlz/", "👡"],
+    ["scarf", "шарф", "/skɑːf/", "🧣"],
+    ["shirt", "рубашка", "/ʃɜːt/", "👔"],
+    ["shorts", "шорты", "/ʃɔːts/", "🩳"],
+    ["skirt", "юбка", "/skɜːt/", "не путай с shirt!"],
+    ["socks", "носки", "/sɒks/", "🧦"],
+    ["tie", "галстук", "/taɪ/", ""],
+    ["tights", "колготки", "/taɪts/", "не путай с tight"],
+    ["top", "топ, верх", "/tɒp/", ""],
+    ["trainers", "кроссовки", "/ˈtreɪnəz/", "👟"],
+    ["checked", "в клетку", "/tʃekt/", "🏁"],
+    ["floral", "в цветочек", "/ˈflɔːrəl/", "🌸"],
+    ["plain", "однотонный", "/pleɪn/", ""],
+    ["spotted", "в горошек, в пятнышко", "/ˈspɒtɪd/", ""],
+    ["striped", "в полоску", "/straɪpt/", "🦓"],
+    ["baggy", "широкий, мешковатый", "/ˈbæɡi/", ""],
+    ["casual", "повседневный", "/ˈkæʒuəl/", ""],
+    ["smart", "нарядный, деловой", "/smɑːt/", "и ещё «умный»"],
+    ["tight", "узкий, тесный", "/taɪt/", ""],
+    ["curly hair", "кудрявые волосы", "/ˈkɜːli/", ""],
+    ["wavy hair", "волнистые волосы", "/ˈweɪvi/", "🌊"],
+    ["straight hair", "прямые волосы", "/streɪt/", ""],
+    ["spiky hair", "волосы торчком, ёжиком", "/ˈspaɪki/", "🦔"],
+    ["dyed hair", "крашеные волосы", "/daɪd/", ""],
+    ["shaved hair", "сбритые волосы", "/ʃeɪvd/", ""],
+    ["bald", "лысый", "/bɔːld/", ""],
+    ["beard", "борода", "/bɪəd/", "🧔"],
+    ["moustache", "усы", "/məˈstɑːʃ/", "ударение на второй слог"]
+  ],
+
+  tasks: [
+    { part: "warmup", type: "memory", title: "Мемори: мой шкаф 👗", count: 8,
+      pairs: [["tights","колготки"],["belt","ремень"],["scarf","шарф"],["earrings","серёжки"],["trainers","кроссовки"],["skirt","юбка"],["shirt","рубашка"],["tie","галстук"]] },
+
+    { part: "review", type: "mistakes", count: 2, title: "Работа над ошибками",
+      items: [
+        { q: "I don't like sweet drinks. Can I have a lemon tea ___ sugar, please?", o: ["without","with","same"], a: 0 },
+        { q: "These boots are too small. Do you have them in a bigger ___?", o: ["size","colour","discount"], a: 0 },
+        { q: "___ a swimming pool in this hotel?", o: ["Is there","There is","It is"], a: 0 },
+        { q: "Last summer Dad ___ me a new camera.", o: ["bought","buy","buyed"], a: 0 },
+        { q: "Next summer we ___ at the sea again.", o: ["will be","were","was"], a: 0 },
+        { q: "It lives on land, has eight legs and makes a web 🕸️. It's ___.", o: ["a spider","a crab","a bee"], a: 0 },
+        { q: "Ouch! A bee ___ me in the garden yesterday!", o: ["stung","sting","bought"], a: 0 },
+        { q: "It lives in the sea, has eight long arms and a big head. It's ___.", o: ["an octopus","a turtle","a starfish"], a: 0 }
+      ] },
+
+    { part: "words", type: "vocab", count: 6, title: "Повторяем слова из прошлых ДЗ" },
+
+    { part: "words", type: "bank", title: "Стиль и причёски 💇‍♀️",
+      instruction: "Нажимай на слова, чтобы вставить их в пропуски. В каждом предложении есть подсказка, подходит только одно слово.",
+      items: [
+        "This T-shirt has black and white lines, like a zebra. It's {striped}.",
+        "This dress has little roses on it. It's {floral}.",
+        "My scarf is just blue: no flowers, no lines. It's {plain}.",
+        "A Dalmatian is a white dog with black spots. It's {spotted}.",
+        "These trousers are too big and wide for me. They're {baggy}.",
+        "These jeans are too small, I can't sit down! They're {tight}.",
+        "Grandpa has no hair on his head. He's {bald}.",
+        "Santa has a long white {beard} on his chin.",
+        "My uncle has a small black {moustache} under his nose.",
+        "Kate's hair was brown, but now it's pink. It's {dyed}."
+      ],
+      tip: "Повтори слова из групп «одежда» и «причёски» во вкладке «Слова»." },
+
+    { part: "practice", type: "match", title: "TAKE: что это значит? 🧩",
+      instruction: "Соедини выражение с take и его значение по-русски. А в следующем задании вставишь их в предложения.",
+      pairs: [["take off a coat","снять пальто"],["the plane takes off","самолёт взлетает"],["take it back","вернуть назад"],["take away","убрать, унести"],["take after","быть похожим на"],["take down a number","записать номер"],["take a photo","фотографировать"],["take an exam","сдавать экзамен"],["take the bus","ехать на автобусе"],["take medicine","принимать лекарство"],["take notes","вести конспект"]],
+      tip: "Повтори значения take во вкладке «Подсказка».", rule: [1,2] },
+
+    { part: "practice", type: "bank", title: "TAKE: один глагол, много значений ✨",
+      instruction: "Вставь выражения с take. Каждое нужно только один раз.",
+      items: [
+        "It's very hot in here. {Take off} your coat!",
+        "Hurry up! Our plane {takes off} in twenty minutes!",
+        "This jacket is too small. Let's {take it back} to the shop.",
+        "Timofey {takes after} his dad: they look the same!",
+        "We finished our pizza, and the waiter {took away} the empty plates.",
+        "Do you have a pen? {Take down} my new phone number, please.",
+        "I live far from school, so I {take the bus} every morning.",
+        "What a cute puppy! Can I {take a photo} of him?",
+        "I listen to the teacher and {take notes} in my notebook.",
+        "I'm nervous: tomorrow I have to {take an exam} in English.",
+        "Mum is ill. She has to {take medicine} three times a day."
+      ],
+      tip: "Повтори take во вкладке «Подсказка»: снимать, вернуть, унести, быть похожим, записывать.", rule: [1,2] },
+
+    { part: "practice", type: "choice", title: "have или have to? 🤔",
+      instruction: "Посмотри, что стоит после пропуска: предмет (у меня есть) или действие (я должна).",
+      items: [
+        { q: "We ___ an English exam tomorrow. (У нас завтра экзамен.)", o: ["have","have to"], a: 0 },
+        { q: "I ___ revise for the test tonight. (Мне нужно готовиться.)", o: ["have to","have"], a: 0 },
+        { q: "My friend ___ long wavy hair. (У неё длинные волосы.)", o: ["has","has to","have"], a: 0 },
+        { q: "Mia ___ hand in her homework today. (Она должна сдать.)", o: ["has to","has","have to"], a: 0 },
+        { q: "It's Sunday! I ___ get up early. (Мне не нужно вставать.)", o: ["don't have to","don't have","doesn't have to"], a: 0 },
+        { q: "I ___ a pen. Can I take yours? (У меня нет ручки.)", o: ["don't have","don't have to","doesn't have"], a: 0 },
+        { q: "___ wear a tie at your school? (Тебе нужно носить?)", o: ["Do you have to","Do you have","Does you have to"], a: 0 },
+        { q: "___ a checked skirt? (У тебя есть юбка?)", o: ["Do you have","Do you have to","Does you have"], a: 0 },
+        { q: "Yesterday Sonya ___ take the bus. (Ей пришлось ехать.)", o: ["had to","had","has to"], a: 0 }
+      ],
+      tip: "have + предмет = у меня есть. have to + действие = я должна.", rule: 0 },
+
+    { part: "final", type: "detective", title: "Детектив: кто списал у Сони? 🔍",
+      case: "Две одинаковые работы",
+      story: "It was the day of the English exam. Sonya did very well! But then the teacher looked at the papers and said: \"Oh no! Two papers are the same!\" 😱 Somebody copied Sonya's work. Отвечай на вопросы, собирай улики и смотри, как одеты подозреваемые!",
+      steps: [
+        { q: "Before the exam, all the students had to ___ for it. (готовиться)", o: ["revise","copy","fail"], a: 0,
+          clue: "This person wasn't wearing a dress." },
+        { q: "Sonya worked hard, so she got a good ___. (оценка)", o: ["mark","note","belt"], a: 0,
+          clue: "This person was wearing trainers, not sandals." },
+        { q: "But one student didn't want to ___ the exam. (провалить)", o: ["fail","pass","revise"], a: 0,
+          clue: "This person has spiky hair." },
+        { q: "So this student ___ Sonya's work! (списал)", o: ["copied","handed in","passed"], a: 0,
+          clue: "This person's clothes weren't plain." },
+        { q: "Now this student has to ___ the exam again on Friday. (сдавать)", o: ["take","pass","get"], a: 0,
+          clue: "This person was wearing a checked shirt." }
+      ],
+      suspects: [
+        { name: "Kate", emoji: "👩‍🦱", desc: "curly hair, a floral dress, trainers" },
+        { name: "Tom", emoji: "👦", desc: "spiky hair, a plain hoodie, trainers" },
+        { name: "Mia", emoji: "👧", desc: "straight hair, a striped top, sandals" },
+        { name: "Ben", emoji: "🧒", desc: "spiky hair, a checked shirt, trainers" }
+      ],
+      culprit: 3,
+      solution: "Это Ben! У него волосы торчком (spiky hair), рубашка в клетку (a checked shirt) и кроссовки (trainers). У Тома тоже spiky hair, но его худи однотонное (plain). Бен извинился, а Соня помогла ему подготовиться. On Friday Ben took the exam again and passed it! 🎉" }
+  ]
+});
+</script>
+</body></html>
