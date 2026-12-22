@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>HW</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Максим", nameEn: "Maksim", gender: "m",
+  theme: "football",
+  teacher: "",
+  title: "Готовимся к контрольной",
+  intro: "Привет, Максим! ⚽ Скоро контрольная — это твоя **тренировка перед матчем**. Задания короткие, и почти везде есть подсказка: 💡 прямо в задании или кнопка «Подсказка». Смотреть в неё можно сколько хочешь!",
+  celebrate: { text: "ГОООЛ! К контрольной готов!", emoji: "⚽", rain: ["⚽","🏆","🥅","🔥"], btn: "Ещё раз!", fx: "both" },
+  teacherSign: "Твой учитель английского",
+
+  rules: [
+    {
+      title: "Профессии: ищи слово-ключ",
+      text: "Не переводи всё предложение — найди **одно главное слово**:\n🔪 operations (операции) → **surgeon**\n🤒 sick people (больные) → **nurse**\n⚖️ criminals (преступники), court (суд) → **judge**\n✈️ plane, passengers → flight **attendant**\n🏕️ camp, children → camp **counsellor**\n🌪️ tornado, storm → storm **chaser**\n🔥 forest fire (лесной пожар) → **smokejumper**\n👮 law (закон) → police **officer**\n🛍️ sell, shop → shop **assistant**\n💻 office, letters → **secretary**",
+      examples: ["A surgeon does operations.", "A flight attendant works on a plane."],
+      mistake: "surgeon делает операции, а nurse ухаживает за больными — не перепутай!"
+    },
+    {
+      title: "Present Simple — обычно, всегда, каждый день",
+      text: "I / you / we / they → **play**\nhe / she / it → play**s** (+s!)\n\n🔎 Слова-подсказки: **every day, usually, always, often, never, on Mondays**\n\n+es после o, ch, sh, ss, x: go → go**es**, watch → watch**es**",
+      examples: ["I play football every day.", "He plays football every day."],
+      mistake: "❌ He play → ✅ He plays"
+    },
+    {
+      title: "Present Continuous — прямо сейчас",
+      text: "Нужны **ДВЕ** части: **am / is / are** + глагол с **-ing**\n\nI **am** play**ing**\nhe / she / it **is** play**ing**\nyou / we / they **are** play**ing**\n\n🔎 Слова-подсказки: **now, at the moment, these days, Look!, Listen!**\n\nКак писать: make → mak**ing** (e убираем), run → ru**nn**ing (буква двойная)",
+      examples: ["I am training now.", "Look! He is running!"],
+      mistake: "❌ He playing now → ✅ He is playing now"
+    },
+    {
+      title: "Глаголы-хитрецы: без -ing",
+      text: "Эти глаголы **не любят -ing**, даже если рядом стоит now:\n❤️ **like, love, hate**\n🧠 **know, understand, remember**\n🙏 **want, need**\n\nС ними всегда Present Simple.",
+      examples: ["I want some water now.", "She knows the answer."],
+      mistake: "❌ I am wanting → ✅ I want"
+    },
+    {
+      title: "Отрицание (−) и вопрос (?)",
+      text: "**Шаг 1.** Есть в предложении am / is / are?\n\n✅ **ДА** → работаем с ним:\nHe is running.\n− He **is not** running.\n? **Is** he running?\n\n❌ **НЕТ** → зовём помощника **do / does**:\nThey play.\n− They **don't** play.\n? **Do** they play?\n\nhe / she / it → **does**, и буква **-s у глагола пропадает**:\nHe play**s**.\n− He **doesn't** play.\n? **Does** he play?",
+      examples: ["She doesn't like fish.", "Does she like fish?"],
+      mistake: "❌ He doesn't plays → ✅ He doesn't play. Буква s уже «ушла» в does!"
+    },
+    {
+      title: "Наречия: КАК он это делает?",
+      text: "**Какой?** → прилагательное: a **slow** player\n**Как?** → наречие: he runs **slowly**\n\nОбычно просто **+ ly**: slow → slow**ly**\n-y → **-ily**: easy → eas**ily**\n-le → **-ly**: gentle → gent**ly**\n-ful → **-fully**: careful → careful**ly** (две l!)\n\n⭐ Запомни исключения:\ngood → **well**\nfast → **fast**\nhard → **hard**\ntrue → **truly** (без e)",
+      examples: ["He plays well.", "She opens the door quietly."],
+      mistake: "❌ He plays good → ✅ He plays well"
+    },
+    {
+      title: "Из прошлых уроков: used to",
+      text: "**used to + глагол** — раньше делал, а теперь нет.\nПосле did / didn't пишем **use** без d.",
+      examples: ["I used to play in the yard.", "Did you use to have a dog?"],
+      mistake: "❌ I didn't used to → ✅ I didn't use to"
+    }
+  ],
+
+  words: [
+    ["surgeon", "хирург", "/ˈsɜːdʒən/", "делает операции"],
+    ["nurse", "медсестра, медбрат", "/nɜːs/", ""],
+    ["judge", "судья (в суде)", "/dʒʌdʒ/", "в футболе судья — referee!"],
+    ["flight attendant", "бортпроводник", "/ˈflaɪt əˌtendənt/", "flight — полёт"],
+    ["camp counsellor", "вожатый в лагере", "/ˈkæmp ˌkaʊnsələ/", ""],
+    ["storm chaser", "охотник за штормами", "/ˈstɔːm ˌtʃeɪsə/", "chase — гнаться"],
+    ["smokejumper", "пожарный-парашютист", "/ˈsməʊkˌdʒʌmpə/", "smoke — дым, jump — прыгать"],
+    ["police officer", "полицейский", "/pəˈliːs ˌɒfɪsə/", ""],
+    ["shop assistant", "продавец", "/ˈʃɒp əˌsɪstənt/", ""],
+    ["secretary", "секретарь", "/ˈsekrətri/", ""],
+    ["volunteer", "волонтёр", "/ˌvɒlənˈtɪə/", "ударение на TEER"],
+    ["unpaid", "неоплачиваемый", "/ˌʌnˈpeɪd/", "un = не, paid = оплаченный"],
+    ["tough", "трудный, тяжёлый", "/tʌf/", "читается «таф»"],
+    ["orphan", "сирота", "/ˈɔːfən/", "ph читается как «ф»"],
+    ["double", "удваиваться; двойной", "/ˈdʌbl/", ""]
+  ],
+
+  vocab: [["crowd","толпа"],["gather","собираться"],["warrior","воин"],["bravery","храбрость"],["lantern","фонарь"],["loyalty","верность"],["wild","дикий"],["reveal","раскрывать"]],
+
+  tasks: [
+    { part: "warmup", type: "wordfall", title: "Словопад", instruction: "Лови перевод! Забыл слово — загляни во вкладку «Слова». ⚽", count: 8, speed: 8, dir: "en-ru" },
+
+    { part: "review", type: "mistakes", title: "Работа над ошибками", count: 4, items: [
+      { q: "Раньше я жил тут: I ___ live here. (💡 с буквой d)", o: ["used to", "use to"], a: 0 },
+      { q: "I fell in love ___ football. (💡 влюбиться «с»)", o: ["with", "in", "to"], a: 0 }
+    ] },
+
+    { part: "words", type: "vocab", title: "Слова прошлых уроков", count: 6 },
+
+    { part: "practice", type: "choice", title: "Кто это?", instruction: "Найди слово-ключ — оно **жирное**.", rule: 0,
+      items: [
+        { q: "She works on a **plane** and brings people water. ✈️", o: ["flight attendant", "shop assistant", "secretary"], a: 0 },
+        { q: "He did an **operation** on my knee. 🏥", o: ["surgeon", "judge", "nurse"], a: 0 },
+        { q: "She drives after big **storms** and takes photos. 🌪️", o: ["storm chaser", "smokejumper", "police officer"], a: 0 },
+        { q: "He works in a **court** and says: «Five years in prison!» ⚖️", o: ["judge", "camp counsellor", "surgeon"], a: 0 },
+        { q: "He plays games with **children** at a summer **camp**. 🏕️", o: ["camp counsellor", "flight attendant", "storm chaser"], a: 0 }
+      ],
+      tip: "Повтори профессии во вкладке «Слова»." },
+
+    { part: "practice", type: "bank", title: "Пять важных слов", instruction: "Нажми на слово — оно встанет в пропуск. Подсказка в скобках.",
+      items: [
+        "Football training in the rain is {tough}. (💡 трудная)",
+        "My sister is a {volunteer}. She helps old dogs. (💡 помогает бесплатно)",
+        "This work is {unpaid}: you don't get any money. (💡 без денег)",
+        "Harry Potter is an {orphan}. (💡 у него нет родителей)",
+        "If we win, our points will {double}: 10 → 20! (💡 ×2)"
+      ],
+      tip: "Повтори: tough, volunteer, unpaid, orphan, double." },
+
+    { part: "practice", type: "race", skin: "football", title: "Гонка: обычно или сейчас?", instruction: "Смотри на **жирное** слово — оно подсказывает время! ⚽", rule: [1,2,3],
+      items: [
+        { q: "I ___ TV **now**.", o: ["am watching", "watch"], a: 0 },
+        { q: "He ___ to school **every day**.", o: ["goes", "is going"], a: 0 },
+        { q: "**Look!** The dog ___!", o: ["is running", "runs"], a: 0 },
+        { q: "We **usually** ___ on Mondays.", o: ["train", "are training"], a: 0 },
+        { q: "She ___ this song. (💡 глагол-хитрец)", o: ["loves", "is loving"], a: 0 },
+        { q: "They ___ lunch **at the moment**.", o: ["are having", "have"], a: 0 }
+      ] },
+
+    { part: "practice", type: "gaps", title: "Поставь глагол", instruction: "Впиши глагол в нужной форме. Подсказка — после 💡.", rule: [1,2,3],
+      items: [
+        "Maksim {plays} football every day. (play) 💡 every day, he → +s",
+        "The coach {is talking|'s talking} to the team now. (talk) 💡 now → is + ing",
+        "I {am writing|'m writing} a message at the moment. (write) 💡 am + ing, буква e уходит",
+        "My brother {wants} a new ball. (want) 💡 хитрец, без ing; he → +s",
+        "What {are} you {reading} now? (read) 💡 два слова: are + ing",
+        "{Do} you {know} this player? (know) 💡 хитрец: вопрос с Do"
+      ],
+      tip: "every day → Present Simple; now → am/is/are + ing." },
+
+    { part: "practice", type: "gaps", title: "Сделай наречие", instruction: "Преврати слово, как в подсказке.", rule: 5,
+      items: [
+        "slow → {slowly} 💡 просто + ly",
+        "happy → {happily} 💡 y → ily",
+        "gentle → {gently} 💡 le → ly",
+        "careful → {carefully} 💡 + ly, будет две l",
+        "good → {well} 💡 исключение, на букву w"
+      ],
+      tip: "y → ily, le → ly, good → well." },
+
+    { part: "practice", type: "rewrite", title: "Минус и вопрос", instruction: "Сделай отрицание (−) или вопрос (?). Начало уже есть — напиши предложение целиком.", rule: 4,
+      items: [
+        { q: "They live in Moscow. **(−)**", hint: "They don't …", a: ["They don't live in Moscow"] },
+        { q: "They live in Moscow. **(?)**", hint: "Do they …", a: ["Do they live in Moscow"] },
+        { q: "She likes tea. **(−)**", hint: "She doesn't … (💡 like уже без s)", a: ["She doesn't like tea"] },
+        { q: "She likes tea. **(?)**", hint: "Does she … (💡 like уже без s)", a: ["Does she like tea"] },
+        { q: "He is sleeping. **(−)**", hint: "He is not … (💡 is уже есть, do не нужен)", a: ["He is not sleeping", "He isn't sleeping"] },
+        { q: "He is sleeping. **(?)**", hint: "Is he …", a: ["Is he sleeping"] }
+      ],
+      tip: "Есть is/are — переставь его. Нет — зови do/does." }
+  ]
+});
+</script>
+</body></html>
