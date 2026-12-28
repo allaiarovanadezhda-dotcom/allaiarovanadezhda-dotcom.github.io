@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Twelve windows to midnight</title>
+<meta name="claude:search" content="An interactive A2 English lesson about New Year, built as an advent calendar quest. A brick house has twelve numbered windows; each opens a task (words, gaps, video true or false, postcards, a party chat, resolutions, a countdown quiz) and gives a letter that moves the clock towards midnight. Winter dusk picture, fireworks at the end, a teacher plan with answers in Russian.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:light;--brick:#a8323c;--brick2:#8a2530;--pine:#1f4a40;--cream:#fff6e6;--ink:#33201f;--gold:#f3bd4e;--snow:#f7fafc;--ok:#1e6b4c;--no:#b3261e;--n:0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#2f4a6d;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.btn{border:0;border-radius:12px;background:var(--brick);color:#fff;font-weight:800;padding:10px 20px;min-height:46px}
+.btn:hover{background:var(--brick2)}.btn.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 2px #d9c3a5}.btn.alt:hover{background:#fbeacb}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#sky{position:relative;isolation:isolate;padding:22px 16px 0;background:linear-gradient(#2c4467,#7c6a86 45%,#e79b84 85%);overflow:hidden}
+#sky::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0c1530,#26375f 80%);opacity:calc(var(--n)/12);transition:opacity 1.2s}
+#sky header{max-width:860px;margin:auto;color:#fff;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:end;justify-content:space-between}
+#sky h1{font-size:clamp(32px,5vw,50px)}#sky p{margin:6px 0 0;max-width:56ch}
+#stat{font-weight:800;background:#0c1530b0;border-radius:12px;padding:8px 14px}
+.house{max-width:860px;margin:4px auto 0;position:relative}
+.roof{display:block;width:100%;height:auto;margin-bottom:-2px}
+#hh,#mh{transition:transform 1.2s;transform-origin:500px 112px}
+.wall{margin:0 3.5%;padding:16px 2.5% 0;background:linear-gradient(90deg,#0000 88%,#5a121c55),repeating-linear-gradient(0deg,#0000 0 13px,#8a253066 13px 15px),var(--brick)}
+.floor{display:grid;gap:clamp(8px,2.4vw,26px);padding:0 1% 20px;justify-items:center}
+.f0{grid-template-columns:repeat(5,minmax(0,1fr))}.f1{grid-template-columns:repeat(3,minmax(0,1fr));border-top:9px solid #f1dfc4;padding-top:16px}
+.f2{grid-template-columns:1fr 1fr 1.15fr 1fr 1fr;border-top:9px solid #f1dfc4;padding-top:16px;padding-bottom:0;align-items:start}
+.win{position:relative;width:100%;max-width:112px;height:clamp(92px,15vw,124px);padding:0;border:5px solid #fbeed8;border-bottom-width:9px;border-radius:50px 50px 3px 3px;background:radial-gradient(circle at 50% 70%,#fff3c4,#f3bd4e);overflow:hidden;box-shadow:0 5px 0 #6d1822}
+.win b{position:absolute;inset:0;display:grid;place-items:center;font:400 clamp(34px,6vw,58px)/1 "Yeseva One",serif;color:var(--brick)}
+.win i{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(0deg,#0000 0 9px,#0f2f2966 9px 11px),var(--pine);transition:transform .7s .25s}
+.win i:nth-of-type(1){left:0;transform-origin:left;border-right:1px solid #0f2f29}.win i:nth-of-type(2){right:0;transform-origin:right;border-left:1px solid #0f2f29}
+.win span{position:absolute;left:50%;top:54%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:800;font-size:19px;transition:opacity .3s;box-shadow:0 2px 0 #0f2f29}
+.win.done i{transform:scaleX(.13)}.win.done span{opacity:0}
+.win:hover:not(.done) i{transform:scaleX(.86)}
+.win.next{border-color:var(--gold)}.win.next span{background:var(--gold);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.door{width:100%;max-width:130px;align-self:end;display:block}
+.ground{background:var(--snow);position:relative;padding:18px 16px 40px;margin-top:-1px}
+.ground>div{max-width:800px;margin:auto;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center}
+.ground p{margin:0;font-weight:700}
+.side{position:absolute;bottom:0;z-index:-1;width:190px}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9}
+@media(max-width:1180px){.side{display:none}}
+@media(max-width:520px){.win{border-width:3px;border-bottom-width:6px}.win span{width:32px;height:32px;margin:-16px;font-size:16px}.wall{margin:0}}
+</style>
+<div id="sky">
+<header><div><h1>Twelve windows to midnight</h1><p>It is 31 December, but the old clock doesn’t work! Open a window, do the task and get a letter. Each letter moves the clock one hour. Can you start the New Year?</p></div><div id="stat" role="status"></div></header>
+<svg class="side" style="left:calc(50% - 640px)" viewBox="0 0 190 300" aria-hidden="true"><path d="M95 20 150 120H122L170 200H135L185 285H5L55 200H20L68 120H40Z" fill="#1f4a40"/><path d="M95 20 150 120H122L170 200H135L185 285H95Z" fill="#163a32"/><path d="M95 20 116 58Q95 72 74 58ZM40 120 55 92Q95 118 135 92L150 120Q95 140 40 120ZM20 200 40 166Q95 196 150 166L170 200Q95 222 20 200Z" fill="#f7fafc"/><path d="M85 285h20v15H85z" fill="#5b3324"/></svg>
+<svg class="side" style="right:calc(50% - 630px)" viewBox="0 0 190 300" aria-hidden="true"><path d="M112 120h8v180h-8z" fill="#26303f"/><path d="M96 70h40l-8 50h-24z" fill="#ffe39a"/><path d="M90 70h52L116 48z" fill="#26303f"/><path d="M92 66Q116 40 140 66Z" fill="#f7fafc"/><circle cx="52" cy="262" r="38" fill="#fff"/><circle cx="52" cy="205" r="27" fill="#fff"/><path d="M52 167a27 27 0 0 1 0 76 38 38 0 0 1 0 57 38 38 0 0 0 38-38c0-14-8-26-19-33 6-6 8-14 8-24 0-15-12-38-27-38z" fill="#d5e2ec"/><path d="M30 182h44v-7H64v-28H40v28H30z" fill="#26303f"/><circle cx="44" cy="200" r="3"/><circle cx="60" cy="200" r="3"/><path d="M52 206l22 6-22 3z" fill="#e8752c"/><path d="M28 224q24 14 48 0v9q-24 13-48 0z" fill="#a8323c"/></svg>
+<div class="house">
+<svg class="roof" viewBox="0 0 1000 226" aria-hidden="true"><path d="M770 60h70v110h-70z" fill="#8a2530"/><path d="M762 48q43-20 86 0v18h-86z" fill="#f7fafc"/><path d="M130 100H870L1000 214H0Z" fill="#39404f"/><path d="M130 100H870L905 131Q880 152 850 134 815 160 780 136 740 158 700 134H300Q262 160 225 136 190 158 160 134 120 154 95 131Z" fill="#f7fafc"/><path d="M340 214V96L500 8 660 96V214Z" fill="#a8323c"/><path d="M500 8 660 96V214H610V80Z" fill="#8a2530"/><path d="M318 104 500 0 682 104Q672 122 652 112L500 28 348 112Q328 122 318 104Z" fill="#f7fafc"/><circle cx="500" cy="112" r="74" fill="#1f4a40"/><circle cx="500" cy="112" r="64" fill="#fff6e6"/><g id="ticks" stroke="#33201f" stroke-width="4"></g><path id="hh" d="M495 118V74h10v44z" fill="#a8323c"/><path id="mh" d="M497 120V58h6v62z" fill="#33201f"/><circle cx="500" cy="112" r="7" fill="#33201f"/><path d="M0 206H1000V226H0Z" fill="#f1dfc4"/><path d="M0 200Q60 186 120 200T260 198 420 200 560 198 720 200 860 198 1000 200V212H0Z" fill="#f7fafc"/></svg>
+<div class="wall"><div class="floor f0"></div><div class="floor f1"></div><div class="floor f2"></div></div>
+</div></div>
+<div class="ground"><div><p id="hint"></p><div class="row"><button class="btn alt" id="plan">Для учителя: план и ответы</button><button class="btn alt" id="reset">Начать заново</button></div></div></div>
+<canvas id="fx"></canvas>
+<style>
+dialog{border:0;padding:0;width:min(1060px,96vw);max-width:none;max-height:94dvh;height:94dvh;border-radius:26px 26px 14px 14px;background:var(--cream);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:in .35s}@keyframes in{from{transform:scale(.93);opacity:0}}
+dialog::backdrop{background:#0c1530cc}
+.top{background:var(--pine);color:#fff;padding:14px clamp(14px,3vw,30px);display:flex;gap:14px;align-items:center}
+.top h2{font-size:clamp(22px,3.4vw,32px);flex:1}.top .num{flex:none;width:46px;height:46px;border-radius:50%;background:var(--gold);color:var(--ink);display:grid;place-items:center;font-weight:800;font-size:21px}
+.x{border:0;background:#ffffff26;color:#fff;border-radius:12px;min-height:44px;padding:0 16px;font-weight:700}
+.in{flex:1;overflow:auto;padding:22px clamp(14px,3vw,30px) 30px}
+.foot{padding:12px clamp(14px,3vw,30px);background:#fbe7c4;display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.foot p{margin:0;font-weight:700}
+.part{margin:0 0 34px}.part h3{font-size:24px}.part>p{margin:5px 0 14px;max-width:70ch}
+.bank{position:sticky;top:-22px;z-index:3;display:flex;flex-wrap:wrap;gap:8px;padding:10px;background:#fbe7c4;border-radius:14px;margin-bottom:16px}
+.chip{border:0;border-radius:10px;background:var(--pine);color:#fff;font-weight:800;padding:8px 14px;min-height:44px;touch-action:none;user-select:none;-webkit-user-select:none}
+.chip[disabled]{opacity:.25;cursor:default}.chip.sel{background:var(--gold);color:var(--ink)}
+.ghost{position:fixed;z-index:99;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg)}
+.slot{display:inline-block;min-width:112px;min-height:40px;border:2px dashed #b08a5c;border-radius:10px;background:#fff;font-weight:800;padding:4px 12px;margin:2px 3px;vertical-align:middle;text-align:center}
+.slot.f{border-style:solid}.slot.ok{border-color:var(--ok);background:#e2f3e8;color:var(--ok)}.slot.no{border-color:var(--no);background:#fde7e3;color:var(--no)}
+.fix{color:var(--no);font-weight:700}
+.list{display:grid;gap:9px;margin:0;padding:0;list-style:none}.list>li{background:#fff;border-radius:14px;padding:10px 16px}
+.pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:0;margin:0;list-style:none}.pics li{background:#fff;border-radius:16px;padding:12px;text-align:center}.pics svg{width:104px;height:104px;display:block;margin:0 auto 6px}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr))}
+.post{border:9px solid #fff;outline:1px solid #e3cda9;background:#fffdf8!important;border-radius:4px!important;display:flex;flex-direction:column;gap:10px;justify-content:space-between}
+.msg{font-weight:800;margin:12px 0 0;min-height:1.5em}.good{color:var(--ok)}.bad{color:var(--no)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{border:0;border-radius:16px;min-height:124px;padding:12px;font-weight:700;background:repeating-linear-gradient(45deg,#a8323c 0 14px,#b8414b 14px 28px);color:#fff}
+.card.o{background:#fff;box-shadow:inset 0 0 0 3px var(--gold);color:var(--ink)}.card:not(.o) span{font:400 38px "Yeseva One",serif}
+.card small{display:block;font-size:14px;color:var(--no);margin-top:6px;font-weight:700}.card strong{font-size:21px}
+.opt{border:2px solid #d9c3a5;background:#fff;border-radius:12px;padding:8px 16px;min-height:44px;font-weight:700;text-align:left}
+.opt:hover{border-color:var(--pine)}.opt.ok{background:#e2f3e8;border-color:var(--ok);color:var(--ok)}.opt.no{background:#fde7e3;border-color:var(--no);color:var(--no)}
+.st{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.st>span{flex:1 1 280px}
+input[type=text]{width:100%;border:2px solid #d9c3a5;border-radius:12px;background:#fff;padding:10px 14px;font-size:17px;min-height:46px}
+.chat{display:grid;gap:10px;max-width:720px}.b{padding:10px 16px;border-radius:18px;max-width:82%;width:fit-content;background:#fff}.b.me{justify-self:end;background:var(--pine);color:#fff}.b.sc{justify-self:center;background:#fbe7c4;font-weight:700}
+.big{font:400 clamp(80px,17vw,150px)/1 "Yeseva One",serif;color:var(--brick);text-align:center}
+.say{background:var(--pine);color:#fff;border-radius:16px;padding:14px 18px}.say b{color:var(--gold)}
+.rank{display:grid;gap:8px;max-width:560px}.rank div{display:flex;gap:8px;align-items:center;background:#fff;border-radius:14px;padding:6px 8px 6px 16px;font-weight:700}.rank span{flex:1}.rank button{width:44px;height:44px;border:0;border-radius:10px;background:#fbe7c4;font-weight:800}
+.poster{background:var(--brick);color:#fff;border-radius:18px;padding:24px;text-align:center}.poster h3{font-size:clamp(30px,6vw,52px);color:#ffe39a}.poster p{font-size:20px;font-weight:700;margin:8px 0;overflow-wrap:anywhere}
+.key{border-top:2px solid #e3cda9;padding:14px 0}.key h3{font-size:21px}.key p{margin:5px 0}
+@media(max-width:520px){.bank{gap:6px;padding:8px}.bank .chip{padding:5px 10px;min-height:38px;font-size:15px}.top h2{font-size:21px}.pics{grid-template-columns:1fr 1fr}.pics svg{width:80px;height:80px}.slot{min-width:92px;padding:4px 8px}.x{padding:0 11px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div class="top"><div class="num" id="dn"></div><h2 id="dt"></h2><button class="x" id="dx">Close</button></div><div class="in" id="di" tabindex="-1"></div><div class="foot" id="df"></div></dialog>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const PHRASE='HAPPYNEWYEAR',NUM=[7,2,10,5,12,4,9,1,11,3,8,6];
+/* ---------- pictures ---------- */
+const P={
+party:'<path d="M4 16Q50 38 96 16" fill="none" stroke="#33201f" stroke-width="2"/><path d="M14 20l12 5-8 9zM36 27l13 1-7 10zM58 27l13-3-5 11zM78 23l11-5-2 12z" fill="#f3bd4e"/><circle cx="27" cy="55" r="10" fill="#e8b48f"/><circle cx="73" cy="55" r="10" fill="#8a5a3c"/><circle cx="50" cy="50" r="11" fill="#f3cba8"/><path d="M12 96q0-28 15-28t15 28z" fill="#1f4a40"/><path d="M58 96q0-28 15-28t15 28z" fill="#e8752c"/><path d="M33 98q0-34 17-34t17 34z" fill="#a8323c"/><path d="M35 72 24 48M65 72 78 46M14 82 6 60M86 82l8-22" stroke="#33201f" stroke-width="4" stroke-linecap="round"/><path d="M50 26l8 15H42z" fill="#2f6f9f"/><path d="M45 52q5 6 10 0M23 57q4 5 8 0M69 57q4 5 8 0" stroke="#33201f" fill="none" stroke-width="2"/>',
+resolution:'<path d="M18 10h54v80H18z" fill="#fff" stroke="#33201f" stroke-width="3"/><path d="M18 10h54v16H18z" fill="#a8323c"/><path d="M25 40l5 5 8-10M25 57l5 5 8-10M25 74l5 5 8-10" fill="none" stroke="#1e6b4c" stroke-width="4"/><path d="M44 41h20M44 58h20M44 75h14" stroke="#33201f" stroke-width="3"/><path d="M88 34l7 6-26 36-10 5 2-11z" fill="#f3bd4e" stroke="#33201f" stroke-width="2"/>',
+countdown:'<rect x="10" y="22" width="80" height="60" rx="8" fill="#33201f"/><text x="50" y="64" text-anchor="middle" font-family="Nunito,sans-serif" font-weight="800" font-size="34" fill="#ffe39a">3 2 1</text><path d="M30 82h40l6 12H24z" fill="#6b7280"/><path d="M50 4v11M26 7l5 9M74 7l-5 9" stroke="#e8752c" stroke-width="4" stroke-linecap="round"/>',
+midnight:'<rect width="100" height="100" rx="12" fill="#22345c"/><circle cx="50" cy="52" r="34" fill="#fff6e6" stroke="#f3bd4e" stroke-width="5"/><path d="M50 52V30M50 52V24" stroke="#33201f" stroke-width="5" stroke-linecap="round"/><path d="M50 22v3M50 79v3M20 52h3M77 52h3" stroke="#33201f" stroke-width="3"/><path d="M90 8a9 9 0 1 0 4 14 11 11 0 0 1-4-14z" fill="#ffe39a"/><circle cx="9" cy="14" r="2" fill="#fff"/><circle cx="92" cy="84" r="2" fill="#fff"/>',
+champagne:'<path d="M22 24h20q2 30-8 34v26h9v5H21v-5h9V58q-10-4-8-34z" fill="#dff0f3" stroke="#33201f" stroke-width="2.5"/><path d="M23 36h18q-1 18-9 20-8-2-9-20z" fill="#f3bd4e"/><path d="M62 38h7V14h12v24h7q6 8 6 16v36H56V54q0-8 6-16z" fill="#1f4a40"/><path d="M69 10h12v16H69z" fill="#f3bd4e"/><path d="M60 58h30v18H60z" fill="#fff6e6"/><circle cx="29" cy="42" r="2" fill="#fff"/><circle cx="35" cy="47" r="2" fill="#fff"/><circle cx="32" cy="16" r="3" fill="#f3bd4e"/><circle cx="40" cy="10" r="2" fill="#f3bd4e"/>',
+'party hat':'<path d="M52 12 84 84Q50 98 18 82Z" fill="#2f6f9f"/><path d="M52 12 84 84Q74 89 62 90Z" fill="#245a82"/><path d="M41 36l22 2 5 12-32-2zM30 60l44 4 5 12-54-4z" fill="#f3bd4e"/><circle cx="52" cy="12" r="9" fill="#a8323c"/>',
+mask:'<path d="M50 36C40 8 24 6 20 12c4 6 2 14 6 24M50 36C60 8 76 6 80 12c-4 6-2 14-6 24M50 34V6" stroke="#e8752c" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M4 40q24-12 46 0 22-12 46 0 0 38-26 38-14 0-20-14-6 14-20 14Q4 78 4 40z" fill="#a8323c" stroke="#f3bd4e" stroke-width="4"/><path d="M16 54q14-12 26 2-14 12-26-2zM84 54q-14-12-26 2 14 12 26-2z" fill="#fff6e6"/>',
+balloons:'<path d="M28 58Q36 80 50 97M52 50q-4 26-2 47M76 60Q66 82 50 97" stroke="#33201f" stroke-width="2" fill="none"/><ellipse cx="27" cy="38" rx="18" ry="22" fill="#a8323c"/><ellipse cx="76" cy="40" rx="18" ry="22" fill="#f3bd4e"/><ellipse cx="52" cy="27" rx="19" ry="24" fill="#2f6f9f"/><path d="M42 18q3-8 9-9M17 30q2-8 8-9M66 32q2-8 8-9" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+fireworks:'<rect width="100" height="100" rx="12" fill="#22345c"/><g stroke-width="4" stroke-linecap="round"><path d="M36 38V14M36 46v22M32 42H10M40 42h22M33 38 18 24M39 38l15-14M33 46 18 60M39 46l15 14" stroke="#f3bd4e"/><path d="M74 66V52M74 74v14M70 70H56M78 70h14M71 67l-9-9M77 67l9-9M71 73l-9 9M77 73l9 9" stroke="#ff8a7a"/></g><circle cx="84" cy="20" r="3" fill="#fff"/><circle cx="16" cy="84" r="3" fill="#fff"/>'};
+const pic=k=>`<svg viewBox="0 0 100 100" role="img" aria-label="picture">${P[k]}</svg>`;
+const WORDS=[['fireworks','ˈfaɪəwɜːks','салют, фейерверк'],['midnight','ˈmɪdnaɪt','полночь'],['mask','mɑːsk','маска'],['party hat','ˈpɑːti hæt','праздничный колпак'],['champagne','ʃæmˈpeɪn','шампанское'],['party','ˈpɑːti','вечеринка'],['resolution','ˌrezəˈluːʃn','обещание себе на новый год'],['balloons','bəˈluːnz','воздушные шары'],['countdown','ˈkaʊntdaʊn','обратный отсчёт']];
+/* ---------- lesson ---------- */
+const W={
+1:{t:'Wake up the house',m:5,n:'Засеките минуту: ученик называет слова вслух, вы или он их вписывает. Меньше 10 — подскажите категориями: food, clothes, people, places. Затем 3–4 случайные карточки.',p:[
+ {k:'ideas',h:'10 words in 60 seconds',d:'What do you think of when you hear “New Year”? Start the timer, say the words and write them down.'},
+ {k:'cards',h:'Take a lucky card',d:'Open a card and answer. Say two or three sentences.',c:['What date is New Year’s Eve? And New Year’s Day?','What is your favourite thing to do on New Year’s Eve?','Who do you usually spend New Year with?','Where were you last New Year’s Eve?','What do you usually eat on this night?','Which is better: New Year or your birthday? Why?']}]},
+2:{t:'Things in the party room',m:6,n:'Сначала слушаем и повторяем слова, потом расставляем их по картинкам без опоры на перевод. Обратите внимание на ударение: champAgne, resolUtion.',p:[
+ {k:'words',h:'Listen and repeat',d:'Tap a word to hear it and to see the Russian translation.'},
+ {k:'gaps',h:'What is in the picture?',d:'Drag each word to its picture. You can also just tap a word and then a box.',pics:1,i:[['party','party'],['resolution','resolution'],['countdown','countdown'],['midnight','midnight'],['champagne','champagne'],['party hat','party hat'],['mask','mask'],['balloons','balloons'],['fireworks','fireworks']]}]},
+3:{t:'The broken invitation',m:6,n:'После проверки попросите прочитать предложения вслух. В карточках просите развёрнутый ответ с because.',p:[
+ {k:'gaps',h:'Put the words back',d:'The wind took some words away. Drag them into the sentences.',i:[['Nobody knows who I am, because I’m wearing a ___ on my face.','mask'],['The adults usually drink a glass of ___, and the children drink juice.','champagne'],['Everybody shouts “Happy New Year!” at ___.','midnight'],['Look up! There are beautiful ___ in the sky.','fireworks'],['My New Year’s ___ is to do more sport.','resolution'],['Be careful! Don’t sit on the ___, or they will go bang!','balloons'],['Let’s start the ___: ten, nine, eight, seven…','countdown'],['I look silly with this ___ on my head.','party hat'],['We invited twenty friends to our ___.','party']]},
+ {k:'cards',h:'Talk about it',d:'Open a card. Answer and explain why.',c:['Do you like fireworks, or are they too loud for you?','Would you like to go to a mask party? What mask would you choose?','Do people in your country wear party hats?','Do you prefer a big party or a quiet evening at home?','What did you do at midnight last year?','What colour balloons would you buy for a New Year party?']}]},
+4:{t:'Don’t say it!',m:5,n:'Игра Taboo: ученик открывает карточку у себя или вы по очереди объясняете слова. Если экран общий, пусть один отворачивается или объясняет слово без красных слов. Полезные фразы: It’s a thing that… / You use it when… / It’s the time when…',p:[
+ {k:'cards',h:'Explain the word',d:'Open a card and explain the word. You can’t say the word or the red words! Start with: It’s a thing that… / You wear it… / It’s the time when…',taboo:1,c:[['fireworks','sky · loud · colours'],['midnight','twelve · night · clock'],['mask','face · wear · eyes'],['party hat','head · wear · birthday'],['balloons','air · birthday · round'],['countdown','numbers · ten · one'],['resolution','promise · January · plan'],['party','friends · music · dance'],['champagne','drink · glass · bottle']]}]},
+5:{t:'Party verbs',m:6,n:'Во второй части следим за -s в третьем лице: he sings, she plans. После проверки спросите: What does your best friend do at parties?',p:[
+ {k:'gaps',h:'Make pairs',d:'Which verb goes with these words?',two:1,i:[['___ the house with lights','decorate'],['___ a toast','make'],['___ lots of photos','take'],['___ your favourite songs','sing'],['___ to loud music','dance'],['___ at a funny joke','laugh'],['___ your goals for the year','plan'],['___ the New Year with your family','celebrate'],['___ your mum on the cheek','kiss']]},
+ {k:'choice',h:'Choose the right form',d:'Be careful with he, she and it.',i:[['Liam ___ all night at every party.',['dance','dances','dancing'],1],['They always ___ photos at midnight.',['take','takes','taking'],0],['She ___ her goals in a small notebook.',['plan','plans','planing'],1],['My friends ___ the room every December.',['decorates','decorating','decorate'],2],['Look! Dad ___ a song right now!',['sings','is singing','sing'],1],['He never ___ at my jokes.',['laughs','laugh','laughing'],0]]}]},
+6:{t:'The story of last year',m:7,n:'Шаг вверх от A1: Past Simple. После истории ученик рассказывает три факта о прошлом Новом годе, один неправда. Вы угадываете, задавая вопросы с did.',p:[
+ {k:'gaps',h:'Find the past form',d:'Four of these verbs are regular. The others are not!',two:1,i:[['decorate → ___','decorated'],['make → ___','made'],['eat → ___','ate'],['come → ___','came'],['sing → ___','sang'],['dance → ___','danced'],['wear → ___','wore'],['laugh → ___','laughed'],['see → ___','saw'],['take → ___','took'],['celebrate → ___','celebrated']]},
+ {k:'gaps',h:'A crazy New Year’s Eve',d:'Finish the story with past forms, then read it aloud.',i:[['In the morning we ___ the whole house with balloons.','decorated'],['Then my mum ___ a big chocolate cake.','made'],['Our cat was hungry, so he ___ half of it!','ate'],['At eight o’clock, ten friends ___ to our house.','came'],['My sister took the microphone and ___ three songs.','sang'],['Dad ___ a pink party hat on his head.','wore'],['He looked so silly that we all ___ at him.','laughed'],['At midnight we looked out of the window and ___ fireworks.','saw'],['I ___ 200 photos that night. 199 of them were of the cat!','took']]},
+ {k:'say',h:'Two truths and one lie',d:'Tell three facts about your last New Year. One is not true! Your partner asks questions and finds the lie.',s:['Last New Year’s Eve I <b>went</b>…','At midnight we <b>saw</b>…','I <b>got</b> a present from…']}]},
+7:{t:'The video window',m:9,n:'До видео ученик угадывает ответы. Потом смотрите видео (два раза, если нужно) и проверяете. Каждое неверное утверждение просите исправить вслух, затем нажать «Correct it». Ответы взяты из ключа к вашему PDF.',p:[
+ {k:'video'},
+ {k:'tf',h:'True or false?',d:'First guess. Then watch the video and check your answers.',i:[['New Year’s Eve is on 30 December.',0,'It is on 31 December.'],['In America and Britain, many people go to parties, restaurants or nightclubs.',1],['People never wear costumes or masks at New Year’s Eve parties.',0,'Some people wear costumes and masks.'],['In London, lots of people go to Trafalgar Square and wait for Big Ben to strike midnight.',1],['Times Square in New York is closed that night.',0,'Times Square is open and full of people.'],['In Scotland, New Year’s Eve is called Hogmanay.',1],['In Edinburgh, people only stay at home and there are no fireworks.',0,'People celebrate in the streets and there are fireworks.'],['Nobody makes resolutions at this time of year.',0,'Many people make New Year’s resolutions.'],['A resolution is a promise to change a habit.',1],['“I’m going to do more sport” is a typical resolution.',1]]},
+ {k:'say',h:'Your opinion',d:'Choose one and explain.',s:['London or New York: where would you like to celebrate? <b>I’d like to… because…</b>','A party or a restaurant? <b>I prefer… because…</b>']}]},
+8:{t:'Postcards from the world',m:7,n:'Короткое чтение вместо длинного текста из PDF (добавлены Дания и Бразилия). Ученик читает открытку вслух и угадывает место. В конце придумывает свою традицию.',p:[
+ {k:'gaps',h:'Where are they from?',d:'Read each postcard and put the right place on it.',post:1,i:[['Every year I eat twelve grapes at midnight, one for each month. It’s hard, because you have to eat very fast! ___','Spain'],['We call this night Hogmanay. People sing and dance in the streets of Edinburgh and give small presents to friends. ___','Scotland'],['I’m in Times Square with a huge crowd. We are waiting for the big shining ball to come down! ___','New York'],['We are standing near the river. When Big Ben strikes twelve, the fireworks start. ___','London'],['We keep old plates all year. On New Year’s Eve we break them at our friends’ doors. It brings good luck! ___','Denmark'],['It’s hot here! We wear white clothes, go to the beach and jump over seven waves. ___','Brazil']]},
+ {k:'say',h:'Now you',d:'Talk about traditions.',s:['The most interesting tradition is… <b>because</b>…','In my city, people usually…','Invent a new tradition: On New Year’s Eve everybody <b>has to</b>… It brings…']}]},
+9:{t:'Come to my party!',m:6,n:'Диалог с выбором реплик. При ошибке появляется подсказка с переводом. Потом меняетесь ролями: ученик сам приглашает вас на вечеринку.',p:[
+ {k:'chat',h:'Mia is writing to you',d:'Choose the best answer. Only one is correct.',i:[
+  ['Hi! Are you free on 31 December?',['Yes, I am! Why?','Yes, I do! Why?','Yes, I have free!'],0,'Are you free? = Ты свободен? На вопрос с Are отвечаем с am.'],
+  ['I’m having a party. Would you like to come?',['Yes, I like. What time it starts?','I’d love to! What time does it start?','I would like come. When start?'],1,'Would you like to come? = Хочешь прийти? С удовольствием = I’d love to. В вопросе нужен does.'],
+  ['At eight o’clock. Can you bring something to eat?',['Sure! I bringing a salad.','Sure! I’m bring a salad.','Sure! I’ll bring a salad.'],2,'Можешь принести что-нибудь поесть? Решаем прямо сейчас, поэтому I’ll bring.'],
+  ['Great! It’s a mask party. What are you going to wear?',['I going to wear a gold mask.','I’m going to wear a gold mask.','I’m going wear a gold mask.'],1,'Что ты собираешься надеть? Нужны все части: am + going to + wear.'],
+  ['31 December, 8 p.m. Mia opens the door. “Welcome! Would you like some juice?”',['Yes, please! That sounds great.','Yes, I want. Give me.','Yes, I would like it is.'],0,'Хочешь сока? Вежливо ответить: Yes, please!'],
+  ['It’s 11:55! What’s your New Year’s resolution?',['I want learn to dance.','I want learning to dance.','I want to learn to dance.'],2,'Какое у тебя обещание на новый год? После want ставим to: I want to learn.'],
+  ['3, 2, 1… Happy New Year!',['Thank you, me too!','Happy New Year! All the best!','Happy birthday to you too!'],1,'С Новым годом! В ответ: Happy New Year! All the best!']]},
+ {k:'say',h:'Swap roles',d:'Now invite your teacher to a party. Use these phrases.',s:['<b>Are you free on</b>…?','<b>Would you like to</b>…?','<b>Can you bring</b>…?','<b>It starts at</b>…']}]},
+10:{t:'Big plans',m:6,n:'Грамматика: be going to для планов. Сначала рейтинг с объяснением (сравнения: more important than…), потом сборка предложений.',p:[
+ {k:'rank',h:'What is most important for you?',d:'Put the resolutions in order with the arrows. Then explain: I think … is more important than … because …',i:['Exercise more','Eat healthier food','Read more books','Save money','Travel more']},
+ {k:'build',h:'Build the sentences',d:'Tap the words in the right order. We use be going to for plans.',i:["I'm going to save money","She is going to travel more","We aren't going to eat fast food","Are you going to read more books","He is going to go to bed earlier"],q:[3]}]},
+11:{t:'A letter to the future you',m:6,n:'Ученик пишет три обещания; спросите How often? When? Why? Эти фразы появятся на плакате в финале.',p:[
+ {k:'mine',h:'My New Year’s resolutions',d:'Write three real resolutions. They will be on your poster at the end.'},
+ {k:'say',h:'Tell more',d:'Talk about each resolution.',s:['<b>When</b> are you going to start?','<b>How often</b> are you going to do it?','<b>Who</b> can help you?','What was your resolution <b>last year</b>? Did you do it?']}]},
+12:{t:'The last countdown',m:5,n:'Повторение всего урока: 10 вопросов, каждый верный ответ — минус одна цифра. Лучше открывать последним. Неверный ответ можно исправить, число просто ждёт.',p:[
+ {k:'count',h:'From ten to zero',d:'Each right answer takes one number away.',i:[
+  ['31 December is New Year’s ___.',['Day','Eve','Night'],1],['Let’s ___ a toast!',['do','say','make'],2],['We ___ fireworks last night.',['see','saw','seen'],1],['It’s twelve o’clock at night. It’s ___.',['midnight','midday','evening'],0],['She ___ photos at every party.',['take','makes','takes'],2],['In Spain, people eat twelve ___.',['cakes','grapes','apples'],1],['I’m going ___ more sport.',['to do','do','doing'],0],['Would you like ___ to my party?',['come','coming','to come'],2],['Hogmanay is a big party in ___.',['Scotland','Denmark','Brazil'],0],['A promise to change your life is a ___.',['countdown','resolution','balloon'],1]]}]}
+};
+/* ---------- state ---------- */
+let S={done:[],x:{}},cur=0,mode='';
+const save=()=>{try{localStorage.setItem('ny12',JSON.stringify(S))}catch{}};
+const X=(id,d)=>S.x[id]??=d;
+const shuf=(a,id)=>{let h=7;for(const c of id)h=h*31+c.charCodeAt()>>>0;a=[...a];for(let i=a.length-1;i>0;i--){h=(h*1103515245+12345)>>>0;const j=(h>>>8)%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+let voice;const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';voice??=speechSynthesis.getVoices().find(v=>/en.GB/.test(v.lang));if(voice)u.voice=voice;u.rate=.85;speechSynthesis.speak(u)}catch{}};
+/* ---------- house ---------- */
+$('#ticks').innerHTML=[...Array(12)].map((_,i)=>`<path d="M500 56v${i%3?6:11}" transform="rotate(${i*30} 500 112)"/>`).join('');
+const DOOR='<svg class="door" viewBox="0 0 130 140" aria-hidden="true"><path d="M8 140V60a57 57 0 0 1 114 0v80z" fill="#fbeed8"/><path d="M20 140V62a45 45 0 0 1 90 0v78z" fill="#1f4a40"/><path d="M65 17v123" stroke="#0f2f29" stroke-width="3"/><circle cx="65" cy="66" r="21" fill="none" stroke="#3f8a5f" stroke-width="11"/><g fill="#d9434f"><circle cx="50" cy="52" r="4"/><circle cx="82" cy="58" r="4"/><circle cx="56" cy="84" r="4"/></g><path d="M65 84l-12 8v-14zM65 84l12 8v-14z" fill="#d9434f"/><circle cx="76" cy="108" r="4" fill="#f3bd4e"/></svg>';
+function house(){
+ const n=S.done.length,next=[...Array(12)].map((_,i)=>i+1).find(i=>!S.done.includes(i));
+ const w=i=>{const k=NUM[i],d=S.done.includes(k);return `<button class="win${d?' done':''}${k===next?' next':''}" data-w="${k}" aria-label="Window ${k}${d?', letter '+PHRASE[i]:''}"><b>${d?PHRASE[i]:''}</b><i></i><i></i><span>${k}</span></button>`};
+ $('.f0').innerHTML=[0,1,2,3,4].map(w).join('');$('.f1').innerHTML=[5,6,7].map(w).join('');$('.f2').innerHTML=w(8)+w(9)+DOOR+w(10)+w(11);
+ document.documentElement.style.setProperty('--n',n);
+ $('#hh').style.transform=`rotate(${n*30}deg)`;$('#mh').style.transform=`rotate(${n*360}deg)`;
+ $('#stat').textContent=`${n} of 12 letters · ${n===12?'midnight!':n?n+' p.m.':'12 noon'}`;
+ $('#hint').textContent=n===12?'The clock works again. Happy New Year!':`Next: window ${next}. ${W[next].t}`;
+}
+/* ---------- parts ---------- */
+const R={
+ideas(p,id){const s=X(id,{w:[]});return `<div class="row"><button class="btn" data-a="timer">Start 60 seconds</button><input type="text" id="idea" style="flex:1 1 200px;width:auto" placeholder="Write a word and press Enter" aria-label="New word" autocomplete="off"><button class="btn alt" data-a="idea">Add</button></div><p class="msg good">${s.w.length?s.w.length+(s.w.length>9?' words. Great!':' of 10 words'):''}</p><div class="row">${s.w.map((w,i)=>`<button class="chip" data-a="unidea" data-i="${i}" title="Remove">${esc(w)}</button>`).join('')}</div>`},
+words(p,id){const s=X(id,{o:[]});return `<div class="cards">${WORDS.map((w,i)=>`<button class="card o" style="min-height:92px" data-a="word" data-i="${i}"><strong style="font-size:19px">${w[0]}</strong><br><span style="font-weight:400">[${w[1]}]</span><br>${s.o.includes(i)?w[2]:'<span style="font-weight:400">tap to listen</span>'}</button>`).join('')}</div>`},
+gaps(p,id){const s=X(id,{v:{},c:{},t:0,sel:null}),ans=p.i.map(x=>x[1]),used=Object.values(s.v);
+ const slot=i=>{const v=s.v[i],c=s.c[i];return `<button class="slot${v!=null?' f':''}${c===1?' ok':c===0?' no':''}" data-slot="${i}" aria-label="${v!=null?esc(v):'empty box'}">${v!=null?esc(v):'&nbsp;'}</button>${c===0&&s.t>1?`<span class="fix"> → ${ans[i]}</span>`:''}`};
+ const all=p.i.every((_,i)=>s.c[i]===1),emp=p.i.filter((_,i)=>s.v[i]==null).length,bad=Object.values(s.c).filter(c=>c===0).length;
+ return `${all?'':`<div class="bank">${shuf(ans,id).map(a=>`<button class="chip${s.sel===a?' sel':''}" data-chip="${esc(a)}"${used.includes(a)?' disabled':''}>${a}</button>`).join('')}</div>`}<ul class="${p.pics?'pics':'list'+(p.two||p.post?' two':'')}">${p.i.map((x,i)=>`<li class="${p.post?'post':''}">${p.pics?pic(x[0])+slot(i):p.post?`<span>${x[0].replace('___','')}</span><span>From: ${slot(i)}</span>`:x[0].replace('___',slot(i))}</li>`).join('')}</ul><div class="row" style="margin-top:14px">${all?'':'<button class="btn" data-a="check">Check</button>'}<p class="msg ${all?'good':'bad'}" style="margin:0">${all?'Perfect! All correct.':s.t?[bad?bad+' to fix: tap a red word to take it back.':'',emp?emp+' still empty. Try!':''].join(' '):''}</p></div>`},
+choice(p,id){const s=X(id,{v:{}});return `<ul class="list">${p.i.map((x,i)=>`<li class="st"><span>${x[0].replace('___',s.v[i]===x[2]?`<b class="good">${x[1][x[2]]}</b>`:'_____')}</span><div class="row">${x[1].map((o,j)=>`<button class="opt${s.v[i]===j?(j===x[2]?' ok':' no'):''}" data-a="ch" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</div></li>`).join('')}</ul>`},
+cards(p,id){const s=X(id,{o:[]});return `<div class="cards">${shuf(p.c.map((_,i)=>i),id).map(i=>{const o=s.o.includes(i),c=p.c[i];return `<button class="card${o?' o':''}" data-a="card" data-i="${i}">${o?(p.taboo?`<strong>${c[0]}</strong><small>${c[1]}</small>`:c):'<span>?</span>'}</button>`}).join('')}</div>`},
+say(p){return `<div class="say">${p.s.map(x=>`<p style="margin:5px 0">${x}</p>`).join('')}</div>`},
+video(){return `<div class="row"><a class="btn" style="text-decoration:none" href="https://www.youtube.com/watch?v=1iz_aHlUavs" target="_blank" rel="noopener">Watch the video on YouTube</a><span>Guess the answers before you watch!</span></div>`},
+tf(p,id){const s=X(id,{v:{},f:[]});return `<ul class="list">${p.i.map((x,i)=>{const v=s.v[i],ok=v===x[1];return `<li class="st"><span>${x[0]}${s.f.includes(i)?`<br><b class="good">${x[2]}</b>`:''}</span><div class="row">${[['True',1],['False',0]].map(([l,j])=>`<button class="opt${v===j?(s.c?(ok?' ok':' no'):' sel'):''}"${v===j&&!s.c?' style="background:#fbe7c4;border-color:#1f4a40"':''} data-a="tf" data-i="${i}" data-j="${j}">${l}</button>`).join('')}${s.c&&ok&&!x[1]&&!s.f.includes(i)?`<button class="opt" data-a="fix" data-i="${i}">Correct it</button>`:''}</div></li>`}).join('')}</ul><div class="row" style="margin-top:14px"><button class="btn" data-a="tfc">Check after the video</button><p class="msg" style="margin:0">${s.c?`${p.i.filter((x,i)=>s.v[i]===x[1]).length} of 10 correct${p.i.some((_,i)=>s.v[i]==null)?'. Some are empty. Try!':''}`:''}</p></div>`},
+chat(p,id){const s=X(id,{n:0,bad:null});let h='';for(let i=0;i<=Math.min(s.n,p.i.length-1);i++){h+=`<div class="b${i===4?' sc':''}">${p.i[i][0]}</div>`;if(i<s.n)h+=`<div class="b me">${p.i[i][1][p.i[i][2]]}</div>`}
+ const q=p.i[s.n];return `<div class="chat">${h}${q?`<div class="row" style="justify-content:flex-end">${q[1].map((o,j)=>`<button class="opt${s.bad===j?' no':''}" data-a="say" data-j="${j}">${o}</button>`).join('')}</div>${s.bad!=null?`<p class="msg bad">${q[3]}</p>`:''}`:'<p class="msg good">What a party! Now read the chat aloud.</p>'}</div>`},
+rank(p,id){const s=X(id,{o:p.i.map((_,i)=>i)});return `<div class="rank">${s.o.map((k,i)=>`<div>${i+1}. <span>${p.i[k]}</span><button data-a="up" data-i="${i}" aria-label="Move up"${i?'':' disabled style="opacity:.3"'}>↑</button><button data-a="dn" data-i="${i}" aria-label="Move down"${i<4?'':' disabled style="opacity:.3"'}>↓</button></div>`).join('')}</div>`},
+build(p,id){const s=X(id,{v:p.i.map(()=>[])});return `<ul class="list">${p.i.map((x,i)=>{const w=x.split(' '),o=shuf(w.map((_,j)=>j),id+i),v=s.v[i],txt=v.map(j=>w[j]).join(' '),full=v.length===w.length,ok=full&&txt===x;return `<li><div class="slot${full?(ok?' ok':' no'):''}" style="display:block;text-align:left;margin:0 0 9px">${txt?esc(txt)+(ok?(p.q.includes(i)?'?':'.'):''):'&nbsp;'}</div><div class="row">${ok?'':o.map(j=>`<button class="opt" data-a="bw" data-i="${i}" data-j="${j}"${v.includes(j)?' disabled style="opacity:.25"':''}>${w[j].replace("'",'’')}</button>`).join('')+(v.length?`<button class="btn alt" data-a="undo" data-i="${i}">Undo</button>`:'')}${full&&!ok?'<b class="bad">Not yet. Press Undo and try again.</b>':''}</div></li>`}).join('')}</ul>`},
+mine(p,id){const s=X(id,{v:['','','']}),a=['This year I’m going to…','I’m not going to…','I want to learn to…'];return `<div class="list" style="max-width:640px">${a.map((l,i)=>`<label style="font-weight:800">${l}<input type="text" id="r${i}" data-mine="${i}" value="${esc(s.v[i])}" autocomplete="off" maxlength="90"></label>`).join('')}</div>`},
+count(p,id){const s=X(id,{n:0,bad:[]}),q=p.i[s.n];return `<div class="big">${10-s.n}</div>${q?`<p style="font-size:23px;font-weight:800;text-align:center;margin:8px 0 16px">${q[0].replace('___','_____')}</p><div class="row" style="justify-content:center">${q[1].map((o,j)=>`<button class="opt${s.bad.includes(j)?' no':''}" style="font-size:20px" data-a="cn" data-j="${j}"${s.bad.includes(j)?' disabled':''}>${o}</button>`).join('')}</div>`:'<p class="msg good" style="text-align:center;font-size:22px">Zero! Take the last letter.</p>'}`}
+};
+const part=i=>{const p=W[cur].p[i],id=cur+'.'+i;$('#p'+i).innerHTML=R[p.k](p,id)};
+const HW='Homework: write a short story about a New Year party (8–10 sentences). Use these words: fireworks, midnight, mask, party hat, champagne, party, resolution, balloons, countdown. Use past forms: made, took, sang, saw, came. Finish with your resolution: I’m going to…';
+let tm;
+function open(n){cur=n;mode='w';const w=W[n];$('#dn').hidden=false;$('#dn').textContent=n;$('#dt').textContent=w.t;
+ $('#di').innerHTML=w.p.map((p,i)=>`<section class="part">${p.h?`<h3>${p.h}</h3><p>${p.d}</p>`:''}<div id="p${i}"></div></section>`).join('');w.p.forEach((_,i)=>part(i));
+ $('#df').innerHTML=S.done.includes(n)?'<p>You have this letter already.</p><button class="btn" data-a="back">Back to the house</button>':'<p>Finished?</p><button class="btn" data-a="take">Take the letter</button>';show()}
+function show(){if(!$('#dlg').open)$('#dlg').showModal();$('#di').scrollTop=0;$('#di').focus({preventScroll:true})}
+const close=()=>{clearInterval(tm);$('#dlg').close()};
+function finale(){mode='f';$('#dn').textContent='12';$('#dt').textContent='It is midnight!';const r=S.x['11.0']?.v||[],l=['I’m going to ','I’m not going to ','I want to learn to '];
+ const ps=r.map((v,i)=>v.trim()&&`<p>${l[i]+esc(v.trim())}</p>`).filter(Boolean).join('');
+ $('#di').innerHTML=`<section class="part"><div class="poster"><h3>Happy New Year!</h3>${ps||'<p>You started the clock. Well done!</p>'}</div></section><section class="part"><h3>Make a toast</h3><p>Raise your cup of tea and say a wish to your partner.</p><div class="say"><p style="margin:5px 0"><b>I wish you</b> a lot of… and…</p><p style="margin:5px 0"><b>I hope</b> you will…</p><p style="margin:5px 0"><b>Here’s to</b> a year of…!</p></div></section><section class="part"><h3>Homework</h3><p>${HW.slice(10).replace("write","Write")}</p><button class="btn alt" data-a="copy">Copy the homework</button></section>`;
+ $('#df').innerHTML='<p>The quest is complete.</p><button class="btn" data-a="back">See the fireworks</button>';show();fire()}
+const key=p=>p.k==='gaps'?p.i.map((x,i)=>(p.pics?(i+1)+'. ':p.post?x[0].split(/[,.!]/)[0]+'… ':(i+1)+'. ')+x[1]).join('; '):p.k==='choice'||p.k==='count'?p.i.map((x,i)=>(i+1)+'. '+x[1][x[2]]).join('; '):p.k==='tf'?p.i.map((x,i)=>(i+1)+(x[1]?' T':' F')).join(', '):p.k==='chat'?p.i.map((x,i)=>(i+1)+'. '+x[1][x[2]]).join(' '):p.k==='build'?p.i.map((x,i)=>(i+1)+'. '+x+(p.q.includes(i)?'?':'.')).join(' '):'';
+function plan(){mode='t';$('#dn').textContent='A2';$('#dt').textContent='План урока и ответы';
+ $('#di').innerHTML=`<p style="margin-top:0;max-width:72ch">Весь квест занимает примерно ${Object.values(W).reduce((a,w)=>a+w.m,0)} минут, то есть с запасом на час. Если время поджимает, пропустите окна 4 и 9: окна открываются в любом порядке, а букву можно взять и без задания. Подсказка: откройте план на телефоне, чтобы ученик не видел ответы на общем экране.</p>${Object.entries(W).map(([n,w])=>`<div class="key"><h3>${n}. ${w.t} <span style="font:700 16px Nunito,sans-serif">≈ ${w.m} мин</span></h3><p>${w.n}</p>${w.p.map(p=>key(p)&&`<p><b>${p.h}:</b> ${key(p)}</p>`).join('')}</div>`).join('')}<div class="key"><h3>Домашнее задание</h3><p>${HW}</p><button class="btn alt" data-a="copy">Скопировать</button></div>`;
+ $('#df').innerHTML='<button class="btn alt" data-a="fin">Показать финал</button><button class="btn" data-a="back">К дому</button>';show()}
+/* ---------- actions ---------- */
+function act(b){const a=b.dataset.a,pe=b.closest('[id^=p]'),pi=pe&&/^p\d+$/.test(pe.id)?+pe.id.slice(1):-1,id=cur+'.'+pi,s=S.x[id],p=pi>=0&&W[cur].p[pi],i=+b.dataset.i,j=+b.dataset.j;let r=1;
+ if(a==='back')return close();
+ if(a==='take'){S.done.push(cur);save();close();house();S.done.length===12?setTimeout(finale,1700):burst();return}
+ if(a==='fin')return finale();
+ if(a==='erase'){S={done:[],x:{}};save();close();house();return}
+ if(a==='copy'){navigator.clipboard?.writeText(HW).then(()=>b.textContent='Copied',()=>b.textContent='Select the text and copy it');return}
+ if(a==='timer'){clearInterval(tm);const end=Date.now()+60000;tm=setInterval(()=>{const l=Math.ceil((end-Date.now())/1000),t=$('[data-a=timer]');if(!t)return clearInterval(tm);t.textContent=l>0?l+' seconds':'Time is up!';if(l<=0)clearInterval(tm)},200);$('#idea').focus();return}
+ if(a==='idea'){idea();return}
+ if(a==='unidea')s.w.splice(i,1);
+ if(a==='word'){speak(WORDS[i][0]);if(!s.o.includes(i))s.o.push(i)}
+ if(a==='check'){s.t++;s.c={};p.i.forEach((x,k)=>{if(s.v[k]!=null)s.c[k]=s.v[k]===x[1]?1:0})}
+ if(a==='ch')s.v[i]=j;
+ if(a==='card'){if(s.o.includes(i))s.o=s.o.filter(k=>k!==i);else s.o.push(i)}
+ if(a==='tf'){s.v[i]=j;if(s.c)s.c=1}
+ if(a==='tfc')s.c=1;
+ if(a==='fix')s.f.push(i);
+ if(a==='say'){if(j===p.i[s.n][2]){s.n++;s.bad=null}else s.bad=j}
+ if(a==='up'||a==='dn'){const k=a==='up'?i-1:i+1;[s.o[i],s.o[k]]=[s.o[k],s.o[i]]}
+ if(a==='bw')s.v[i].push(j);
+ if(a==='undo')s.v[i].pop();
+ if(a==='cn'){if(j===p.i[s.n][2]){s.n++;s.bad=[]}else s.bad.push(j)}
+ if(pi>=0){save();redraw(pi)}}
+function redraw(pi){const f=document.activeElement?.dataset,sel=f&&(f.a?`[data-a="${f.a}"]${f.i!=null?`[data-i="${f.i}"]`:''}${f.j!=null?`[data-j="${f.j}"]`:''}`:'');const t=$('[data-a=timer]')?.textContent;part(pi);if(t&&$('[data-a=timer]'))$('[data-a=timer]').textContent=t;if(sel)$('#p'+pi+' '+sel)?.focus({preventScroll:true})}
+function idea(){const v=$('#idea').value.trim();if(!v)return;S.x['1.0'].w.push(v.slice(0,40));save();redraw(0);$('#idea').focus()}
+function put(pi,slot,w){const s=S.x[cur+'.'+pi];if(slot==null)return;if(s.c[slot]===1)return;for(const k in s.v)if(s.v[k]===w){delete s.v[k];delete s.c[k]}s.v[slot]=w;delete s.c[slot];s.sel=null;save();part(pi)}
+/* tap and drag */
+let dg=null,skip=0;const pOf=e=>+e.closest('[id^=p]').id.slice(1);
+function tapChip(c){const pi=pOf(c),s=S.x[cur+'.'+pi];s.sel=s.sel===c.dataset.chip?null:c.dataset.chip;part(pi)}
+function tapSlot(b){const pi=pOf(b),k=b.dataset.slot,s=S.x[cur+'.'+pi];if(s.c[k]===1)return speak(s.v[k]);if(s.sel)return put(pi,k,s.sel);if(s.v[k]!=null){delete s.v[k];delete s.c[k];save();part(pi)}}
+$('#dlg').addEventListener('pointerdown',e=>{const c=e.target.closest('[data-chip]');if(c&&!c.disabled)dg={c,w:c.dataset.chip,pi:pOf(c),x:e.clientX,y:e.clientY}});
+addEventListener('pointermove',e=>{if(!dg)return;if(!dg.g&&Math.hypot(e.clientX-dg.x,e.clientY-dg.y)>7){dg.g=dg.c.cloneNode(true);dg.g.classList.add('ghost');dg.g.removeAttribute('data-chip');$('#dlg').append(dg.g)}if(dg.g){const o=$('#dlg').getBoundingClientRect();dg.g.style.left=e.clientX+'px';dg.g.style.top=e.clientY+'px';const d=$('#di').getBoundingClientRect();if(e.clientY>d.bottom-50)$('#di').scrollTop+=14;if(e.clientY<d.top+20)$('#di').scrollTop-=14}});
+addEventListener('pointerup',e=>{if(!dg)return;const d=dg;dg=null;if(d.g){d.g.remove();skip=Date.now();const t=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('[data-slot]');if(t&&pOf(t)===d.pi)put(d.pi,t.dataset.slot,d.w)}});
+addEventListener('pointercancel',()=>{dg?.g?.remove();dg=null});
+document.addEventListener('click',e=>{if(Date.now()-skip<60)return;const t=e.target,w=t.closest('[data-w]'),c=t.closest('[data-chip]'),k=t.closest('[data-slot]'),a=t.closest('[data-a]');if(w)return open(+w.dataset.w);if(c)return tapChip(c);if(k)return tapSlot(k);if(a)act(a)});
+document.addEventListener('input',e=>{const m=e.target.dataset.mine;if(m!=null){S.x['11.0'].v[m]=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='idea')idea()});
+$('#dx').onclick=close;$('#dlg').addEventListener('close',()=>{clearInterval(tm);cur=0});
+$('#plan').onclick=plan;
+$('#reset').onclick=()=>{mode='r';$('#dn').textContent='?';$('#dt').textContent='Начать заново?';$('#di').innerHTML='<p>Все буквы и ответы в этом браузере сотрутся. Удобно перед уроком со следующим учеником.</p>';$('#df').innerHTML='<button class="btn alt" data-a="back">Отмена</button><button class="btn" data-a="erase">Стереть и начать</button>';show()};
+/* ---------- fireworks ---------- */
+const cv=$('#fx'),g=cv.getContext('2d');let ps=[],raf=0,until=0,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function boom(){const x=innerWidth*(.12+.76*Math.random()),y=innerHeight*(.1+.4*Math.random()),c=['#ffe39a','#ff8a7a','#ffffff','#8fd0e8'][Math.random()*4|0];for(let i=0;i<46;i++){const a=i/46*6.283,v=2+Math.random()*3.4;ps.push({x,y,a:Math.cos(a)*v,b:Math.sin(a)*v,l:1,c})}}
+function loop(t){g.clearRect(0,0,cv.width,cv.height);if(t<until&&t-last>420){boom();last=t}ps=ps.filter(p=>(p.l-=.014)>0);for(const p of ps){p.x+=p.a;p.y+=p.b;p.b+=.045;p.a*=.985;g.globalAlpha=p.l;g.fillStyle=p.c;g.fillRect(p.x,p.y,4,4)}g.globalAlpha=1;if(ps.length||t<until)raf=requestAnimationFrame(loop);else raf=0}
+function go(ms){if(calm)return;cv.width=innerWidth;cv.height=innerHeight;until=performance.now()+ms;if(!raf)raf=requestAnimationFrame(loop)}
+const fire=()=>go(16000),burst=()=>go(500);
+/* ---------- start ---------- */
+const start=d=>{let l=null;try{l=JSON.parse(localStorage.getItem('ny12'))}catch{}const v=d?.S||l;if(v&&Array.isArray(v.done)&&v.x)S=v;house();if(d?.w)open(d.w)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,w:mode==='w'&&$('#dlg').open?cur:0}));
+house();hot?.ready?hot.ready(start):start(hot?.data);
+}</script></body></html>
