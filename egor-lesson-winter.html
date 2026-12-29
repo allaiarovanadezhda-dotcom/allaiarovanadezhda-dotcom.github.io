@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Egor: Have got / Has got</title></head>
+<body>
+<script src="hw-engine-v1.js"></script>
+<script>
+HW({
+  student: "Егор", gender: "m",
+  theme: "football",
+  teacher: "",
+  title: "Winter Match: have got / has got",
+  intro: "Егор, сегодня зимний матч! ⚽❄️ Забей голы: **have got** и **has got**.",
+  celebrate: { text: "Ты молодец, ты красавчик!", emoji: "👱‍♂️🥇⚽", rain: ["⚽","❄️","🏆","🥇"], btn: "На пьедестал!", fx: "both" },
+  rules: [
+    { title: "Have got / Has got", text: "I, you, we, they → **have got**. He, she, it → **has got**.", examples: ["I have got a scarf.", "The dog has got a ball."], mistake: "He have got → He has got" },
+    { title: "Вопросы", text: "**Have** или **Has** бежит на первое место.", examples: ["Have you got a hat? Yes, I have.", "Has he got boots? Yes, he has."], mistake: "Has you got → Have you got. Yes, I has → Yes, I have" }
+  ],
+  words: [
+    ["sunny","солнечно"],["rainy","дождливо"],["cloudy","облачно"],["snowy","снежно"],["windy","ветрено"],["stormy","гроза, буря"],
+    ["hat","шапка"],["scarf","шарф"],["gloves","перчатки"],["coat","пальто"],["boots","сапоги"],["socks","носки"]
+  ],
+  tasks: [
+    { part:"warmup", type:"wordfall", title:"Снегопад слов ❄️", count:8, speed:8, dir:"en-ru" },
+    { part:"words", type:"match", title:"Погода и одежда 🌦️", pairs:[["☀️","sunny"],["🌧️","rainy"],["☁️","cloudy"],["⛈️","stormy"],["🧣","scarf"],["🧤","gloves"],["🧥","coat"],["🥾","boots"]] },
+    { part:"practice", type:"race", skin:"football", title:"Пенальти ⚽", rule:0, items:[
+      { q:"I ___ got a coat. 🧥", o:["have","has"], a:0 },
+      { q:"He ___ got a hat. 🧢", o:["has","have"], a:0 },
+      { q:"We ___ got gloves. 🧤", o:["have","has"], a:0 },
+      { q:"The snowman ___ got a scarf. ⛄", o:["has","have"], a:0 },
+      { q:"Dog, ___ you got the key? 🐶", o:["have","has"], a:0 },
+      { q:"She ___ got boots. 🥾", o:["has","have"], a:0 } ] },
+    { part:"practice", type:"order", title:"Пазл: кто первый? 🧩", rule:1, items:[
+      "Have you got a scarf?", "Has he got a hat?", "Has the dog got boots?", "I have got warm gloves." ] },
+    { part:"practice", type:"bank", title:"Что на ком надето? 🧥", rule:0, items:[
+      "It's snowy. I have got a {hat}. 🧢", "It's rainy. She has got {boots}. 🥾", "It's windy. He has got a {scarf}. 🧣", "My hands are warm. I have got {gloves}. 🧤" ] },
+    { part:"final", type:"quest", title:"Найди мяч! 🎅", place:"Зимний стадион", intro:"Егор, мяч пропал! Помоги Санте найти его.", scenes:[
+      { place:"Ворота 🥅", scene:"❄️🥅", who:"Santa", say:"Hello, Egor! Have you got a scarf?", choices:[{ t:"Yes, I have.", ok:true, reply:"Great! It's windy today!" },{ t:"Yes, I has.", fb:"С I всегда have" }] },
+      { place:"Двор ⛄", scene:"⛄❄️", who:"Snowman", say:"Brrr! I haven't got the ball.", choices:[{ t:"Has the dog got the ball?", ok:true, reply:"Yes, he has! Go to the gym!" },{ t:"Have the dog got the ball?", fb:"the dog = he, значит Has" }] },
+      { place:"Спортзал 🏟️", scene:"🐶⚽", who:"Dog", say:"Woof! Ask me!", choices:[{ t:"Have you got my ball?", ok:true, reply:"Yes, I have! Here you are! ⚽" },{ t:"Has you got my ball?", fb:"С you всегда Have" }] } ],
+      endings:[{ max:0, emoji:"🏆", text:"Чемпион! Мяч найден без ошибок!" },{ emoji:"⚽", text:"Мяч найден! Молодец!" }] }
+  ]
+});
+</script>
+</body></html>
